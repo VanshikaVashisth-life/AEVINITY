@@ -2,13 +2,6 @@
   "generated": "2026-12-12",
   "contests": [
     {
-      "name": "Weekly Contest 532",
-      "platform": "LeetCode",
-      "start": 1797129130,
-      "dur": 5400,
-      "url": "https://leetcode.com/contest/weekly-contest-532/"
-    },
-    {
       "name": "2026-2027 ICPC, NERC, Northern Eurasia Finals (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
       "platform": "Codeforces",
       "start": 1797149100,
@@ -42,13 +35,6 @@
       "start": 1797431400,
       "dur": 0,
       "url": "https://www.codechef.com/START269"
-    },
-    {
-      "name": "Biweekly Contest 198",
-      "platform": "LeetCode",
-      "start": 1797690730,
-      "dur": 5400,
-      "url": "https://leetcode.com/contest/biweekly-contest-198/"
     },
     {
       "name": "Starters 270",
