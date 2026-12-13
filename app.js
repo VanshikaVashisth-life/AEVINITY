@@ -235,6 +235,14 @@
     var dt = new Date(d + "T00:00:00");
     return Math.round((dt.getTime() - new Date().setHours(0, 0, 0, 0)) / 86400000);
   }
+  function examModeInfo() {
+    var soon = (state.exams || []).filter(function (ex) {
+      if (ex.done) return false;
+      var d = examDays(ex.date);
+      return d >= -1 && d <= 5;
+    });
+    return { on: soon.length > 0, exams: soon };
+  }
 
   /* ---------- placement readiness ---------- */
   function readiness() {
@@ -1035,11 +1043,11 @@
     data.forEach(function (b, i) {
       var h2 = Math.round((H - pad * 2) * (b.n / max));
       var x = pad + i * bw + bw * 0.18, y = H - pad - h2;
-      ctx.fillStyle = i === data.length - 1 ? "#8F5A00" : "#26395A";
+      ctx.fillStyle = i === data.length - 1 ? "#8F5A00" : "#16233E";
       ctx.fillRect(x, y, bw * 0.64, Math.max(2, h2));
-      ctx.fillStyle = "#26395A"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+      ctx.fillStyle = "#16233E"; ctx.font = "10px monospace"; ctx.textAlign = "center";
       ctx.fillText(String(b.n), x + bw * 0.32, y - 4);
-      ctx.fillStyle = "#8A6A1E";
+      ctx.fillStyle = "#8F6B1E";
       ctx.fillText(b.label, x + bw * 0.32, H - 10);
     });
   }
@@ -1065,33 +1073,33 @@
       cv.width = 1000; cv.height = 1250;
       var x = cv.getContext("2d");
       var ps = paceStats(), mg = milestoneGoal();
-      x.fillStyle = "#22344E"; x.fillRect(0, 0, 1000, 1250);
-      x.strokeStyle = "#E9C87C"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
-      x.fillStyle = "#E9C87C"; x.font = "bold 48px Georgia";
+      x.fillStyle = "#0F1D33"; x.fillRect(0, 0, 1000, 1250);
+      x.strokeStyle = "#F0B64E"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
+      x.fillStyle = "#F0B64E"; x.font = "bold 48px Georgia";
       x.fillText("∞ INFINYX", 72, 132);
-      x.fillStyle = "#F0E4C8"; x.font = "22px monospace";
+      x.fillStyle = "#FFFFFF"; x.font = "22px monospace";
       x.fillText("E N D L E S S   B Y   D E S I G N", 72, 172);
-      x.fillStyle = "#F0E4C8"; x.font = "bold 78px Georgia";
+      x.fillStyle = "#FFFFFF"; x.font = "bold 78px Georgia";
       x.fillText("Day " + activeDays(), 72, 310);
-      x.fillStyle = "#E9C87C"; x.font = "28px monospace";
+      x.fillStyle = "#F0B64E"; x.font = "28px monospace";
       x.fillText("streak " + streak() + " din  ·  " + totalSolved() + "/455 problems", 72, 362);
       x.fillStyle = "#3A4E6B"; x.fillRect(72, 400, 856, 32);
-      x.fillStyle = "#E9C87C"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
+      x.fillStyle = "#F0B64E"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
       var cells = [["Week", String(planWeek())], ["Posts", String(state.mad.day)], ["Revisions", String(state.revDoneCount || 0)], ["Level", "L" + (Math.floor(journeyPoints() / 30) + 1)]];
       cells.forEach(function (c2, i2) {
         var cx = 72 + i2 * 214;
-        x.fillStyle = "#F0E4C8"; x.font = "bold 40px Georgia";
+        x.fillStyle = "#FFFFFF"; x.font = "bold 40px Georgia";
         x.fillText(c2[1], cx, 530);
-        x.fillStyle = "#E9C87C"; x.font = "18px monospace";
+        x.fillStyle = "#F0B64E"; x.font = "18px monospace";
         x.fillText(c2[0].toUpperCase(), cx, 562);
       });
-      x.fillStyle = "#F0E4C8"; x.font = "26px monospace";
+      x.fillStyle = "#FFFFFF"; x.font = "26px monospace";
       if (mg) x.fillText("🎯 " + mg.target + " problems by " + mg.when + " — aaj " + mg.perDay + " chahiye", 72, 680);
       if (ps.eta) x.fillText("📈 Is pace pe A2Z complete: " + ps.eta, 72, 730);
       x.fillText("🔥 Trend: " + ps.trend + "  ·  consistency " + ps.consistency + "%", 72, 780);
-      x.fillStyle = "#E9C87C"; x.font = "italic 26px Georgia";
+      x.fillStyle = "#F0B64E"; x.font = "italic 26px Georgia";
       x.fillText("Complete hona zaroori nahi, chalta rehna zaroori hai.", 72, 1120);
-      x.fillStyle = "#F0E4C8"; x.font = "20px monospace";
+      x.fillStyle = "#FFFFFF"; x.font = "20px monospace";
       x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  infinyx-endless.vercel.app", 72, 1165);
       cv.toBlob(function (blob) {
         var url = URL.createObjectURL(blob), link = document.createElement("a");
@@ -1125,6 +1133,8 @@
     if (state.dsaAssign.last !== k) state.dsaAssign = { last: k, queue: [] };
     var mg = milestoneGoal();
     var want = parseInt(state.dsa.dailyTarget, 10) || (mg ? mg.perDay : 0) || 2;
+    if (examModeInfo().on) want = Math.min(2, want);
+    if (state.dsaAssign.queue.length > want) state.dsaAssign.queue = state.dsaAssign.queue.slice(0, want);
     var have = {};
     state.dsaAssign.queue.forEach(function (q) { have[q.id] = true; });
     if (state.dsaAssign.queue.length < want) {
@@ -1340,6 +1350,14 @@
       h += '<div class="d">' + esc(ex.syl || "syllabus Roadmap mein add karo") + "</div></div>";
       h += '<a class="btn small primary" href="#/roadmap">Plan dekho</a></div></div>';
     });
+    var exm = examModeInfo();
+    if (exm.on) {
+      h += '<div class="card tight" style="border-left:4px solid #F0B64E"><div class="row" style="justify-content:space-between"><div class="grow">';
+      h += '<div class="m">📚 EXAM MODE ON · halka load</div>';
+      h += '<div class="t">' + esc((exm.exams[0] || {}).name || "Papers") + " paas hai</div>";
+      h += '<div class="d">Problems kam, revision zyada. Papers khatam hote hi full load wapas — khud se.</div></div>';
+      h += '<a class="btn small primary" href="#/review">Flashcards</a></div></div>';
+    }
     var HAND_NOTES = [
       "Chhota kaam, roz karo — magic compound hota hai. ✍️",
       "Aaj ka 1% hi kal ka 100% banta hai.",
@@ -1372,8 +1390,9 @@
     var bQueue = buildDaily();
     var aiQ = aiDaily();
     var dsaQ = dsaDaily();
+    var aiCap = exm.on ? 1 : 3, bCap = exm.on ? 1 : 3;
     var isSunday = new Date().getDay() === 0;
-    var totalN = dsaQ.length + Math.min(2, bQueue.length) + Math.min(2, aiQ.length) + (rec.custom || []).length + 2 + (isSunday ? 1 : 0), doneN = 0;
+    var totalN = dsaQ.length + Math.min(bCap, bQueue.length) + Math.min(aiCap, aiQ.length) + (rec.custom || []).length + 2 + (isSunday ? 1 : 0), doneN = 0;
     ["career", "mad"].forEach(function (key) { if (rec.auto[key]) doneN++; });
     dsaQ.forEach(function (q) { if (state.dsa.probs[q.id]) doneN++; });
     (rec.custom || []).forEach(function (ct) { if (ct.done) doneN++; });
@@ -1416,7 +1435,7 @@
     h += '<input data-path="dsa.dailyTarget" value="' + esc(state.dsa.dailyTarget || (mg ? mg.perDay : 2)) + '" placeholder="' + (mg ? mg.perDay : 2) + ' (auto — milestone se)" inputmode="numeric"></div></div>';
     if (aiQ.length) {
       h += '<div class="tgroup">AI PATH · daily topics — missed add up hote hain</div>';
-      aiQ.slice(0, 2).forEach(function (q) {
+      aiQ.slice(0, aiCap).forEach(function (q) {
         var carried2 = q.date !== todayKey();
         var exk2 = "exp-ai-" + q.key;
         h += '<div class="task' + (carried2 ? " pending" : "") + '" data-action="aitick" data-key="' + esc(q.key) + '">';
@@ -1428,13 +1447,13 @@
           h += '<div class="taskexp">' + esc(topicGuide(q.topic, q.where)) + '<br><b>✓ tick = AI PATH page mein bhi auto-tick + revision schedule ho jaata hai.</b></div>';
         }
       });
-      if (aiQ.length > 2) h += '<div class="sub">+' + (aiQ.length - 2) + " aur hain — aaj bas itna. Baaki queue mein safe hain, kal apne aap aayenge.</div>";
+      if (aiQ.length > aiCap) h += '<div class="sub">+' + (aiQ.length - aiCap) + " aur hain — " + (exm.on ? "EXAM MODE: aaj sirf itna. Papers ke baad full load." : "aaj bas itna. Baaki queue mein safe hain, kal apne aap aayenge.") + "</div>";
     }
     h += '<div class="tgroup">FORGE · daily build — ye tumhara APNA portfolio project hai (INFINYX app alag cheez hai!)</div>';
     if (!bQueue.length) {
       h += '<div class="item"><div class="grow"><div class="d">Aaj ke build tasks khatam — Projects tab mein pipeline dekho!</div></div></div>';
     }
-    bQueue.slice(0, 2).forEach(function (q) {
+    bQueue.slice(0, bCap).forEach(function (q) {
       var carried = q.date !== todayKey();
       var exk3 = "exp-b-" + q.key;
       h += '<div class="task' + (carried ? " pending" : "") + '" data-action="buildtask" data-key="' + esc(q.key) + '">';
@@ -1446,7 +1465,7 @@
         h += '<div class="taskexp">' + buildHow(q.task) + "</div>";
       }
     });
-    if (bQueue.length > 2) h += '<div class="sub">+' + (bQueue.length - 2) + " aur build tasks pending — kal ke liye chhoda hai (chipak ke baithne se kuch nahi hota 😉)</div>";
+    if (bQueue.length > bCap) h += '<div class="sub">+' + (bQueue.length - bCap) + " aur build tasks — " + (exm.on ? "EXAM MODE: baad ke liye safe" : "kal ke liye chhoda hai 😉") + "</div>";
     h += '<div class="tgroup">CUSTOM · apne tasks add karo</div>';
     (rec.custom || []).forEach(function (ct, ci2) {
       h += '<div class="task' + (ct.done ? " done" : "") + '" data-action="ctask" data-i="' + ci2 + '">';
@@ -1867,7 +1886,7 @@
     h += '<div class="item"><div class="grow"><div class="t">📈 Pace projection (linear model)</div>';
     h += '<div class="d">Abhi ke pace (' + ps.avg.toFixed(1) + "/din) pe baaki <b>" + ps.remaining + " problems</b> ≈ " + (ps.etaDays ? "<b>" + ps.etaDays + " din</b>" : "—") + (ps.eta ? " → A2Z complete: <b>" + ps.eta + "</b>" : " — pace zero hai, 1 problem se shuru karo") + "</div></div></div>";
     h += '<div class="tgroup">WEEKLY TREND · problems per week (last 8)</div>';
-    h += '<canvas id="weekChart" width="640" height="180" style="width:100%;max-width:640px;background:#F7EDD6;border-radius:12px;margin-top:6px"></canvas>';
+    h += '<canvas id="weekChart" width="640" height="180" style="width:100%;max-width:640px;background:#F4F8FD;border-radius:12px;margin-top:6px"></canvas>';
     h += '<div class="tgroup">WEAK RADAR · yahan atak rahi ho (star density + pending)</div>';
     struggleRadar().forEach(function (rw) {
       h += '<div class="item"><div class="grow"><div class="t">' + esc(rw.name) + " — " + rw.pct + "% done</div>";
