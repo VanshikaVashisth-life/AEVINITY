@@ -1230,15 +1230,19 @@
   function buildDaily() {
     var k = todayKey();
     if (!state.buildAssign) state.buildAssign = { last: "", queue: [] };
+    if (state.buildAssign.last !== k) {
+      state.buildAssign.queue = state.buildAssign.queue.filter(function (q) { return q.date === k; });
+    }
+    if (new Date().getDay() === 0) {
+      state.buildAssign.queue = []; // SUNDAY — FORGE rows nahi, kal se fresh
+      state.buildAssign.last = k;
+      return state.buildAssign.queue;
+    }
     if (state.buildAssign.last === k) return state.buildAssign.queue;
     var bProj = null;
     DATA.pipeline.forEach(function (f) { if (!bProj && projStatus(f) === "active") bProj = f; });
     if (!bProj) DATA.pipeline.forEach(function (f) { if (!bProj && projStatus(f) === "upcoming") bProj = f; });
     if (!bProj) return state.buildAssign.queue;
-    if (state.buildAssign.last !== k) {
-      state.buildAssign.queue = state.buildAssign.queue.filter(function (q) { return q.date === k; });
-    }
-    if (new Date().getDay() === 0) { state.buildAssign.last = k; return state.buildAssign.queue; } // SUNDAY — build backlog hi, naya nahi
     var assigned = state.buildAssign.queue;
     var used = {};
     assigned.forEach(function (q) { used[q.key] = true; });
@@ -1288,8 +1292,12 @@
     if (state.aiAssign.last !== k) {
       state.aiAssign.queue = state.aiAssign.queue.filter(function (q) { return q.date === k; });
     }
+    if (new Date().getDay() === 0) {
+      state.aiAssign.queue = []; // SUNDAY — AI PATH rows nahi, sirf revision
+      state.aiAssign.last = k;
+      return state.aiAssign.queue;
+    }
     if (state.aiAssign.last === k) return state.aiAssign.queue;
-    if (new Date().getDay() === 0) { state.aiAssign.last = k; return state.aiAssign.queue; } // SUNDAY — naya topic nahi, revision day
     var queue = state.aiAssign.queue, used = {};
     queue.forEach(function (q) { used[q.key] = true; });
     var c = curYM(), added = 0;
@@ -1376,7 +1384,7 @@
     /* ---------- exam alerts ---------- */
     var exAlerts = (state.exams || []).filter(function (ex) { return !ex.done && examDays(ex.date) >= 0 && examDays(ex.date) <= 3; });
     if (isSunday) {
-      h += '<div class="exam-banner sun"><div class="grow"><b>&#9728;&#65039; SUNDAY = REVISION + BACKLOG DAY</b> &#183; naya content nahi &#8212; due revisions, starred (tricky) problems, aur week ka review. AI/FORGE kal se fresh aayenge.</div>';
+      h += '<div class="exam-banner sun"><div class="grow"><b>&#9728;&#65039; SUNDAY = REVISION + BACKLOG DAY</b> &#183; sirf due revisions + starred (tricky) problems + week review. AI PATH, FORGE, CAREER &#8212; sab kal (Monday) se fresh.</div>';
       h += '<a class="btn small ghost" href="#/review">Flashcards</a></div>';
     }
     if (exm.on) {
@@ -1402,8 +1410,9 @@
     var rows = [], doneN = 0;
     function push(o) { rows.push(o); if (o.done) doneN++; }
 
-    dsaQ.forEach(function (tp) {
-      push({ done: !!state.dsa.probs[tp.id], act: "probcheck", k: 'data-id="' + esc(tp.id) + '"', title: esc(tp.p.t), chip: "PROBLEM", time: "~25 min" });
+    var showQ = isSunday ? dsaQ.filter(function (tp) { return (state.dsa.stars || {})[tp.id]; }) : dsaQ;
+    showQ.forEach(function (tp) {
+      push({ done: !!state.dsa.probs[tp.id], act: "probcheck", k: 'data-id="' + esc(tp.id) + '"', title: esc(tp.p.t), chip: isSunday ? "REVISION · STARRED" : "PROBLEM", time: "~25 min" });
     });
     aiQ.slice(0, aiCap).forEach(function (q) {
       var exk2 = "exp-ai-" + q.key;
@@ -1417,8 +1426,10 @@
         right: '<span class="fbtn" data-action="taskexp" data-key="' + exk3 + '">' + (expTask === exk3 ? "&#9650; Band" : "Kaise?") + "</span>",
         expAfter: expTask === exk3 ? '<div class="taskexp">' + buildHow(q.task) + "</div>" : "" });
     });
-    push({ done: !!rec.auto.career, act: "task", k: 'data-k="career"', title: confirmed.length ? "Apply / track " + confirmed.length + " live opportunities" : "Networking: 1 connect + 1 DM", chip: "CAREER", time: "~20 min" });
-    push({ done: !!rec.auto.mad, act: "task", k: 'data-k="mad"', title: "LOOP. post + 1 connect + 1 problem explain", chip: "DRIFT", time: "~10 min" });
+    if (!isSunday) {
+      push({ done: !!rec.auto.career, act: "task", k: 'data-k="career"', title: confirmed.length ? "Apply / track " + confirmed.length + " live opportunities" : "Networking: 1 connect + 1 DM", chip: "CAREER", time: "~20 min" });
+      push({ done: !!rec.auto.mad, act: "task", k: 'data-k="mad"', title: "LOOP. post + 1 connect + 1 problem explain", chip: "DRIFT", time: "~10 min" });
+    }
     if (isSunday) push({ done: !!rec.auto.sunday, act: "task", k: 'data-k="sunday"', title: "GitHub weekly push + Review + content plan", chip: "SUNDAY", time: "~60 min" });
     revs.slice(0, isSunday ? 5 : 3).forEach(function (r2) {
       push({ done: false, act: "revdone", k: 'data-key="' + esc(r2.key) + '"', title: "Review: " + esc(r2.r.label), chip: "REVIEW", time: "~5 min",
