@@ -1137,7 +1137,15 @@
     var mg = milestoneGoal();
     var want = parseInt(state.dsa.dailyTarget, 10) || (mg ? mg.perDay : 0) || 2;
     if (examModeInfo().on) want = Math.min(2, want);
+    if (new Date().getDay() === 0) want = Math.min(2, want); // SUNDAY = revision day — light new problems
     if (state.dsaAssign.queue.length > want) state.dsaAssign.queue = state.dsaAssign.queue.slice(0, want);
+    if (new Date().getDay() === 0) {
+      // Sunday: starred (tricky) problems ko priority — weak areas = revision
+      state.dsaAssign.queue.sort(function (a, b) {
+        var as = (state.dsa.stars || {})[a.id] ? 0 : 1, bs = (state.dsa.stars || {})[b.id] ? 0 : 1;
+        return as - bs;
+      });
+    }
     var have = {};
     state.dsaAssign.queue.forEach(function (q) { have[q.id] = true; });
     if (state.dsaAssign.queue.length < want) {
@@ -1230,6 +1238,7 @@
     if (state.buildAssign.last !== k) {
       state.buildAssign.queue = state.buildAssign.queue.filter(function (q) { return q.date === k; });
     }
+    if (new Date().getDay() === 0) { state.buildAssign.last = k; return state.buildAssign.queue; } // SUNDAY — build backlog hi, naya nahi
     var assigned = state.buildAssign.queue;
     var used = {};
     assigned.forEach(function (q) { used[q.key] = true; });
@@ -1280,6 +1289,7 @@
       state.aiAssign.queue = state.aiAssign.queue.filter(function (q) { return q.date === k; });
     }
     if (state.aiAssign.last === k) return state.aiAssign.queue;
+    if (new Date().getDay() === 0) { state.aiAssign.last = k; return state.aiAssign.queue; } // SUNDAY — naya topic nahi, revision day
     var queue = state.aiAssign.queue, used = {};
     queue.forEach(function (q) { used[q.key] = true; });
     var c = curYM(), added = 0;
@@ -1365,6 +1375,10 @@
 
     /* ---------- exam alerts ---------- */
     var exAlerts = (state.exams || []).filter(function (ex) { return !ex.done && examDays(ex.date) >= 0 && examDays(ex.date) <= 3; });
+    if (isSunday) {
+      h += '<div class="exam-banner sun"><div class="grow"><b>&#9728;&#65039; SUNDAY = REVISION + BACKLOG DAY</b> &#183; naya content nahi &#8212; due revisions, starred (tricky) problems, aur week ka review. AI/FORGE kal se fresh aayenge.</div>';
+      h += '<a class="btn small ghost" href="#/review">Flashcards</a></div>';
+    }
     if (exm.on) {
       h += '<div class="exam-banner"><div class="grow"><b>&#128218; EXAM MODE ON</b> &#183; ' + esc((exm.exams[0] || {}).name || "Papers") + " paas hai &#183; halka load, revision zyada</div>";
       h += '<a class="btn small ghost" href="#/review">Flashcards</a></div>';
@@ -1406,7 +1420,7 @@
     push({ done: !!rec.auto.career, act: "task", k: 'data-k="career"', title: confirmed.length ? "Apply / track " + confirmed.length + " live opportunities" : "Networking: 1 connect + 1 DM", chip: "CAREER", time: "~20 min" });
     push({ done: !!rec.auto.mad, act: "task", k: 'data-k="mad"', title: "LOOP. post + 1 connect + 1 problem explain", chip: "DRIFT", time: "~10 min" });
     if (isSunday) push({ done: !!rec.auto.sunday, act: "task", k: 'data-k="sunday"', title: "GitHub weekly push + Review + content plan", chip: "SUNDAY", time: "~60 min" });
-    revs.slice(0, 3).forEach(function (r2) {
+    revs.slice(0, isSunday ? 5 : 3).forEach(function (r2) {
       push({ done: false, act: "revdone", k: 'data-key="' + esc(r2.key) + '"', title: "Review: " + esc(r2.r.label), chip: "REVIEW", time: "~5 min",
         right: '<span class="fbtn" data-action="revforget" data-key="' + esc(r2.key) + '">Nahi yaad</span>' });
     });

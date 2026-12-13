@@ -661,6 +661,7 @@ html[data-theme="dark"] .gh-sub,html[data-theme="dark"] .fc-sub{color:#9DB2CE}
 .exam-banner{display:flex;align-items:center;gap:12px;background:#FBF4E4;border:1px solid #EBD9AF;
   border-radius:14px;padding:12px 16px;margin-bottom:12px;font-size:13px;color:#6B5312}
 .exam-banner.red{background:#FBEDED;border-color:#EFCFCF;color:#A93C3E}
+.exam-banner.sun{background:#EAF2EC;border-color:#C6DFD1;color:#2E6B52}
 
 /* today's focus */
 .focus-card{padding:6px 20px 16px}
