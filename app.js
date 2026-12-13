@@ -2595,7 +2595,7 @@
         });
       }
       var semSgpa = semCr ? (semPts / semCr) : 0;
-      var openIt = doneSubs || si2 === gpaOpenSem || semDirect(sem);
+      var openIt = si2 === gpaOpenSem;
       h += "<details" + (openIt ? " open" : "") + "><summary data-action='semopen' data-si='" + si2 + "'>SEM " + (si2 + 1) + " &#183; " + (semDirect(sem) ? "SGPA " + parseFloat(sem.sg).toFixed(2) + " (direct)" : doneSubs + "/" + sem.subs.length + " done &#183; " + (semCr ? "SGPA " + semSgpa.toFixed(2) : "abhi khali")) + "</summary><div class='details-body'>";
       h += '<div class="row" style="margin-bottom:8px">';
       h += '<div class="field" style="margin:0"><label>Sem SGPA (jo sem ho gaye — seedha yahan)</label><input data-gpa="' + si2 + '" data-field="sem_sg" value="' + esc(sem.sg || "") + '" placeholder="—" style="width:110px"></div>';
@@ -3785,7 +3785,8 @@
     } else if (a === "contribmode") {
       contribMode = t.getAttribute("data-t"); renderReview();
     } else if (a === "semopen") {
-      gpaOpenSem = +t.getAttribute("data-si");
+      var sio = +t.getAttribute("data-si");
+      gpaOpenSem = (gpaOpenSem === sio) ? -1 : sio;
     } else if (a === "addcomp") {
       var aci = +t.getAttribute("data-si"), acj = +t.getAttribute("data-sj");
       if (state.gpa && state.gpa.sems[aci] && state.gpa.sems[aci].subs[acj]) {
