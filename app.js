@@ -648,7 +648,7 @@
     var tb = TYPE_BADGE[d.type] || "";
     var h = '<div class="item"><div class="grow">';
     h += '<div class="m">' + esc(d.type || "PLAN") + " · by " + esc(d.to) + " · " + (days < 0 ? "window passed" : days === 0 ? "ABHI" : "in " + days + " days") + "</div>";
-    h += '<div class="t"' + (urgent ? ' style="color:#8F5A00"' : "") + ">" + esc(d.title) + "</div></div>";
+    h += '<div class="t"' + (urgent ? ' style="color:#B8484A"' : "") + ">" + esc(d.title) + "</div></div>";
     if (d.link) h += '<span class="btn small ' + (urgent ? "primary" : "ghost") + '" data-action="openlink" data-url="' + esc(d.link) + '">Open &#8599;</span>';
     return h + "</div>";
   }
@@ -1043,11 +1043,11 @@
     data.forEach(function (b, i) {
       var h2 = Math.round((H - pad * 2) * (b.n / max));
       var x = pad + i * bw + bw * 0.18, y = H - pad - h2;
-      ctx.fillStyle = i === data.length - 1 ? "#8F5A00" : "#16233E";
+      ctx.fillStyle = i === data.length - 1 ? "#B8484A" : "#16233E";
       ctx.fillRect(x, y, bw * 0.64, Math.max(2, h2));
       ctx.fillStyle = "#16233E"; ctx.font = "10px monospace"; ctx.textAlign = "center";
       ctx.fillText(String(b.n), x + bw * 0.32, y - 4);
-      ctx.fillStyle = "#8F6B1E";
+      ctx.fillStyle = "#5E7391";
       ctx.fillText(b.label, x + bw * 0.32, H - 10);
     });
   }
@@ -1074,30 +1074,30 @@
       var x = cv.getContext("2d");
       var ps = paceStats(), mg = milestoneGoal();
       x.fillStyle = "#0F1D33"; x.fillRect(0, 0, 1000, 1250);
-      x.strokeStyle = "#F0B64E"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
-      x.fillStyle = "#F0B64E"; x.font = "bold 48px Georgia";
+      x.strokeStyle = "#B08A45"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
+      x.fillStyle = "#B08A45"; x.font = "bold 48px Georgia";
       x.fillText("∞ INFINYX", 72, 132);
       x.fillStyle = "#FFFFFF"; x.font = "22px monospace";
       x.fillText("E N D L E S S   B Y   D E S I G N", 72, 172);
       x.fillStyle = "#FFFFFF"; x.font = "bold 78px Georgia";
       x.fillText("Day " + activeDays(), 72, 310);
-      x.fillStyle = "#F0B64E"; x.font = "28px monospace";
+      x.fillStyle = "#B08A45"; x.font = "28px monospace";
       x.fillText("streak " + streak() + " din  ·  " + totalSolved() + "/455 problems", 72, 362);
       x.fillStyle = "#3A4E6B"; x.fillRect(72, 400, 856, 32);
-      x.fillStyle = "#F0B64E"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
+      x.fillStyle = "#B08A45"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
       var cells = [["Week", String(planWeek())], ["Posts", String(state.mad.day)], ["Revisions", String(state.revDoneCount || 0)], ["Level", "L" + (Math.floor(journeyPoints() / 30) + 1)]];
       cells.forEach(function (c2, i2) {
         var cx = 72 + i2 * 214;
         x.fillStyle = "#FFFFFF"; x.font = "bold 40px Georgia";
         x.fillText(c2[1], cx, 530);
-        x.fillStyle = "#F0B64E"; x.font = "18px monospace";
+        x.fillStyle = "#B08A45"; x.font = "18px monospace";
         x.fillText(c2[0].toUpperCase(), cx, 562);
       });
       x.fillStyle = "#FFFFFF"; x.font = "26px monospace";
       if (mg) x.fillText("🎯 " + mg.target + " problems by " + mg.when + " — aaj " + mg.perDay + " chahiye", 72, 680);
       if (ps.eta) x.fillText("📈 Is pace pe A2Z complete: " + ps.eta, 72, 730);
       x.fillText("🔥 Trend: " + ps.trend + "  ·  consistency " + ps.consistency + "%", 72, 780);
-      x.fillStyle = "#F0B64E"; x.font = "italic 26px Georgia";
+      x.fillStyle = "#B08A45"; x.font = "italic 26px Georgia";
       x.fillText("Complete hona zaroori nahi, chalta rehna zaroori hai.", 72, 1120);
       x.fillStyle = "#FFFFFF"; x.font = "20px monospace";
       x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  infinyx-endless.vercel.app", 72, 1165);
@@ -1297,8 +1297,30 @@
     var k = todayKey(), rec = dayRec(k);
     var today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
 
-    var h = head("home · daily", greet() + "! Aaj ka <span class='accent'>next step</span>.",
-      esc(today) + " · Day " + activeDays() + " active &#183; streak " + streak() + " din &#183; Week " + planWeek());
+    var h = "";
+    /* ── luxe hero — paper-cut identity ── */
+    h += '<div class="lux-hero">';
+    h += '<svg class="lahrs" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">';
+    h += '<path d="M0,120 C220,40 380,150 560,95 C760,35 950,120 1200,70 L1200,300 L0,300 Z" fill="#C2D2E2"/>';
+    h += '<path d="M0,165 C240,90 420,195 620,140 C820,85 1000,160 1200,115 L1200,300 L0,300 Z" fill="#8CA5C1"/>';
+    h += '<path d="M0,215 C260,150 460,240 680,190 C880,145 1030,205 1200,170 L1200,300 L0,300 Z" fill="#26344E"/>';
+    h += "</svg>";
+    h += '<div class="lux-brand">';
+    h += '<svg class="ribbon-ink" viewBox="0 0 120 66" aria-hidden="true">';
+    h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#8CA5C1" stroke-width="11" stroke-linecap="round" transform="translate(4,4)"/>';
+    h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#26344E" stroke-width="11" stroke-linecap="round"/>';
+    h += "</svg>";
+    h += '<div class="lux-word">INFINYX<span class="lux-dot">.</span></div>';
+    h += '<div class="lux-tag">E N D L E S S &#160;&#160;B Y&#160;&#160; D E S I G N</div>';
+    h += '<div class="lux-verts">LOOP. &#183; ORBIT. &#183; FORGE. &#183; BEYOND. &#183; QUEST. &#183; DRIFT. &#183; APEX.</div>';
+    h += "</div>";
+    h += '<div class="lux-stats">';
+    [["DAY", String(activeDays())], ["STREAK", streak() + " din"], ["SOLVED", totalSolved() + "/455"], ["WEEK", String(planWeek())]].forEach(function (c) {
+      h += '<div class="lux-cell"><span class="lux-n">' + c[1] + "</span><span class=\"lux-l\">" + c[0] + "</span></div>";
+    });
+    h += "</div>";
+    h += '<div class="lux-hello">' + esc(today) + " &#183; " + esc(greet()) + ", aaj ka next step &#8595;</div>";
+    h += "</div>";
 
     if (!state.dismissedWelcome && totalSolved() === 0 && state.apps.length === 0 && state.mad.day === 0) {
       h += '<div class="card focus"><div class="row" style="justify-content:space-between"><div class="grow">';
@@ -1352,7 +1374,7 @@
     });
     var exm = examModeInfo();
     if (exm.on) {
-      h += '<div class="card tight" style="border-left:4px solid #F0B64E"><div class="row" style="justify-content:space-between"><div class="grow">';
+      h += '<div class="card tight" style="border-left:4px solid #B08A45"><div class="row" style="justify-content:space-between"><div class="grow">';
       h += '<div class="m">📚 EXAM MODE ON · halka load</div>';
       h += '<div class="t">' + esc((exm.exams[0] || {}).name || "Papers") + " paas hai</div>";
       h += '<div class="d">Problems kam, revision zyada. Papers khatam hote hi full load wapas — khud se.</div></div>';
@@ -1534,6 +1556,7 @@
     soon.forEach(function (d) { h += deadlineRow(d); });
     h += "</div>";
 
+    h += '<div class="sig">&#8734; endless by design</div>';
     document.getElementById("page-home").innerHTML = h;
     save();
   }
