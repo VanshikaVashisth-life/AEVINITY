@@ -1318,35 +1318,44 @@
     var isSunday = new Date().getDay() === 0;
     var revs = dueRevisions();
 
-    /* ---------- greeting ---------- */
+    /* ---------- HERO — the big ribbon moment (her favorite) ---------- */
     var h = "";
-    h += '<div class="greet-head">';
+    h += '<div class="lux-hero">';
     h += '<svg class="lahrs" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">';
-    h += '<path d="M0,150 C260,90 460,210 700,150 C900,100 1050,170 1200,130 L1200,300 L0,300 Z" fill="#C2D2E2" opacity=".55"/>';
-    h += '<path d="M0,205 C280,150 500,255 740,200 C930,158 1060,215 1200,185 L1200,300 L0,300 Z" fill="#8CA5C1" opacity=".6"/>';
-    h += '<path d="M0,255 C300,205 540,295 780,250 C960,215 1080,265 1200,245 L1200,300 L0,300 Z" fill="#26344E" opacity=".85"/>';
+    h += '<path d="M0,110 C230,45 400,155 580,100 C780,40 960,125 1200,75 L1200,300 L0,300 Z" fill="#C2D2E2"/>';
+    h += '<path d="M0,160 C250,88 430,192 630,138 C830,84 1010,158 1200,112 L1200,300 L0,300 Z" fill="#8CA5C1"/>';
+    h += '<path d="M0,212 C270,148 470,238 690,188 C890,143 1040,202 1200,168 L1200,300 L0,300 Z" fill="#26344E"/>';
     h += "</svg>";
-    h += '<div class="gh-row"><div class="grow">';
-    h += '<div class="gh-big">' + esc(greet()) + ", " + esc((state.profile || {}).name || "Vanshika") + "!</div>";
-    h += '<div class="gh-sub">' + esc(today) + " &#183; Every great engineer started exactly where you are.</div>";
+    h += '<div class="lux-brand">';
+    h += '<svg class="ribbon-ink" viewBox="0 0 120 66" aria-hidden="true">';
+    h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#8CA5C1" stroke-width="11" stroke-linecap="round" transform="translate(4,4)"/>';
+    h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#26344E" stroke-width="11" stroke-linecap="round"/>';
+    h += "</svg>";
+    h += '<div class="lux-word">INFINYX<span class="lux-dot">.</span></div>';
+    h += '<div class="lux-tag">E N D L E S S &#160;&#160;B Y&#160;&#160; D E S I G N</div>';
+    h += '<div class="lux-verts">LOOP. &#183; ORBIT. &#183; FORGE. &#183; BEYOND. &#183; QUEST. &#183; DRIFT. &#183; APEX.</div>';
     h += "</div>";
-    h += '<a class="btn primary gh-btn" href="#/review">Sunday ritual &#8594;</a></div>';
+    h += '<div class="lux-stats">';
+    [["DAY", String(activeDays())], ["STREAK", streak() + " din"], ["SOLVED", totalSolved() + "/455"], ["WEEK", String(planWeek())]].forEach(function (c) {
+      h += '<div class="lux-cell"><span class="lux-n">' + c[1] + '</span><span class="lux-l">' + c[0] + "</span></div>";
+    });
+    h += "</div>";
+    h += '<div class="lux-hello">' + esc(today) + " &#183; " + esc(greet()) + ", aaj ka next step &#8595;</div>";
     h += "</div>";
 
-    /* ---------- stat cards ---------- */
-    var ready = readiness();
-    var totalHrs = 0;
-    Object.keys(state.daily).forEach(function (dk) { totalHrs += parseFloat(state.daily[dk].hours) || 0; });
-    function scard(lab, big, sub, ico) {
-      return '<div class="scard"><div class="sc-top"><span class="sc-lab">' + lab + '</span><span class="sc-ico">' + ico + "</span></div>" +
-        '<div class="sc-big">' + big + '</div><div class="sc-sub">' + sub + "</div></div>";
-    }
-    h += '<div class="scards">';
-    h += scard("OVERALL PROGRESS", ready.score + "%", mg ? "target " + mg.target + " problems by " + mg.when : "keep building", "&#9678;");
-    h += scard("TASKS THIS WEEK", String(weekStats().probs), "problems this week", "&#9776;");
-    h += scard("LEARNING STREAK", streak() + " days", "Personal best: " + bestStreak() + " days", "&#128293;");
-    h += scard("HOURS INVESTED", totalHrs.toFixed(1), "+" + weekHours() + " this week", "&#9201;");
+    /* ---------- stat cards (familiar row) ---------- */
+    var sk = streak();
+    h += '<div class="stats4">';
+    h += '<div class="stat" data-action="fixstreak" style="cursor:pointer"><div class="n">' + (sk > 2 ? "&#128293; " : "") + sk + '</div><div class="l">Streak · tap=fix</div></div>';
+    h += '<div class="stat"><div class="n">' + totalSolved() + '</div><div class="l">Solved</div></div>';
+    h += '<div class="stat" data-action="fixposts" style="cursor:pointer"><div class="n">' + state.mad.day + '</div><div class="l">Posts · tap=fix</div></div>';
+    h += '<div class="stat"><div class="n">L' + (Math.floor(journeyPoints() / 30) + 1) + '</div><div class="l">Level</div></div>';
     h += "</div>";
+    if (!dsaDone(rec) && (sk > 0 || dayFrozen(k))) {
+      h += '<div class="row" style="margin:10px 0 4px">';
+      h += '<button class="btn small ' + (dayFrozen(k) ? "primary" : "ghost") + '" data-action="freeze">' + (dayFrozen(k) ? "😴 Rest day ON — hatane ke liye tap" : "😴 Aaj rest day? Streak freeze lagao") + "</button>";
+      h += '<span class="sub">Freezes used: ' + Object.keys(state.freezes).length + "</span></div>";
+    }
 
     /* ---------- exam alerts ---------- */
     var exAlerts = (state.exams || []).filter(function (ex) { return !ex.done && examDays(ex.date) >= 0 && examDays(ex.date) <= 3; });
