@@ -100,6 +100,7 @@
       profile: { year: 2, gradYear: 2029, women: true, cgpaBand: "8" },
       doneRem: {},
       freezes: {},
+      appearance: { theme: "light", accent: "navy", reduceMotion: false },
       cards: {},
       flash: { deck: "all", queue: [], pos: 0, flipped: false },
       exams: [],
@@ -130,6 +131,8 @@
   if (!state.liveRem) state.liveRem = {};
   if (!state.li) state.li = {};
   if (!state.freezes) state.freezes = {};
+  if (!state.appearance) state.appearance = {};
+  if (!state.appearance.theme) state.appearance.theme = "light";
   if (!state.cards) state.cards = {};
   if (!state.flash) state.flash = { deck: "all", queue: [], pos: 0, flipped: false };
   if (!state.exams) state.exams = [];
@@ -1293,113 +1296,14 @@
     state.aiAssign.last = k;
     return queue;
   }
+  var openStep = 0;
   function renderHome() {
     var k = todayKey(), rec = dayRec(k);
     var today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
-
-    var h = "";
-    /* ── luxe hero — paper-cut identity ── */
-    h += '<div class="lux-hero">';
-    h += '<svg class="lahrs" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">';
-    h += '<path d="M0,120 C220,40 380,150 560,95 C760,35 950,120 1200,70 L1200,300 L0,300 Z" fill="#C2D2E2"/>';
-    h += '<path d="M0,165 C240,90 420,195 620,140 C820,85 1000,160 1200,115 L1200,300 L0,300 Z" fill="#8CA5C1"/>';
-    h += '<path d="M0,215 C260,150 460,240 680,190 C880,145 1030,205 1200,170 L1200,300 L0,300 Z" fill="#26344E"/>';
-    h += "</svg>";
-    h += '<div class="lux-brand">';
-    h += '<svg class="ribbon-ink" viewBox="0 0 120 66" aria-hidden="true">';
-    h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#8CA5C1" stroke-width="11" stroke-linecap="round" transform="translate(4,4)"/>';
-    h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#26344E" stroke-width="11" stroke-linecap="round"/>';
-    h += "</svg>";
-    h += '<div class="lux-word">INFINYX<span class="lux-dot">.</span></div>';
-    h += '<div class="lux-tag">E N D L E S S &#160;&#160;B Y&#160;&#160; D E S I G N</div>';
-    h += '<div class="lux-verts">LOOP. &#183; ORBIT. &#183; FORGE. &#183; BEYOND. &#183; QUEST. &#183; DRIFT. &#183; APEX.</div>';
-    h += "</div>";
-    h += '<div class="lux-stats">';
-    [["DAY", String(activeDays())], ["STREAK", streak() + " din"], ["SOLVED", totalSolved() + "/455"], ["WEEK", String(planWeek())]].forEach(function (c) {
-      h += '<div class="lux-cell"><span class="lux-n">' + c[1] + "</span><span class=\"lux-l\">" + c[0] + "</span></div>";
-    });
-    h += "</div>";
-    h += '<div class="lux-hello">' + esc(today) + " &#183; " + esc(greet()) + ", aaj ka next step &#8595;</div>";
-    h += "</div>";
-
-    if (!state.dismissedWelcome && totalSolved() === 0 && state.apps.length === 0 && state.mad.day === 0) {
-      h += '<div class="card focus"><div class="row" style="justify-content:space-between"><div class="grow">';
-      h += '<div class="t big-t">Welcome! Shuru kahan se?</div>';
-      h += '<div class="d">1. "Aaj ka problem" solve karo (tick). 2. Neeche active kaam dekho. 3. Sunday = Review tab.</div></div>';
-      h += '<button class="btn small ghost" data-action="dismisswelcome">Got it</button></div></div>';
-    }
-
-    var sk = streak();
-    h += '<div class="stats4">';
-    h += '<div class="stat" data-action="fixstreak" style="cursor:pointer"><div class="n">' + (sk > 2 ? "&#128293; " : "") + sk + '</div><div class="l">Streak · tap=fix</div></div>';
-    h += '<div class="stat"><div class="n">' + totalSolved() + '</div><div class="l">Solved</div></div>';
-    h += '<div class="stat" data-action="fixposts" style="cursor:pointer"><div class="n">' + state.mad.day + '</div><div class="l">Posts · tap=fix</div></div>';
-    h += '<div class="stat"><div class="n">L' + (Math.floor(journeyPoints() / 30) + 1) + '</div><div class="l">Level</div></div>';
-    h += "</div>";
-    if (!dsaDone(rec) && (sk > 0 || dayFrozen(k))) {
-      h += '<div class="row" style="margin-top:8px">';
-      h += '<button class="btn small ' + (dayFrozen(k) ? "primary" : "ghost") + '" data-action="freeze">' + (dayFrozen(k) ? "😴 Rest day ON — hatane ke liye tap" : "😴 Aaj rest day? Streak freeze lagao") + "</button>";
-      h += '<span class="sub">Freezes used: ' + Object.keys(state.freezes).length + "</span></div>";
-    }
-    var navA = navAlerts();
-    if (Object.keys(navA).length) {
-      var focusMap = { review: "#/review", apply: "#/apply", roadmap: "#/roadmap", sheet: "#/sheet", aipath: "#/aipath", projects: "#/projects", home: "#/home" };
-      var firstKey = Object.keys(navA)[0];
-      h += '<div class="card tight deadline"><div class="row" style="justify-content:space-between"><div class="grow">';
-      h += '<div class="m">AAJ KA FOCUS &#183; ye karna hai</div>';
-      Object.keys(navA).forEach(function (kk) {
-        h += '<div class="t" style="color:#B34A4A;font-size:13px">● ' + esc(navA[kk]) + "</div>";
-      });
-      h += '</div><a class="btn small primary" href="' + (focusMap[firstKey] || "#/home") + '">Kholo &#8599;</a></div></div>';
-    }
-
-    var dl = nextDeadline();
-    if (dl && isEligible(dl.r.id)) {
-      h += '<div class="card tight deadline"><div class="row" style="justify-content:space-between">';
-      h += '<div class="grow"><div class="m">NEXT DEADLINE · ' + (dl.days <= 7 ? "URGENT" : "coming up") + "</div>";
-      h += '<div class="t">' + esc(dl.r.task) + "</div>";
-      h += '<div class="d">' + dl.days + " days left</div></div>";
-      if (dl.r.link) h += '<span class="btn small primary" data-action="openlink" data-url="' + esc(dl.r.link) + '">Apply &#8599;</span>';
-      h += "</div></div>";
-    }
-
-    var exAlerts = (state.exams || []).filter(function (ex) { return !ex.done && examDays(ex.date) >= 0 && examDays(ex.date) <= 3; });
-    exAlerts.forEach(function (ex) {
-      var ddx = examDays(ex.date);
-      h += '<div class="card tight deadline"><div class="row" style="justify-content:space-between"><div class="grow">';
-      h += '<div class="m">EXAM ALERT' + (ddx === 0 ? " · AAJ! 🔥" : " · " + ddx + " DIN BAAKI") + "</div>";
-      h += '<div class="t">' + esc(ex.name) + "</div>";
-      h += '<div class="d">' + esc(ex.syl || "syllabus Roadmap mein add karo") + "</div></div>";
-      h += '<a class="btn small primary" href="#/roadmap">Plan dekho</a></div></div>';
-    });
     var exm = examModeInfo();
-    if (exm.on) {
-      h += '<div class="card tight" style="border-left:4px solid #B08A45"><div class="row" style="justify-content:space-between"><div class="grow">';
-      h += '<div class="m">📚 EXAM MODE ON · halka load</div>';
-      h += '<div class="t">' + esc((exm.exams[0] || {}).name || "Papers") + " paas hai</div>";
-      h += '<div class="d">Problems kam, revision zyada. Papers khatam hote hi full load wapas — khud se.</div></div>';
-      h += '<a class="btn small primary" href="#/review">Flashcards</a></div></div>';
-    }
-    var HAND_NOTES = [
-      "Chhota kaam, roz karo — magic compound hota hai. ✍️",
-      "Aaj ka 1% hi kal ka 100% banta hai.",
-      "Compare sirf kal wali khud se karo.",
-      "Consistency > intensity — har baar, bina exception.",
-      "Jo tick ho gaya, wo tumhara hai. 🌱",
-      "Rest lena weakness nahi — strategy hai.",
-      "Interview mein tum apni story bologi, marks nahi.",
-      "Slow chalna theek hai, ruk jaana nahi."
-    ];
-    h += '<div class="card sticky-note"><div class="hand-note">' + HAND_NOTES[new Date().getDate() % HAND_NOTES.length] + "</div></div>";
+    var mg = milestoneGoal();
 
-    h += '<div class="card tight"><div class="row" style="justify-content:space-between"><div class="grow">';
-    h += '<div class="m">FOCUS TIMER &#183; POMODORO</div>';
-    h += '<div class="t big-t" id="timerDisp">' + fmtTime(timerSec) + "</div>";
-    h += '<div class="d">25 min focus &#8594; 5 min break. Phone side pe rakho aur Start dabao.</div></div>';
-    h += '<div class="row"><button class="btn small ' + (timerRunning ? "ghost" : "primary") + '" data-action="timertoggle">' + (timerRunning ? "Pause" : "Start") + "</button>";
-    h += '<button class="btn small ghost" data-action="timerreset">Reset</button></div></div></div>';
-
-    /* TASKS — daily + one-time deadline wale kaam */
+    /* ---------- task engine (unchanged sources) ---------- */
     var act = activeReminders().filter(function (r) { return isEligible(r.id) && !state.doneRem[r.id]; });
     var needsCheck = [], confirmed = [], notLive = [];
     act.forEach(function (rr) {
@@ -1409,151 +1313,151 @@
       else if (isApp && lv !== true) needsCheck.push(rr);
       else confirmed.push(rr);
     });
-    var bQueue = buildDaily();
-    var aiQ = aiDaily();
-    var dsaQ = dsaDaily();
+    var bQueue = buildDaily(), aiQ = aiDaily(), dsaQ = dsaDaily();
     var aiCap = exm.on ? 1 : 3, bCap = exm.on ? 1 : 3;
     var isSunday = new Date().getDay() === 0;
-    var totalN = dsaQ.length + Math.min(bCap, bQueue.length) + Math.min(aiCap, aiQ.length) + (rec.custom || []).length + 2 + (isSunday ? 1 : 0), doneN = 0;
-    ["career", "mad"].forEach(function (key) { if (rec.auto[key]) doneN++; });
-    dsaQ.forEach(function (q) { if (state.dsa.probs[q.id]) doneN++; });
-    (rec.custom || []).forEach(function (ct) { if (ct.done) doneN++; });
-
-    /* BUILD — daily rotating tasks with carry-over (buildDaily se) */
-
-    /* CAREER — live opportunities se dynamic */
-    var cText, cSub;
-    if (confirmed.length) { cText = confirmed.length + " LIVE opportunities neeche hain — apply/track karo"; cSub = "20-30 min"; }
-    else if (needsCheck.length) { cText = "Expected opportunities: links kholke dekho (neeche)"; cSub = "jab live aaye tabhi apply"; }
-    else { cText = "Networking: 1 connect + 1 DM + resume polish"; cSub = "15 min"; }
-
     var revs = dueRevisions();
-    h += '<div class="card"><div class="card-title"><h2>Aaj ke revisions</h2><span class="tag">' + revs.length + " due &#183; spaced repetition</span></div>";
-    if (!revs.length) {
-      h += '<div class="sub">Aaj koi revision due nahi. Naye solved items khud schedule hote hain: +3 din, +7 din, +21 din, +60 din (Anki formula!).</div>';
-    }
-    revs.slice(0, 3).forEach(function (r2) {
-      h += '<div class="item"><div class="grow"><div class="t">' + esc(r2.r.label) + '</div><div class="d">cycle ' + ((r2.r.idx || 0) + 1) + "/4 &#183; due " + esc(r2.r.due) + "</div></div>";
-      h += '<span class="btn small primary" data-action="revdone" data-key="' + esc(r2.key) + '">Revised &#10003;</span>';
-      h += '<span class="btn small ghost" data-action="revforget" data-key="' + esc(r2.key) + '">Nahi yaad</span></div>';
-    });
-    if (revs.length > 3) h += '<div class="sub">+' + (revs.length - 3) + " aur — Review tab mein (aaj sirf 3).</div>";
+
+    /* ---------- greeting ---------- */
+    var h = "";
+    h += '<div class="greet-head">';
+    h += '<svg class="lahrs" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">';
+    h += '<path d="M0,150 C260,90 460,210 700,150 C900,100 1050,170 1200,130 L1200,300 L0,300 Z" fill="#C2D2E2" opacity=".55"/>';
+    h += '<path d="M0,205 C280,150 500,255 740,200 C930,158 1060,215 1200,185 L1200,300 L0,300 Z" fill="#8CA5C1" opacity=".6"/>';
+    h += '<path d="M0,255 C300,205 540,295 780,250 C960,215 1080,265 1200,245 L1200,300 L0,300 Z" fill="#26344E" opacity=".85"/>';
+    h += "</svg>";
+    h += '<div class="gh-row"><div class="grow">';
+    h += '<div class="gh-big">' + esc(greet()) + ", " + esc((state.profile || {}).name || "Vanshika") + "!</div>";
+    h += '<div class="gh-sub">' + esc(today) + " &#183; Every great engineer started exactly where you are.</div>";
+    h += "</div>";
+    h += '<a class="btn primary gh-btn" href="#/review">Sunday ritual &#8594;</a></div>';
     h += "</div>";
 
-    h += '<div class="card"><div class="card-title"><h2>Aaj ke tasks</h2><span class="tag">' + doneN + "/" + totalN + " done</span></div>";
-    h += '<div class="bar green"><i style="width:' + Math.round((doneN / Math.max(1, totalN)) * 100) + '%"></i></div>';
-    var mg = milestoneGoal();
-    if (mg) {
-      h += '<div class="m" style="margin:8px 0 4px">🎯 MILESTONE: ' + mg.target + " problems by " + esc(mg.when) + " — " + mg.remaining + " bache · " + mg.daysLeft + " din → <b>aaj " + mg.perDay + " chahiye</b> (miss kiya toh kal auto-recalc ho kar zyada aayega)</div>";
+    /* ---------- stat cards ---------- */
+    var ready = readiness();
+    var totalHrs = 0;
+    Object.keys(state.daily).forEach(function (dk) { totalHrs += parseFloat(state.daily[dk].hours) || 0; });
+    function scard(lab, big, sub, ico) {
+      return '<div class="scard"><div class="sc-top"><span class="sc-lab">' + lab + '</span><span class="sc-ico">' + ico + "</span></div>" +
+        '<div class="sc-big">' + big + '</div><div class="sc-sub">' + sub + "</div></div>";
     }
-    h += '<div class="tgroup">LOOP. · aaj ke problems — tick = SHEET mein bhi tick ho jaata hai</div>';
+    h += '<div class="scards">';
+    h += scard("OVERALL PROGRESS", ready.score + "%", mg ? "target " + mg.target + " problems by " + mg.when : "keep building", "&#9678;");
+    h += scard("TASKS THIS WEEK", String(weekStats().probs), "problems this week", "&#9776;");
+    h += scard("LEARNING STREAK", streak() + " days", "Personal best: " + bestStreak() + " days", "&#128293;");
+    h += scard("HOURS INVESTED", totalHrs.toFixed(1), "+" + weekHours() + " this week", "&#9201;");
+    h += "</div>";
+
+    /* ---------- exam alerts ---------- */
+    var exAlerts = (state.exams || []).filter(function (ex) { return !ex.done && examDays(ex.date) >= 0 && examDays(ex.date) <= 3; });
+    if (exm.on) {
+      h += '<div class="exam-banner"><div class="grow"><b>&#128218; EXAM MODE ON</b> &#183; ' + esc((exm.exams[0] || {}).name || "Papers") + " paas hai &#183; halka load, revision zyada</div>";
+      h += '<a class="btn small ghost" href="#/review">Flashcards</a></div>';
+    }
+    exAlerts.forEach(function (ex) {
+      var ddx = examDays(ex.date);
+      h += '<div class="exam-banner red"><div class="grow"><b>EXAM ALERT' + (ddx === 0 ? " &#183; AAJ!" : " &#183; " + ddx + " DIN BAAKI") + "</b> &#183; " + esc(ex.name) + (ex.syl ? " &#183; " + esc(ex.syl) : "") + "</div>";
+      h += '<a class="btn small ghost" href="#/roadmap">Plan</a></div>';
+    });
+
+    /* ---------- TODAY'S FOCUS ---------- */
+    function frow(o) {
+      var attrs = o.act ? ' data-action="' + o.act + '" ' + (o.k || "") : "";
+      return '<div class="frow' + (o.done ? " done" : "") + (o.pending ? " pending" : "") + '"' + attrs + '>' +
+        '<span class="fcheck">' + (o.done ? "&#10003;" : "") + "</span>" +
+        '<span class="ftxt"><b>' + o.title + "</b><span class=\"fmeta\">" +
+        (o.chip ? '<span class="fchip">' + o.chip + "</span>" : "") +
+        (o.time ? '<span class="ftime">&#9201; ' + o.time + "</span>" : "") +
+        "</span></span>" + (o.right || "") + "</div>";
+    }
+    var rows = [], doneN = 0;
+    function push(o) { rows.push(o); if (o.done) doneN++; }
+
     dsaQ.forEach(function (tp) {
-      var on2 = !!state.dsa.probs[tp.id];
-      h += '<div class="task' + (on2 ? " done" : "") + '" data-action="probcheck" data-id="' + esc(tp.id) + '">';
-      h += '<div class="box">' + (on2 ? "&#10003;" : "") + "</div>";
-      h += '<div class="txt"><b class="tagline">PROBLEM · STEP ' + tp.step + "</b>" + esc(tp.p.t) + "<small>" + esc(tp.sname) + (tp.p.d ? " · " + esc(tp.p.d) : "") + "</small></div></div>";
+      push({ done: !!state.dsa.probs[tp.id], act: "probcheck", k: 'data-id="' + esc(tp.id) + '"', title: esc(tp.p.t), chip: "PROBLEM", time: "~25 min" });
     });
-    h += '<div class="row" style="margin-top:8px"><div class="field" style="flex:1"><label>Aaj kitni problems solve karni hain? (badal sakti ho)</label>';
-    h += '<input data-path="dsa.dailyTarget" value="' + esc(state.dsa.dailyTarget || (mg ? mg.perDay : 2)) + '" placeholder="' + (mg ? mg.perDay : 2) + ' (auto — milestone se)" inputmode="numeric"></div></div>';
-    if (aiQ.length) {
-      h += '<div class="tgroup">AI PATH · daily topics — missed add up hote hain</div>';
-      aiQ.slice(0, aiCap).forEach(function (q) {
-        var carried2 = q.date !== todayKey();
-        var exk2 = "exp-ai-" + q.key;
-        h += '<div class="task' + (carried2 ? " pending" : "") + '" data-action="aitick" data-key="' + esc(q.key) + '">';
-        h += '<div class="box"></div>';
-        h += '<div class="txt"><b class="tagline">AI PATH' + (carried2 ? " · PENDING (carried)" : " · AAJ KA") + "</b>" + esc(q.topic) + "<small>" + esc(q.where) + "</small></div>";
-        h += '<span class="btn small ghost" data-action="taskexp" data-key="' + exk2 + '">' + (expTask === exk2 ? "Band karo ▲" : "Kaise? ▼") + "</span>";
-        h += "</div>";
-        if (expTask === exk2) {
-          h += '<div class="taskexp">' + esc(topicGuide(q.topic, q.where)) + '<br><b>✓ tick = AI PATH page mein bhi auto-tick + revision schedule ho jaata hai.</b></div>';
-        }
-      });
-      if (aiQ.length > aiCap) h += '<div class="sub">+' + (aiQ.length - aiCap) + " aur hain — " + (exm.on ? "EXAM MODE: aaj sirf itna. Papers ke baad full load." : "aaj bas itna. Baaki queue mein safe hain, kal apne aap aayenge.") + "</div>";
-    }
-    h += '<div class="tgroup">FORGE · daily build — ye tumhara APNA portfolio project hai (INFINYX app alag cheez hai!)</div>';
-    if (!bQueue.length) {
-      h += '<div class="item"><div class="grow"><div class="d">Aaj ke build tasks khatam — Projects tab mein pipeline dekho!</div></div></div>';
-    }
+    aiQ.slice(0, aiCap).forEach(function (q) {
+      var exk2 = "exp-ai-" + q.key;
+      push({ done: false, pending: q.date !== todayKey(), act: "aitick", k: 'data-key="' + esc(q.key) + '"', title: esc(q.topic), chip: "AI PATH", time: "~45 min",
+        right: '<span class="fbtn" data-action="taskexp" data-key="' + exk2 + '">' + (expTask === exk2 ? "&#9650;" : "Kaise?") + "</span>" });
+      if (expTask === exk2) rows.push({ htmlOnly: true });
+    });
     bQueue.slice(0, bCap).forEach(function (q) {
-      var carried = q.date !== todayKey();
       var exk3 = "exp-b-" + q.key;
-      h += '<div class="task' + (carried ? " pending" : "") + '" data-action="buildtask" data-key="' + esc(q.key) + '">';
-      h += '<div class="box"></div>';
-      h += '<div class="txt"><b class="tagline">FORGE. · ' + (carried ? "PENDING (carried)" : "AAJ KA TASK") + "</b>" + esc(q.task) + "<small>" + esc(q.name) + "</small></div>";
-      h += '<span class="btn small ghost" data-action="taskexp" data-key="' + exk3 + '">' + (expTask === exk3 ? "Band karo ▲" : "Kaise? ▼") + "</span>";
-      h += "</div>";
-      if (expTask === exk3) {
-        h += '<div class="taskexp">' + buildHow(q.task) + "</div>";
-      }
+      push({ done: false, pending: q.date !== todayKey(), act: "buildtask", k: 'data-key="' + esc(q.key) + '"', title: esc(q.task), chip: "FORGE", time: "~40 min",
+        right: '<span class="fbtn" data-action="taskexp" data-key="' + exk3 + '">' + (expTask === exk3 ? "&#9650;" : "Kaise?") + "</span>" });
     });
-    if (bQueue.length > bCap) h += '<div class="sub">+' + (bQueue.length - bCap) + " aur build tasks — " + (exm.on ? "EXAM MODE: baad ke liye safe" : "kal ke liye chhoda hai 😉") + "</div>";
-    h += '<div class="tgroup">CUSTOM · apne tasks add karo</div>';
+    push({ done: !!rec.auto.career, act: "task", k: 'data-k="career"', title: confirmed.length ? "Apply / track " + confirmed.length + " live opportunities" : "Networking: 1 connect + 1 DM", chip: "CAREER", time: "~20 min" });
+    push({ done: !!rec.auto.mad, act: "task", k: 'data-k="mad"', title: "LOOP. post + 1 connect + 1 problem explain", chip: "DRIFT", time: "~10 min" });
+    if (isSunday) push({ done: !!rec.auto.sunday, act: "task", k: 'data-k="sunday"', title: "GitHub weekly push + Review + content plan", chip: "SUNDAY", time: "~60 min" });
+    revs.slice(0, 3).forEach(function (r2) {
+      push({ done: false, act: "revdone", k: 'data-key="' + esc(r2.key) + '"', title: "Review: " + esc(r2.r.label), chip: "REVIEW", time: "~5 min",
+        right: '<span class="fbtn" data-action="revforget" data-key="' + esc(r2.key) + '">Nahi yaad</span>' });
+    });
     (rec.custom || []).forEach(function (ct, ci2) {
-      h += '<div class="task' + (ct.done ? " done" : "") + '" data-action="ctask" data-i="' + ci2 + '">';
-      h += '<div class="box">' + (ct.done ? "&#10003;" : "") + "</div>";
-      h += '<div class="txt"><b class="tagline">MY TASK</b>' + esc(ct.text) + "</div>";
-      h += '<span class="btn small ghost" data-action="deltask" data-i="' + ci2 + '">&#10005;</span></div>';
+      push({ done: !!ct.done, act: "ctask", k: 'data-i="' + ci2 + '"', title: esc(ct.text), chip: "MY TASK", time: "",
+        right: '<span class="fbtn" data-action="deltask" data-i="' + ci2 + '">&#10005;</span>' });
     });
-    h += '<div class="row" style="margin-top:8px">';
-    h += '<input id="newTask" class="lita" style="flex:1" placeholder="Naya task... (jaise: resume update karna)">';
-    h += '<button class="btn small primary" data-action="addtask">+ Add task</button></div>';
-    h += taskRow(rec, "career", "CAREER.", cText, cSub, null);
-    if (isSunday) {
-      h += taskRow(rec, "sunday", "SUNDAY BATCH", "GitHub weekly push + Review tab + INFINYX content plan", "1 ghanta · sirf Sunday ko dikhta hai", null);
-    }
-    if (confirmed.length || needsCheck.length || notLive.length) {
-      h += '<details><summary class="tgroup" style="cursor:pointer">OPPORTUNITIES &amp; DEADLINES · ' + (confirmed.length + needsCheck.length + notLive.length) + " (click kholo — aaj ka kaam upar kaafi hai)</summary><div class='details-body'>";
-      if (confirmed.length) {
-        h += '<div class="tgroup">DEADLINE WALE KAAM — tick = permanently done</div>';
-        confirmed.forEach(function (rr) {
-          h += '<div class="task" data-action="remdone" data-id="' + esc(rr.id) + '">';
-          h += '<div class="box"></div>';
-          h += '<div class="txt"><b class="tagline">' + esc(rr.type) + "</b>" + esc(rr.task) + "<small>by " + esc(rr.to) + "</small></div>";
-          if (rr.link) h += '<span class="btn small primary" data-action="openlink" data-url="' + esc(rr.link) + '">Open &#8599;</span>';
-          h += "</div>";
-        });
+    confirmed.slice(0, 3).forEach(function (rr) {
+      push({ done: false, act: "remdone", k: 'data-id="' + esc(rr.id) + '"', title: esc(rr.task), chip: esc(rr.type), time: "by " + esc(rr.to),
+        right: rr.link ? '<span class="fbtn" data-action="openlink" data-url="' + esc(rr.link) + '">Open</span>' : "" });
+    });
+
+    var pct = rows.length ? Math.round(doneN / rows.length * 100) : 0;
+    h += '<div class="card focus-card"><div class="fc-head"><div class="grow">';
+    h += '<div class="fc-title">Today&#8217;s focus</div>';
+    h += '<div class="fc-sub">' + doneN + " of " + rows.length + " tasks complete</div></div>";
+    h += '<div class="ring" style="--p:' + pct + '"><span>' + doneN + "/" + rows.length + "</span></div></div>";
+    var expHtml = "";
+    rows.forEach(function (o, ix) {
+      if (o.htmlOnly) return;
+      h += frow(o);
+      if (expTask && o.right && o.right.indexOf(expTask) >= 0 && expTask.indexOf("exp-ai-") === 0) {
+        var qk = expTask.slice(7);
+        aiQ.forEach(function (q) { if (q.key === qk) expHtml = '<div class="taskexp">' + esc(topicGuide(q.topic, q.where)) + "</div>"; });
       }
-      var expected = needsCheck.concat(notLive);
-      if (expected.length) {
-        h += '<div class="tgroup">EXPECTED — auto-check daily chal raha hai (backend)</div>';
-        expected.forEach(function (rr) {
-          h += '<div class="task" style="opacity:.6" data-action="remdone" data-id="' + esc(rr.id) + '">';
-          h += '<div class="box"></div>';
-          h += '<div class="txt"><b class="tagline">' + esc(rr.type) + " · ABHI LIVE NAHI</b>" + esc(rr.task) + "<small>expected: " + esc(rr.from) + " · live hote hi upar aa jaayegi (khud se)</small></div>";
-          if (rr.link) h += '<span class="btn small ghost" data-action="openlink" data-url="' + esc(rr.link) + '">Dekho &#8599;</span>';
-          h += "</div>";
-        });
+      if (expTask && o.right && o.right.indexOf(expTask) >= 0 && expTask.indexOf("exp-b-") === 0) {
+        var bk2 = expTask.slice(6);
+        bQueue.forEach(function (q) { if (q.key === bk2) expHtml = '<div class="taskexp">' + buildHow(q.task) + "</div>"; });
       }
+    });
+    h += expHtml;
+    h += '<div class="fc-foot">';
+    h += '<button class="btn small primary" data-action="timertoggle"><span id="timerDisp">' + fmtTime(timerSec) + "</span> &#183; " + (timerRunning ? "Pause" : "Focus") + "</button>";
+    h += '<button class="btn small ghost" data-action="timerreset">Reset</button>';
+    h += '<input class="win-input mini" data-path="daily.' + k + '.win" value="' + esc(rec.win) + '" placeholder="Aaj ka 1% win...">';
+    h += '<input class="mini-in" data-path="daily.' + k + '.hours" value="' + esc(rec.hours || "") + '" placeholder="hours">';
+    h += "</div>";
+    h += '<div class="fc-add"><input id="newTask" class="mini-in wide" placeholder="Add another task..."><button class="btn small ghost" data-action="addtask">+ Add task</button></div>';
+    if ((needsCheck.length + notLive.length) > 0) {
+      h += '<details><summary class="tgroup" style="cursor:pointer">EXPECTED OPPORTUNITIES &#183; ' + (needsCheck.length + notLive.length) + " (auto-check chal rha hai)</summary><div class='details-body'>";
+      needsCheck.concat(notLive).forEach(function (rr) {
+        h += '<div class="task" style="opacity:.6" data-action="remdone" data-id="' + esc(rr.id) + '">';
+        h += '<div class="box"></div><div class="txt"><b class="tagline">' + esc(rr.type) + " &#183; ABHI LIVE NAHI</b>" + esc(rr.task) + "</div></div>";
+      });
       h += "</div></details>";
     }
-    h += taskRow(rec, "mad", "DRIFT.", "LOOP. post + 1 connect + 1 problem explain", "10 min · auto-draft neeche", null);
-    h += '<div class="row" style="margin-top:10px"><button class="btn small primary" data-action="todaypost">Aaj ka post — auto draft [Copy]</button>';
-    h += '<button class="btn small ghost" data-action="post">Post done +1</button>';
-    h += '<button class="btn small ghost" data-action="progcard">🖼️ Progress card</button></div>';
-    h += '<div class="grid2">';
-    h += '<div class="field"><label>Study hours (aaj)</label><input data-path="daily.' + k + '.hours" value="' + esc(rec.hours || "") + '" placeholder="e.g. 2.5"></div>';
-    h += '<div class="field"><label>Aaj ka 1% win ✍️</label><input class="win-input" data-path="daily.' + k + '.win" value="' + esc(rec.win) + '" placeholder="Aaj kya jeeta?"></div></div>';
-    h += '<div class="row" style="margin-top:8px">';
-    h += '<button class="btn small ghost" data-action="prob" data-d="1">+1 problem</button>';
-    h += '<button class="btn small ghost" data-action="prob" data-d="-1">undo</button>';
-    h += '<span class="badge amber">today: ' + rec.probs + "</span></div>";
-    h += '<div class="dotstrip">';
-    for (var d = 6; d >= 0; d--) {
-      var dd = new Date(); dd.setDate(dd.getDate() - d);
-      var dr = state.daily[keyOf(dd)];
-      h += '<div class="dot' + (dsaDone(dr) ? " on" : "") + (d === 0 ? " today" : "") + '"></div>';
-    }
-    h += '<span class="dotlabel">last 7 days</span></div></div>';
+    h += "</div>";
 
-    /* UPCOMING — sirf aane wali (eligible), compact */
-    var c2 = curYM();
-    var soon = allDeadlines().filter(function (d) {
-      return d.from > c2 && isEligible(d.key) && !state.doneRem[d.key];
-    }).slice(0, 6);
-    h += '<div class="card"><div class="card-title"><h2>Aane wali deadlines</h2><a class="btn small ghost" href="#/apply">Poora calendar &#8594;</a></div>';
-    if (!soon.length) h += '<div class="sub">Koi deadline nahi — head down, DSA karo.</div>';
-    soon.forEach(function (d) { h += deadlineRow(d); });
+    /* ---------- quote + milestone ---------- */
+    var HAND_NOTES = [
+      "Chhota kaam, roz karo &#8212; magic compound hota hai.",
+      "Aaj ka 1% hi kal ka 100% banta hai.",
+      "Consistency beats intensity. Keep showing up.",
+      "Jo tick ho gaya, wo tumhara hai.",
+      "Rest lena weakness nahi &#8212; strategy hai.",
+      "Slow chalna theek hai, ruk jaana nahi.",
+      "Problems solve karo, marks khud aayenge.",
+      "Interview mein tum apni story bologi."
+    ];
+    h += '<div class="two-col">';
+    h += '<div class="quote-card"><div class="q-mark">&#8220;</div>';
+    h += '<div class="q-text">' + HAND_NOTES[new Date().getDate() % HAND_NOTES.length] + "</div>";
+    h += '<div class="q-by">&#8212; your daily reminder</div></div>';
+    h += '<div class="mile-card"><div class="m-lab">NEXT MILESTONE</div>';
+    h += '<div class="m-big">' + (mg ? mg.target + " problems" : "A2Z journey") + "</div>";
+    h += '<div class="m-sub">' + (mg ? mg.daysLeft + " days left &#183; " + mg.remaining + " bache &#183; aaj " + mg.perDay + " chahiye" : "chalte raho") + "</div>";
+    h += '<a class="btn small ghost" href="#/roadmap">View roadmap</a></div>';
     h += "</div>";
 
     h += '<div class="sig">&#8734; endless by design</div>';
@@ -1561,8 +1465,6 @@
     save();
   }
 
-  /* ================================================================ SHEET */
-  var openStep = 0;
   function renderSheet() {
     var solved = totalSolved(), tot = 0;
     SHEET.forEach(function (s) { s.subs.forEach(function (sub) { tot += sub.problems.length; }); });
@@ -2393,6 +2295,26 @@
   /* ================================================================ SETTINGS */
   function renderSettings() {
     var h = head("me · settings", "Settings &amp; <span class='accent'>backup</span>.", "Data is device ke browser mein save hota hai.");
+
+    /* Account + Appearance — real app settings */
+    h += '<div class="card"><div class="card-title"><h2>Account</h2><a class="btn small ghost" href="#/profile">Edit profile</a></div>';
+    h += '<div class="sub">' + esc((state.profile || {}).name || "Vanshika") + " &#183; " + esc((state.profile || {}).tag || "CSE-AIML · 2029") + " &#183; grad " + esc((state.profile || {}).gradYear || 2029) + "</div></div>";
+
+    var ap = state.appearance || {};
+    h += '<div class="card"><div class="card-title"><h2>Appearance</h2><span class="tag">theme · accent · motion</span></div>';
+    h += '<div class="tgroup">THEME</div><div class="row">';
+    [["light", "&#9728;&#65039; Light"], ["dark", "&#127769; Dark"]].forEach(function (t2) {
+      h += '<button class="chip' + ((ap.theme || "light") === t2[0] ? " on" : "") + '" data-action="settheme" data-t="' + t2[0] + '">' + t2[1] + "</button>";
+    });
+    h += "</div>";
+    h += '<div class="tgroup">ACCENT</div><div class="row">';
+    [["navy", "Navy"], ["bronze", "Bronze"], ["steel", "Steel"]].forEach(function (t3) {
+      h += '<button class="chip' + ((ap.accent || "navy") === t3[0] ? " on" : "") + '" data-action="setaccent" data-t="' + t3[0] + '">' + t3[1] + "</button>";
+    });
+    h += "</div>";
+    h += '<div class="row" style="margin-top:12px"><button class="btn small ' + (ap.reduceMotion ? "primary" : "ghost") + '" data-action="togglereduce">Animations: ' + (ap.reduceMotion ? "OFF" : "ON") + "</button>";
+    h += '<span class="sub">Theme, accent aur motion — sab yahin se.</span></div>';
+    h += "</div>";
 
     /* Calendar export */
     h += '<div class="card"><div class="card-title"><h2>Calendar export</h2><span class="tag">.ics + Google</span></div>';
@@ -3383,6 +3305,93 @@
   }
 
   /* ================================================================ router */
+  /* ================================================================ APP SHELL */
+  function applyAppearance() {
+    var a = state.appearance || {};
+    document.documentElement.setAttribute("data-theme", a.theme === "dark" ? "dark" : "light");
+    document.documentElement.setAttribute("data-accent", a.accent || "navy");
+    if (a.reduceMotion) document.documentElement.classList.add("reduce-motion");
+    else document.documentElement.classList.remove("reduce-motion");
+  }
+  function initials() {
+    var nm = (state.profile && state.profile.name) || "Vanshika";
+    return nm.trim().split(/\s+/).map(function (x) { return x[0]; }).slice(0, 2).join("").toUpperCase();
+  }
+  function bestStreak() {
+    var best = 0, run = 0;
+    Object.keys(state.daily).sort().forEach(function (k) {
+      if (dsaDone(state.daily[k])) { run++; if (run > best) best = run; }
+      else run = 0;
+    });
+    return best;
+  }
+  function closeMenus() {
+    ["bellMenu", "userMenu"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.classList.remove("show");
+    });
+  }
+  function renderChrome() {
+    var p = state.profile || {};
+    var nm = (p.name || "Vanshika").trim();
+    var av = document.getElementById("topAvatar"); if (av) av.textContent = initials();
+    var tn = document.getElementById("topName"); if (tn) tn.textContent = nm.split(/\s+/)[0];
+    var n = Object.keys(navAlerts()).length;
+    var bd = document.getElementById("bellDot");
+    if (bd) { bd.textContent = n ? String(n) : ""; bd.style.display = n ? "inline-flex" : "none"; }
+    var sf = document.getElementById("sideFoot");
+    if (sf) sf.innerHTML =
+      '<div class="streak-chip"><span class="sc-ico">&#128293;</span><div><b>' + streak() + ' day streak</b><small>Aaj kuch tick karo toh continue.</small></div></div>' +
+      '<a class="side-user" href="#/profile"><span class="avatar big">' + initials() + '</span>' +
+      '<span class="su-txt"><b>' + esc(nm) + '</b><small>' + esc(p.tag || "CSE-AIML · 2029") + '</small></span><span class="chev2">&#8250;</span></a>';
+  }
+  function bellMenuFill() {
+    var el = document.getElementById("bellMenu");
+    if (!el) return;
+    var alerts = navAlerts();
+    var h = '<div class="drop-title">Alerts</div>';
+    Object.keys(alerts).forEach(function (k) {
+      h += '<a class="drop-item" href="' + ({ review: "#/review", apply: "#/apply", roadmap: "#/roadmap", sheet: "#/sheet", aipath: "#/aipath", projects: "#/projects" }[k] || "#/home") + '"><span class="di-dot"></span>' + esc(alerts[k]) + "</a>";
+    });
+    if (!Object.keys(alerts).length) h += '<div class="drop-item dim">Sab theek chal rha hai &#10024;</div>';
+    el.innerHTML = h;
+  }
+  function userMenuFill() {
+    var el = document.getElementById("userMenu");
+    if (!el) return;
+    var dark = (state.appearance || {}).theme === "dark";
+    el.innerHTML = '<div class="drop-title">' + esc((state.profile && state.profile.name) || "Vanshika") + "</div>" +
+      '<a class="drop-item" href="#/profile">&#128100; Profile</a>' +
+      '<a class="drop-item" href="#/settings">&#9881;&#65039; Settings</a>' +
+      '<button class="drop-item" data-action="themetoggle">' + (dark ? "&#9728;&#65039; Light mode" : "&#127769; Dark mode") + "</button>" +
+      '<button class="drop-item" data-action="export">&#11015;&#65039; Backup download</button>';
+  }
+  function renderProfile() {
+    var p = state.profile || {};
+    var h = head("me · account", 'Profile <span class="accent">card</span>.', "Tumhara account — naam, tagline, links. Sab kuch app mein.");
+    h += '<div class="card"><div class="profile-head">';
+    h += '<span class="avatar xl">' + initials() + "</span><div>";
+    h += '<div class="ph-name">' + esc(p.name || "Vanshika") + "</div>";
+    h += '<div class="ph-tag">' + esc(p.tag || "CSE-AIML · 2029") + "</div></div></div>";
+    h += '<div class="grid2" style="margin-top:14px">';
+    h += '<div class="field"><label>Name</label><input id="pfName" value="' + esc(p.name || "") + '" placeholder="Vanshika"></div>';
+    h += '<div class="field"><label>Tagline</label><input id="pfTag" value="' + esc(p.tag || "") + '" placeholder="CSE-AIML · 2029"></div>';
+    h += '<div class="field"><label>GitHub</label><input id="pfGit" value="' + esc(p.github || "") + '" placeholder="github.com/username"></div>';
+    h += '<div class="field"><label>LinkedIn</label><input id="pfLi" value="' + esc(p.linkedin || "") + '" placeholder="linkedin.com/in/username"></div>';
+    h += "</div>";
+    h += '<div class="field"><label>Bio</label><textarea id="pfBio" rows="3" placeholder="Kuch lines apne baare mein...">' + esc(p.bio || "") + "</textarea></div>";
+    h += '<div class="row" style="margin-top:10px"><button class="btn primary" data-action="saveprofile2">Save profile</button>';
+    h += '<button class="btn ghost" data-action="progcard">&#128444;&#65039; Progress card</button></div>';
+    h += "</div>";
+    h += '<div class="stats4">';
+    h += '<div class="stat"><div class="n">' + activeDays() + '</div><div class="l">Active days</div></div>';
+    h += '<div class="stat"><div class="n">' + streak() + '</div><div class="l">Streak</div></div>';
+    h += '<div class="stat"><div class="n">' + totalSolved() + '</div><div class="l">Problems</div></div>';
+    h += '<div class="stat"><div class="n">' + state.mad.day + '</div><div class="l">Posts</div></div>';
+    h += "</div>";
+    document.getElementById("page-profile").innerHTML = h;
+    save();
+  }
+
   var TITLES = {
     aipath: "AI Path", apex: "Milestones",
     prep: "Apply Prep", interviewkit: "Interview Kit",
@@ -3392,7 +3401,7 @@
     roadmap: "Roadmap", plan: "Plan", review: "Review · DRIFT.", ppo: "PPO & Network",
     apply: "Apply", tracker: "Tracker",
     hackathons: "Hackathons · ORBIT.", opensource: "Open Source · BEYOND.", content: "Content · INFINYX.",
-    checklists: "Checklists", settings: "Settings"
+    checklists: "Checklists", settings: "Settings", profile: "Profile"
   };
   var RENDER = {
     aipath: renderAiPath,
@@ -3408,7 +3417,7 @@
     home: renderHome, sheet: renderSheet, cscore: renderCscore, skills: renderSkills, projects: renderProjects, roadmap: renderRoadmap, ppo: renderPpo,
     roadmap: renderRoadmap, plan: renderPlan, review: renderReview, cscore: renderCscore, ppo: renderPpo, apply: renderApply, tracker: renderTracker,
     hackathons: renderHackathons, opensource: renderOpensource, content: renderContent,
-    checklists: renderChecklists, settings: renderSettings
+    checklists: renderChecklists, settings: renderSettings, profile: renderProfile
   };
   var NAV_TREE = [
     { icon: "&#9679;", label: "Home", href: "#/home", key: "home" },
@@ -3478,7 +3487,7 @@
     el.innerHTML = h;
   }
 
-  var PAGE_GROUP = { sheet: "loop", codearena: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me" };
+  var PAGE_GROUP = { sheet: "loop", codearena: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me" };
   function route() {
     var name = (location.hash || "#/home").replace("#/", "").split("?")[0];
     if (!RENDER[name]) name = "home";
@@ -3498,6 +3507,7 @@
       if (errEl) errEl.innerHTML = '<div class="card"><div class="sub">Load issue: ' + esc(e.message) + " — Ctrl+Shift+R se refresh karo.</div></div>";
     }
     renderSideNav(name);
+    renderChrome();
     var pgEl = document.getElementById("page-" + name) || document.getElementById("page-track");
     if (pgEl && PAGE_GROUP[name] && pgEl.insertAdjacentHTML) {
       pgEl.insertAdjacentHTML("afterbegin", navChips(PAGE_GROUP[name], name));
@@ -4027,6 +4037,42 @@
         if (jbox) jbox.value = ATS_ROLES[rk2].name + " — " + ATS_ROLES[rk2].trig.slice(0, 3).join(", ");
         atsCheck();
       }
+    } else if (a === "themetoggle") {
+      if (!state.appearance) state.appearance = {};
+      state.appearance.theme = state.appearance.theme === "dark" ? "light" : "dark";
+      applyAppearance(); closeMenus(); save(); route();
+      toast(state.appearance.theme === "dark" ? "Dark mode on 🌙" : "Light mode on ☀️");
+    } else if (a === "settheme") {
+      if (!state.appearance) state.appearance = {};
+      state.appearance.theme = t.getAttribute("data-t");
+      applyAppearance(); save(); renderSettings();
+    } else if (a === "setaccent") {
+      if (!state.appearance) state.appearance = {};
+      state.appearance.accent = t.getAttribute("data-t");
+      applyAppearance(); save(); renderSettings();
+    } else if (a === "togglereduce") {
+      if (!state.appearance) state.appearance = {};
+      state.appearance.reduceMotion = !state.appearance.reduceMotion;
+      applyAppearance(); save(); renderSettings();
+    } else if (a === "bellmenu") {
+      var bm = document.getElementById("bellMenu");
+      var wasOpen = bm && bm.classList.contains("show");
+      closeMenus();
+      if (bm && !wasOpen) { bellMenuFill(); bm.classList.add("show"); }
+    } else if (a === "usermenu") {
+      var um = document.getElementById("userMenu");
+      var wasOpen2 = um && um.classList.contains("show");
+      closeMenus();
+      if (um && !wasOpen2) { userMenuFill(); um.classList.add("show"); }
+    } else if (a === "saveprofile2") {
+      var p2 = state.profile || {};
+      p2.name = ((document.getElementById("pfName") || {}).value || "").trim() || p2.name || "Vanshika";
+      p2.tag = ((document.getElementById("pfTag") || {}).value || "").trim();
+      p2.github = ((document.getElementById("pfGit") || {}).value || "").trim();
+      p2.linkedin = ((document.getElementById("pfLi") || {}).value || "").trim();
+      p2.bio = ((document.getElementById("pfBio") || {}).value || "").trim();
+      state.profile = p2;
+      save(); renderChrome(); renderProfile(); toast("Profile saved ✓");
     } else if (a === "export") {
       var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       var url = URL.createObjectURL(blob), link = document.createElement("a");
@@ -4128,7 +4174,9 @@
         f.value = "";
       });
     }
+    applyAppearance();
     route();
+    renderChrome();
     fetch("livedata.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (ld) {
       if (!ld) return;
       var changed = false;

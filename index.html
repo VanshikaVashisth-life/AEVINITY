@@ -39,12 +39,20 @@
   <div class="main-wrap">
     <header class="top">
       <button class="iconbtn ham" data-action="togglesidebar">&#9776;</button>
-      <div class="top-title" id="topTitle">Home</div>
+      <button class="top-search" data-action="palopen">
+        <span class="ts-ico">&#128269;</span>
+        <span class="ts-ph">Search your roadmap, skills, problems...</span>
+        <span class="ts-kbd">Ctrl K</span>
+      </button>
       <div class="top-actions">
-        <button class="iconbtn" data-action="palopen" title="Search (Ctrl+K)">&#128269;</button>
-        <button class="iconbtn" data-action="export" title="Backup">&#8681;</button>
+        <button class="iconbtn bell" data-action="bellmenu" title="Alerts">&#128276;<span class="bell-dot" id="bellDot"></span></button>
+        <button class="iconbtn userbtn" data-action="usermenu" title="Account">
+          <span class="avatar" id="topAvatar">V</span><span class="uname" id="topName">Vanshika</span>
+        </button>
         <input type="file" id="importFile" accept="application/json" hidden>
       </div>
+      <div class="dropmenu" id="bellMenu"></div>
+      <div class="dropmenu" id="userMenu"></div>
     </header>
 
     <main>
@@ -69,6 +77,7 @@
       <section id="page-content" class="page"></section>
       <section id="page-checklists" class="page"></section>
       <section id="page-settings" class="page"></section>
+      <section id="page-profile" class="page"></section>
     </main>
   </div>
 
