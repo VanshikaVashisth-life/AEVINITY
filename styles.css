@@ -714,9 +714,23 @@ html[data-theme="dark"] .gh-sub,html[data-theme="dark"] .fc-sub{color:#9DB2CE}
 .ph-tag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#8B9BB2;margin-top:4px}
 
 /* ── chrome polish: no overflow, thoughtful icons, clear heatmap ── */
-.top-actions{min-width:0;flex-shrink:0;display:flex;align-items:center;gap:8px}
-.userbtn{max-width:190px;min-width:0}
-.uname{max-width:112px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{min-width:0;flex-shrink:0;display:flex;align-items:center;gap:10px}
+.top-div{width:1px;height:22px;background:var(--line);flex:none}
+.iconbtn.bell{position:relative;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  color:#5E7391;background:transparent;border:1px solid transparent;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.iconbtn.bell:hover{background:#EDF2FB;color:#22324B;border-color:#D8E2F0}
+.bell-dot{position:absolute;top:1px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:99px;
+  background:#B05B5B;color:#fff;font-size:9px;font-weight:800;display:none;align-items:center;justify-content:center;
+  font-family:var(--mono);box-shadow:0 2px 6px rgba(176,91,91,.4)}
+.userbtn{display:flex;align-items:center;gap:9px;flex:none;padding:5px 10px 5px 5px;border-radius:99px;
+  border:1px solid transparent;cursor:pointer;background:transparent;transition:background .16s,border-color .16s}
+.userbtn:hover{background:#EDF2FB;border-color:#D8E2F0}
+.avatar{width:33px;height:33px;border-radius:50%;background:linear-gradient(135deg,#26344E,#3E5A85);color:#F5F8FC;
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.02em;
+  box-shadow:0 2px 8px rgba(38,52,78,.28);flex:none}
+.uname{font-size:13px;font-weight:650;color:#22324B;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.u-chev{color:#8B9BB2;flex:none}
+@media (max-width:1180px){.uname{display:none}.userbtn{padding:5px}}
 .top{overflow:visible}
 .side-ico{width:27px;height:27px;border-radius:9px;display:flex;align-items:center;justify-content:center;
   font-size:12px;flex:none;transition:transform .18s var(--spring)}
