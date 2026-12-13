@@ -503,7 +503,7 @@
       '<div class="item"><div class="grow"><div class="d">− Income tax (new regime · on taxable ' + r2(taxable) + ")</div></div><div class=\"t\">" + r2(tax) + "</div></div>" +
       '<div class="item"><div class="grow"><div class="d">− Professional tax (approx)</div></div><div class="t">' + r2(pt) + "</div></div>" +
       '<div class="item"><div class="grow"><div class="t">Annual take-home</div></div><div class="t">' + r2(annual) + "</div></div>" +
-      '<div class="item"><div class="grow"><div class="t">Monthly in-hand ≈</div></div><div class="t" style="color:#2E7D5B;font-size:16px">' + r2(monthly) + "</div></div>" +
+      '<div class="item"><div class="grow"><div class="t">Monthly in-hand ≈</div></div><div class="t" style="color:#4A7A5E;font-size:16px">' + r2(monthly) + "</div></div>" +
       '<div class="sub" style="margin-top:8px">FY 2026-27 new regime: slabs 0-4L nil · 4-8L 5% · 8-12L 10% · 12-16L 15% · 16-20L 20% · 20-24L 25% · 24L+ 30% · std deduction &#8377;75k · &#8377;12L tak zero tax. Assumptions: basic = ' + Math.round(basicPct * 100) + "% of CTC, employer PF 12%, gratuity 4.81%. Bonus/RSU alag se add karo.</div>";
   }
 
@@ -651,7 +651,7 @@
     var tb = TYPE_BADGE[d.type] || "";
     var h = '<div class="item"><div class="grow">';
     h += '<div class="m">' + esc(d.type || "PLAN") + " · by " + esc(d.to) + " · " + (days < 0 ? "window passed" : days === 0 ? "ABHI" : "in " + days + " days") + "</div>";
-    h += '<div class="t"' + (urgent ? ' style="color:#B8484A"' : "") + ">" + esc(d.title) + "</div></div>";
+    h += '<div class="t"' + (urgent ? ' style="color:#B05B5B"' : "") + ">" + esc(d.title) + "</div></div>";
     if (d.link) h += '<span class="btn small ' + (urgent ? "primary" : "ghost") + '" data-action="openlink" data-url="' + esc(d.link) + '">Open &#8599;</span>';
     return h + "</div>";
   }
@@ -1046,7 +1046,7 @@
     data.forEach(function (b, i) {
       var h2 = Math.round((H - pad * 2) * (b.n / max));
       var x = pad + i * bw + bw * 0.18, y = H - pad - h2;
-      ctx.fillStyle = i === data.length - 1 ? "#B8484A" : "#16233E";
+      ctx.fillStyle = i === data.length - 1 ? "#B05B5B" : "#16233E";
       ctx.fillRect(x, y, bw * 0.64, Math.max(2, h2));
       ctx.fillStyle = "#16233E"; ctx.font = "10px monospace"; ctx.textAlign = "center";
       ctx.fillText(String(b.n), x + bw * 0.32, y - 4);
@@ -1227,6 +1227,9 @@
     DATA.pipeline.forEach(function (f) { if (!bProj && projStatus(f) === "active") bProj = f; });
     if (!bProj) DATA.pipeline.forEach(function (f) { if (!bProj && projStatus(f) === "upcoming") bProj = f; });
     if (!bProj) return state.buildAssign.queue;
+    if (state.buildAssign.last !== k) {
+      state.buildAssign.queue = state.buildAssign.queue.filter(function (q) { return q.date === k; });
+    }
     var assigned = state.buildAssign.queue;
     var used = {};
     assigned.forEach(function (q) { used[q.key] = true; });
@@ -1273,6 +1276,9 @@
   function aiDaily() {
     var k = todayKey();
     if (!state.aiAssign) state.aiAssign = { last: "", queue: [] };
+    if (state.aiAssign.last !== k) {
+      state.aiAssign.queue = state.aiAssign.queue.filter(function (q) { return q.date === k; });
+    }
     if (state.aiAssign.last === k) return state.aiAssign.queue;
     var queue = state.aiAssign.queue, used = {};
     queue.forEach(function (q) { used[q.key] = true; });
@@ -1388,13 +1394,14 @@
     aiQ.slice(0, aiCap).forEach(function (q) {
       var exk2 = "exp-ai-" + q.key;
       push({ done: false, pending: q.date !== todayKey(), act: "aitick", k: 'data-key="' + esc(q.key) + '"', title: esc(q.topic), chip: "AI PATH", time: "~45 min",
-        right: '<span class="fbtn" data-action="taskexp" data-key="' + exk2 + '">' + (expTask === exk2 ? "&#9650;" : "Kaise?") + "</span>" });
-      if (expTask === exk2) rows.push({ htmlOnly: true });
+        right: '<span class="fbtn" data-action="taskexp" data-key="' + exk2 + '">' + (expTask === exk2 ? "&#9650; Band" : "Kaise?") + "</span>",
+        expAfter: expTask === exk2 ? '<div class="taskexp">' + esc(topicGuide(q.topic, q.where)) + '<br><b>&#10003; tick = AI PATH page mein bhi auto-tick + revision schedule.</b></div>' : "" });
     });
     bQueue.slice(0, bCap).forEach(function (q) {
       var exk3 = "exp-b-" + q.key;
       push({ done: false, pending: q.date !== todayKey(), act: "buildtask", k: 'data-key="' + esc(q.key) + '"', title: esc(q.task), chip: "FORGE", time: "~40 min",
-        right: '<span class="fbtn" data-action="taskexp" data-key="' + exk3 + '">' + (expTask === exk3 ? "&#9650;" : "Kaise?") + "</span>" });
+        right: '<span class="fbtn" data-action="taskexp" data-key="' + exk3 + '">' + (expTask === exk3 ? "&#9650; Band" : "Kaise?") + "</span>",
+        expAfter: expTask === exk3 ? '<div class="taskexp">' + buildHow(q.task) + "</div>" : "" });
     });
     push({ done: !!rec.auto.career, act: "task", k: 'data-k="career"', title: confirmed.length ? "Apply / track " + confirmed.length + " live opportunities" : "Networking: 1 connect + 1 DM", chip: "CAREER", time: "~20 min" });
     push({ done: !!rec.auto.mad, act: "task", k: 'data-k="mad"', title: "LOOP. post + 1 connect + 1 problem explain", chip: "DRIFT", time: "~10 min" });
@@ -1417,20 +1424,11 @@
     h += '<div class="fc-title">Today&#8217;s focus</div>';
     h += '<div class="fc-sub">' + doneN + " of " + rows.length + " tasks complete</div></div>";
     h += '<div class="ring" style="--p:' + pct + '"><span>' + doneN + "/" + rows.length + "</span></div></div>";
-    var expHtml = "";
-    rows.forEach(function (o, ix) {
+    rows.forEach(function (o) {
       if (o.htmlOnly) return;
       h += frow(o);
-      if (expTask && o.right && o.right.indexOf(expTask) >= 0 && expTask.indexOf("exp-ai-") === 0) {
-        var qk = expTask.slice(7);
-        aiQ.forEach(function (q) { if (q.key === qk) expHtml = '<div class="taskexp">' + esc(topicGuide(q.topic, q.where)) + "</div>"; });
-      }
-      if (expTask && o.right && o.right.indexOf(expTask) >= 0 && expTask.indexOf("exp-b-") === 0) {
-        var bk2 = expTask.slice(6);
-        bQueue.forEach(function (q) { if (q.key === bk2) expHtml = '<div class="taskexp">' + buildHow(q.task) + "</div>"; });
-      }
+      if (o.expAfter) h += o.expAfter;
     });
-    h += expHtml;
     h += '<div class="fc-foot">';
     h += '<button class="btn small primary" data-action="timertoggle"><span id="timerDisp">' + fmtTime(timerSec) + "</span> &#183; " + (timerRunning ? "Pause" : "Focus") + "</button>";
     h += '<button class="btn small ghost" data-action="timerreset">Reset</button>';
@@ -1788,7 +1786,7 @@
     h += '<span></span></div><div class="cal">';
     cols.forEach(function (col) {
       var mlab = "";
-      col.forEach(function (c) { if (c.dom <= 7 && !mlab) mlab = MON[c.month]; });
+      col.forEach(function (c) { if (c.dom === 1 && !mlab) mlab = MON[c.month]; });
       h += '<div class="calcol"><div class="calmlab">' + esc(mlab) + "</div>";
       for (var r = 0; r < 7; r++) {
         var c2 = col[r];
@@ -2865,7 +2863,7 @@
   function setGhToken(t) { try { localStorage.setItem("mad-gh-token", t); } catch (e) {} }
   function syncStatus(msg, good) {
     var el = document.getElementById("syncStatus");
-    if (el) { el.textContent = msg; el.style.color = good ? "#2E7D5B" : ""; }
+    if (el) { el.textContent = msg; el.style.color = good ? "#4A7A5E" : ""; }
   }
   function ghHeaders(token) {
     return { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
@@ -3364,15 +3362,42 @@
     if (!Object.keys(alerts).length) h += '<div class="drop-item dim">Sab theek chal rha hai &#10024;</div>';
     el.innerHTML = h;
   }
+  /* ---------- accounts (lightweight — is device pe multiple users) ---------- */
+  var ACCTS_KEY = "mad-accounts-v1";
+  function loadAccts() {
+    try {
+      var a = JSON.parse(localStorage.getItem(ACCTS_KEY));
+      if (a && a.list && a.list.length) return a;
+    } catch (e) {}
+    return { active: "van", list: [{ id: "van", name: (state.profile && state.profile.name) || "Vanshika" }] };
+  }
+  function saveAccts(a) { try { localStorage.setItem(ACCTS_KEY, JSON.stringify(a)); } catch (e) {} }
+  function acctKey(id) { return id === "van" ? KEY : KEY + "::" + id; }
+  function switchAccount(id) {
+    var a = loadAccts();
+    try { localStorage.setItem(acctKey(a.active), JSON.stringify(state)); } catch (e) {}
+    a.active = id;
+    saveAccts(a);
+    closeMenus();
+    location.hash = "#/home";
+    location.reload();
+  }
   function userMenuFill() {
     var el = document.getElementById("userMenu");
     if (!el) return;
     var dark = (state.appearance || {}).theme === "dark";
-    el.innerHTML = '<div class="drop-title">' + esc((state.profile && state.profile.name) || "Vanshika") + "</div>" +
+    var accts = loadAccts();
+    var h = '<div class="drop-title">' + esc((state.profile && state.profile.name) || "Vanshika") + "</div>" +
       '<a class="drop-item" href="#/profile">&#128100; Profile</a>' +
       '<a class="drop-item" href="#/settings">&#9881;&#65039; Settings</a>' +
       '<button class="drop-item" data-action="themetoggle">' + (dark ? "&#9728;&#65039; Light mode" : "&#127769; Dark mode") + "</button>" +
-      '<button class="drop-item" data-action="export">&#11015;&#65039; Backup download</button>';
+      '<button class="drop-item" data-action="export">&#11015;&#65039; Backup download</button>' +
+      '<div class="drop-title">Switch account</div>';
+    accts.list.forEach(function (ac) {
+      h += '<button class="drop-item' + (ac.id === accts.active ? " on" : "") + '" data-action="switchacct" data-id="' + esc(ac.id) + '">&#128101; ' + esc(ac.name) + (ac.id === accts.active ? " &#10003;" : "") + "</button>";
+    });
+    h += '<button class="drop-item" data-action="newacct">＋ New account</button>';
+    el.innerHTML = h;
   }
   function renderProfile() {
     var p = state.profile || {};
@@ -3473,18 +3498,28 @@
     if (!el) return;
     var alerts = navAlerts();
     var dot = function (key) { return alerts[key] ? '<span class="nav-dot" title="' + esc(alerts[key]) + '"></span>' : ""; };
+    var ICO = {
+      "Home": ["#3E6494", "#E3EBF6"], "Learn": ["#3E6494", "#E3EBF6"],
+      "Build": ["#4A7A5E", "#E9F1EC"], "Career": ["#9C7B3D", "#F6EAE0"],
+      "Events": ["#2C4C7C", "#DCE6F3"], "Plan": ["#5E7391", "#E8EEF7"],
+      "Me": ["#B05B5B", "#F6E4E4"]
+    };
+    function ico(label, glyph) {
+      var c = ICO[label] || ["#5E7391", "#E8EEF7"];
+      return '<i class="side-ico" style="background:' + c[1] + ";color:" + c[0] + '">' + glyph + "</i>";
+    }
     var h = "";
     NAV_TREE.forEach(function (item, gi) {
       if (item.group) { h += '<div class="side-group">' + esc(item.group) + "</div>"; return; }
       if (!item.children) {
-        h += '<a class="side-item' + (activeKey === item.key ? " active" : "") + '" href="' + item.href + '"><i>' + item.icon + "</i>" + esc(item.label) + dot(item.key) + "</a>";
+        h += '<a class="side-item' + (activeKey === item.key ? " active" : "") + '" href="' + item.href + '">' + ico(item.label, item.icon) + esc(item.label) + dot(item.key) + "</a>";
         return;
       }
       var hasActive = item.children.some(function (c) { return c.key === activeKey; });
       var childDot = item.children.some(function (c) { return alerts[c.key]; });
       var open = navOpen[gi] === undefined ? hasActive : navOpen[gi];
       h += '<div class="side-parent' + (hasActive ? " active-parent" : "") + '" data-action="navtoggle" data-g="' + gi + '">';
-      h += "<i>" + item.icon + "</i>" + esc(item.label) + (childDot ? '<span class="nav-dot"></span>' : "") + '<span class="chev2">' + (open ? "&#9652;" : "&#9662;") + "</span></div>";
+      h += ico(item.label, item.icon) + esc(item.label) + (childDot ? '<span class="nav-dot"></span>' : "") + '<span class="chev2">' + (open ? "&#9652;" : "&#9662;") + "</span></div>";
       if (open) {
         h += '<div class="side-children">';
         item.children.forEach(function (c) {
@@ -3779,7 +3814,20 @@
       state.checks[list][ix] = !state.checks[list][ix]; save(); renderChecklists();
     } else if (a === "trackcheck") {
       var tkey = t.getAttribute("data-key");
-      state.checks.tracks[tkey] = !state.checks.tracks[tkey];
+      var nowOn = !state.checks.tracks[tkey];
+      state.checks.tracks[tkey] = nowOn;
+      if (!nowOn && tkey.indexOf("ap-") === 0) {
+        var p5 = tkey.split("-");
+        var stg = DATA.aipath[+p5[1]];
+        var g5 = stg && stg.groups[+p5[2]];
+        var tt5 = g5 && g5.topics[+p5[3]];
+        if (tt5) {
+          if (!state.aiAssign) state.aiAssign = { last: "", queue: [] };
+          var ex5 = state.aiAssign.queue.some(function (q) { return q.key === tkey; });
+          if (!ex5) state.aiAssign.queue.unshift({ key: tkey, topic: tt5, where: "Stage " + stg.no + " · " + (g5.title || ""), date: todayKey() });
+          toast("Wapas queue mein aa gaya — home pe dikhega");
+        }
+      }
       save(); route();
     } else if (a === "skillcheck") {
       var skk = t.getAttribute("data-key");
@@ -3789,7 +3837,20 @@
       save(); renderSkills();
     } else if (a === "buildcheck") {
       var bkk = t.getAttribute("data-key");
-      state.checks.build[bkk] = !state.checks.build[bkk];
+      var bOn = !state.checks.build[bkk];
+      state.checks.build[bkk] = bOn;
+      if (!bOn) {
+        var bp = bkk.split("-");
+        var proj2 = DATA.pipeline.filter(function (f) { return f.id === bp[0]; })[0];
+        var ph2 = proj2 && proj2.phases[+bp[1]];
+        var tk2 = ph2 && ph2.tasks[+bp[2]];
+        if (tk2) {
+          if (!state.buildAssign) state.buildAssign = { last: "", queue: [] };
+          var exb = state.buildAssign.queue.some(function (q) { return q.key === bkk; });
+          if (!exb) state.buildAssign.queue.unshift({ key: bkk, name: proj2.name, task: tk2, date: todayKey() });
+          toast("Build task wapas queue mein");
+        }
+      }
       save(); renderProjects();
     } else if (a === "itemcheck") {
       var ilist = t.getAttribute("data-list"), ikey = t.getAttribute("data-key");
@@ -3874,7 +3935,7 @@
       if (stp2 && lpo) {
         lpo.value = liFill(stp2.value);
         var lc = document.getElementById("liCount");
-        if (lc) { lc.textContent = lpo.value.length + " / 3000"; lc.style.color = lpo.value.length > 3000 ? "#B34A4A" : ""; }
+        if (lc) { lc.textContent = lpo.value.length + " / 3000"; lc.style.color = lpo.value.length > 3000 ? "#B05B5B" : ""; }
         toast("Post generate ho gayi — edit karke post karo");
       }
     } else if (a === "licopy") {
@@ -4046,6 +4107,16 @@
         if (jbox) jbox.value = ATS_ROLES[rk2].name + " — " + ATS_ROLES[rk2].trig.slice(0, 3).join(", ");
         atsCheck();
       }
+    } else if (a === "switchacct") {
+      switchAccount(t.getAttribute("data-id"));
+    } else if (a === "newacct") {
+      var anm = prompt("Naye account ka naam?");
+      if (!anm || !anm.trim()) return;
+      var acs = loadAccts();
+      var nid = "a" + Date.now();
+      acs.list.push({ id: nid, name: anm.trim() });
+      saveAccts(acs);
+      switchAccount(nid);
     } else if (a === "themetoggle") {
       if (!state.appearance) state.appearance = {};
       state.appearance.theme = state.appearance.theme === "dark" ? "light" : "dark";
