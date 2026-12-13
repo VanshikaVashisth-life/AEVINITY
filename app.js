@@ -1765,18 +1765,21 @@
       end = yEnd < new Date() ? yEnd : new Date();
       end.setHours(0, 0, 0, 0);
     }
-    var days = [], total = 0;
+    var days = [], total = 0, activeN = 0, bestRun = 0, run = 0;
+    var todayK = keyOf(new Date());
     for (var d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       var k = keyOf(d), rec = state.daily[k], n = 0, lvl = 0;
       if (rec) {
         n = (rec.probs || 0);
         if (rec.auto) ["dsa", "build", "career", "mad", "ai"].forEach(function (x) { if (rec.auto[x]) n++; });
-        if (n > 0) lvl = 1;
-        if (n >= 3) lvl = 2;
-        if (n >= 5) lvl = 3;
-        if (n >= 8) lvl = 4;
         total += n;
       }
+      if (n > 0) lvl = 1;
+      if (n >= 3) lvl = 2;
+      if (n >= 5) lvl = 3;
+      if (n >= 8) lvl = 4;
+      if (n > 0) { activeN++; run++; if (run > bestRun) bestRun = run; }
+      else run = 0;
       days.push({ k: k, lvl: lvl, n: n, dom: d.getDate(), month: d.getMonth() });
     }
     var cols = [];
@@ -1790,13 +1793,21 @@
       h += '<div class="calcol"><div class="calmlab">' + esc(mlab) + "</div>";
       for (var r = 0; r < 7; r++) {
         var c2 = col[r];
-        if (c2) h += '<div class="calcell l' + c2.lvl + '" title="' + esc(c2.k) + " · " + c2.n + ' points"></div>';
+        if (c2) h += '<div class="calcell l' + c2.lvl + (c2.k === todayK ? " today" : "") + '" title="' + esc(c2.k) + " &#183; " + (c2.n ? c2.n + " points" : "rest") + '"></div>';
         else h += '<div class="calcell empty"></div>';
       }
       h += "</div>";
     });
-    h += '</div></div><div class="callegend"><span>' + total + " activity points &#183; " + (contribMode === "365" ? "last 365 days" : contribMode) + "</span>";
-    h += '<span class="calleg">Less <i class="calcell l0"></i><i class="calcell l1"></i><i class="calcell l2"></i><i class="calcell l3"></i><i class="calcell l4"></i> More</span></div></div>';
+    h += '</div></div>';
+    h += '<div class="calstats">';
+    h += '<div class="cstat"><b>' + activeN + "</b><span>active days</span></div>";
+    h += '<div class="cstat"><b>' + bestRun + "</b><span>longest streak</span></div>";
+    h += '<div class="cstat"><b>' + total + "</b><span>activity points</span></div>";
+    h += '<div class="cstat"><b>' + (contribMode === "365" ? "365d" : contribMode) + "</b><span>window</span></div>";
+    h += "</div>";
+    h += '<div class="callegend"><span class="calleg">Less <i class="calcell l0"></i><i class="calcell l1"></i><i class="calcell l2"></i><i class="calcell l3"></i><i class="calcell l4"></i> More</span>';
+    h += '<span class="calscale">0 &#183; 1-2 &#183; 3-4 &#183; 5-7 &#183; 8+ pts/day</span></div>';
+    h += "</div>";
     return h;
   }
   function renderReview() {
@@ -1869,9 +1880,9 @@
       h += '<span class="chip' + (contribMode === ym2 ? " on" : "") + '" data-action="contribmode" data-t="' + ym2 + '">' + (ym2 === "365" ? "Last 365 days" : ym2) + "</span>";
     });
     h += "</div>";
-    h += '<div class="card"><div class="card-title"><h2>Contribution graph</h2><span class="tag">GitHub-style activity</span></div>';
+    h += '<div class="card"><div class="card-title"><h2>Contribution journey</h2><span class="tag">har square = ek din</span></div>';
     h += contribGrid();
-    h += '<div class="sub">Har square = ek din. Green jitna gehra, din utna productive! &#183; <b>Is hafte: ' + weekHours() + " study hours</b> (timer se auto-log hota hai).</div></div>";
+    h += '<div class="sub">Jitna gehra blue, din utna productive &#183; aaj ka din <b>gold ring</b> mein &#183; <b>Is hafte: ' + weekHours() + " study hours</b> (timer se auto-log hota hai).</div></div>";
 
     var revs2 = dueRevisions();
     h += '<div class="card"><div class="card-title"><h2>Revision queue</h2><span class="tag">' + revs2.length + " due</span></div>";
