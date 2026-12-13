@@ -20,6 +20,15 @@ Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
 
 ---
 
+## 🧪 Try it — 2 tarike
+
+| | Kaise | Kab |
+|---|---|---|
+| **🌐 Live app** | **https://aevum-endless.vercel.app** — kholo aur bas, shuru | abhi, kuch bhi install nahi |
+| **📦 Offline file** | [AEVUM-App-offline.html](AEVUM-App-offline.html) download karo → browser mein kholo | internet ke bina bhi — single file, poora app |
+
+
+
 > **Problem:** ek CS student ke goals 6 jagah bikhre hote hain — Notion, Excel, TUF, Google Calendar, LinkedIn drafts. Har tool ek slice deta hai, koi nahi bolta *"aaj KYA karna hai."*
 >
 > **AEVUM** = DSA (Striver A2Z 455), CS Core, AI curriculum, projects pipeline, opportunities, content system — sab ek jagah, zero login. Daily use hota hai.
