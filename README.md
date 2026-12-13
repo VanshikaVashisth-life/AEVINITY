@@ -4,7 +4,7 @@
 
 ![status](https://img.shields.io/badge/status-LIVE-FFC531) ![stack](https://img.shields.io/badge/stack-vanilla%20JS-blue) ![build](https://img.shields.io/badge/build-zero-orange) ![tests](https://img.shields.io/badge/tests-smoke%20suite-green)
 
-**Live:** https://infinyx-endless.vercel.app · **Problem ye tha:** ek student ke goals 6 jagah bikhre hote hain (Notion, Excel, TUF, Google Calendar, LinkedIn drafts). Har tool ek slice deta hai — koi nahi bolta "aaj KYA karna hai".
+**Live:** https://aevum-endless.vercel.app · **Problem ye tha:** ek student ke goals 6 jagah bikhre hote hain (Notion, Excel, TUF, Google Calendar, LinkedIn drafts). Har tool ek slice deta hai — koi nahi bolta "aaj KYA karna hai".
 
 ---
 

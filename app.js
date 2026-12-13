@@ -772,7 +772,7 @@
   function liApiUrl() {
     var host = (window.location && window.location.hostname) || "";
     if ((location.protocol === "https:" || location.protocol === "http:") && host.indexOf("vercel.app") !== -1) return "api/post-linkedin";
-    return "https://infinyx-endless.vercel.app/api/post-linkedin";
+    return "https://aevum-endless.vercel.app/api/post-linkedin";
   }
   function liPostIt(text) {
     if (!text) { toast("Pehle post generate karo"); return; }
@@ -1103,7 +1103,7 @@
       x.fillStyle = "#B08A45"; x.font = "italic 26px Georgia";
       x.fillText("Complete hona zaroori nahi, chalta rehna zaroori hai.", 72, 1120);
       x.fillStyle = "#FFFFFF"; x.font = "20px monospace";
-      x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  infinyx-endless.vercel.app", 72, 1165);
+      x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  aevum-endless.vercel.app", 72, 1165);
       cv.toBlob(function (blob) {
         var url = URL.createObjectURL(blob), link = document.createElement("a");
         link.href = url; link.download = "aevum-progress-" + todayKey() + ".png";
