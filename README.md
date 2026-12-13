@@ -1,4 +1,4 @@
-# INFINYX — Endless by design
+# AEVUM — Endless by design
 
 > **Personal learning platform** ek CS student ke liye — jo daily use hota hai: DSA (Striver A2Z 455), CS Core, AI curriculum, projects pipeline, internships/opportunities, aur content system — sab ek jagah, zero login.
 
@@ -67,10 +67,10 @@
 ## 🚀 Setup
 
 ```bash
-git clone https://github.com/VanshikaVashisth-life/INFINYX && cd INFINYX
+git clone https://github.com/VanshikaVashisth-life/INFINYX && cd AEVUM
 python3 serve.py        # → http://localhost:4173
 ```
-Deploy: push to GitHub → Vercel (Framework: Other). Optional env vars for LinkedIn posting: `LINKEDIN_TOKEN`, `INFINYX_POST_KEY`.
+Deploy: push to GitHub → Vercel (Framework: Other). Optional env vars for LinkedIn posting: `LINKEDIN_TOKEN`, `AEVUM_POST_KEY`.
 
 ## ⚠️ Known limitations / next
 
@@ -80,4 +80,4 @@ Deploy: push to GitHub → Vercel (Framework: Other). Optional env vars for Link
 
 ---
 
-**INFINYX — Endless by design.** Complete hona zaroori nahi, chalta rehna zaroori hai. ⚡
+**AEVUM — Endless by design.** Complete hona zaroori nahi, chalta rehna zaroori hai. ⚡

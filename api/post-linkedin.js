@@ -1,6 +1,6 @@
 /**
- * INFINYX — one-click LinkedIn posting backend (Vercel Serverless Function)
- * POST /api/post-linkedin   { text, ping? }   header: x-infinyx-key
+ * AEVUM — one-click LinkedIn posting backend (Vercel Serverless Function)
+ * POST /api/post-linkedin   { text, ping? }   header: x-aevum-key
  *
  * LinkedIn Posts API (current): POST https://api.linkedin.com/rest/posts
  *  - scope: w_member_social (+ openid profile for person URN)
@@ -8,7 +8,7 @@
  *  - 201 + post URN in x-restli-id header
  * Env vars (Vercel project settings):
  *  LINKEDIN_TOKEN    — access token (OAuth 2.0 tools se, ~60 din valid)
- *  INFINYX_POST_KEY  — shared secret (app ki setup card mein same key)
+ *  AEVUM_POST_KEY  — shared secret (app ki setup card mein same key)
  */
 
 // "little text" format: reserved chars must be escaped or LinkedIn eats them
@@ -21,13 +21,13 @@ function escapeLittleText(t) {
 
 module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-infinyx-key");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-aevum-key");
   res.setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  const key = req.headers["x-infinyx-key"] || (req.body && req.body.key) || "";
-  const expected = process.env.INFINYX_POST_KEY || "";
-  if (!expected) return res.status(500).json({ ok: false, error: "Server setup pending: INFINYX_POST_KEY env set nahi hai" });
+  const key = req.headers["x-aevum-key"] || (req.body && req.body.key) || "";
+  const expected = process.env.AEVUM_POST_KEY || "";
+  if (!expected) return res.status(500).json({ ok: false, error: "Server setup pending: AEVUM_POST_KEY env set nahi hai" });
   if (key !== expected) return res.status(403).json({ ok: false, error: "Key mismatch — app ki setup card mein wahi key daalo jo Vercel env mein hai" });
 
   const token = process.env.LINKEDIN_TOKEN || "";
@@ -43,7 +43,7 @@ module.exports = async function handler(req, res) {
 
   try {
     // person URN — userinfo ka `sub` (cold start pe ek baar fetch, phir cache)
-    if (!global.__infinyxLiUrn) {
+    if (!global.__aevumLiUrn) {
       const ui = await fetch("https://api.linkedin.com/v2/userinfo", {
         headers: { Authorization: "Bearer " + token }
       });
@@ -53,11 +53,11 @@ module.exports = async function handler(req, res) {
       }
       const uj = await ui.json();
       if (!uj.sub) return res.status(502).json({ ok: false, error: "userinfo mein sub nahi mila — scopes check karo (openid profile)" });
-      global.__infinyxLiUrn = "urn:li:person:" + uj.sub;
+      global.__aevumLiUrn = "urn:li:person:" + uj.sub;
     }
 
     const body = {
-      author: global.__infinyxLiUrn,
+      author: global.__aevumLiUrn,
       commentary: escapeLittleText(text),
       visibility: "PUBLIC",
       distribution: {

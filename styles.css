@@ -1,4 +1,4 @@
-/* INFINYX — Endless by design · navy canvas + beige paper */
+/* AEVUM — Endless by design · navy canvas + beige paper */
 :root{
   --bg:#0F1D33; --bg2:#0A1628; --paper:#FFFFFF; --paper2:#EEF3FA; --line:#D6DFED;
   --ink:#EAF1FB; --ink2:#16233E; --dim:#9DB2CE; --dim2:#64779A;
@@ -513,7 +513,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--link);box-shadow:0 0 
     transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
-/* ================= PAPER-CUT LUXURY — the INFINYX identity =================
+/* ================= PAPER-CUT LUXURY — the AEVUM identity =================
    materials: white paper · navy ribbon · steel-blue lahars · bronze hairlines */
 .logo-ribbon{background:transparent;padding:2px}
 .logo-ribbon svg{display:block}

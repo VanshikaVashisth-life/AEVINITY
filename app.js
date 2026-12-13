@@ -1,4 +1,4 @@
-/* INFINYX — Endless by design · platform v3 (sidebar IA) */
+/* AEVUM — Endless by design · platform v3 (sidebar IA) */
 (function () {
   "use strict";
 
@@ -349,14 +349,14 @@
   }
   function icsStamp(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
   function buildICS() {
-    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//INFINYX//EN//", "CALSCALE:GREGORIAN"];
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AEVUM//EN//", "CALSCALE:GREGORIAN"];
     function pushEvent(uid, allDay, start, end, summary, desc) {
-      lines.push("BEGIN:VEVENT", "UID:" + uid + "@infinyx", "DTSTAMP:" + icsStamp(new Date()));
+      lines.push("BEGIN:VEVENT", "UID:" + uid + "@aevum", "DTSTAMP:" + icsStamp(new Date()));
       if (allDay) lines.push("DTSTART;VALUE=DATE:" + start, "DTEND;VALUE=DATE:" + end);
       else lines.push("DTSTART:" + start, "DTEND:" + end);
       lines.push("SUMMARY:" + String(summary).replace(/[\n\r]/g, " "));
       if (desc) lines.push("DESCRIPTION:" + String(desc).replace(/[\n\r]/g, " "));
-      lines.push("BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:INFINYX reminder", "END:VALARM", "END:VEVENT");
+      lines.push("BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:AEVUM reminder", "END:VALARM", "END:VEVENT");
     }
     var today = todayKey();
     allDeadlines().forEach(function (d, i) {
@@ -697,8 +697,8 @@
     if (st.apps > 0) out.push(["good", st.apps + " applications is hafte. Numbers game — aise hi chalte raho."]);
     else if (applyWindow) out.push(["bad", "LIVE apply window chal raha hai aur is hafte 0 applications — abhi ye sabse important kaam hai. 3-5 bhejo (CAREER > Tracker)."]);
     else out.push(["warn", "Is hafte koi LIVE application window nahi thi — theek hai. Networking (1-2 DMs/week) chalti rahe."]);
-    if (st.posts >= 2) out.push(["good", "INFINYX: " + st.posts + " posts — consistency = compounding audience."]);
-    else out.push(["warn", "INFINYX: sirf " + st.posts + " post(s). Ek DRIFT. week-review post banta hai."]);
+    if (st.posts >= 2) out.push(["good", "AEVUM: " + st.posts + " posts — consistency = compounding audience."]);
+    else out.push(["warn", "AEVUM: sirf " + st.posts + " post(s). Ek DRIFT. week-review post banta hai."]);
     if (st.streak >= 5) out.push(["good", "Streak " + st.streak + " din — solid! Yahi compound karta hai."]);
     else if (st.streak >= 2) out.push(["warn", "Streak " + st.streak + " din. 5+ target karo."]);
     else out.push(["bad", "Streak toot rahi hai. Daily 1 problem — non-negotiable."]);
@@ -780,7 +780,7 @@
     toast("Posting to LinkedIn...");
     fetch(liApiUrl(), {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-infinyx-key": state.li.key },
+      headers: { "Content-Type": "application/json", "x-aevum-key": state.li.key },
       body: JSON.stringify({ text: text })
     }).then(function (r) {
       return r.json().then(function (j) { return { s: r.status, j: j || {} }; });
@@ -1079,7 +1079,7 @@
       x.fillStyle = "#0F1D33"; x.fillRect(0, 0, 1000, 1250);
       x.strokeStyle = "#B08A45"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
       x.fillStyle = "#B08A45"; x.font = "bold 48px Georgia";
-      x.fillText("∞ INFINYX", 72, 132);
+      x.fillText("∞ AEVUM", 72, 132);
       x.fillStyle = "#FFFFFF"; x.font = "22px monospace";
       x.fillText("E N D L E S S   B Y   D E S I G N", 72, 172);
       x.fillStyle = "#FFFFFF"; x.font = "bold 78px Georgia";
@@ -1106,7 +1106,7 @@
       x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  infinyx-endless.vercel.app", 72, 1165);
       cv.toBlob(function (blob) {
         var url = URL.createObjectURL(blob), link = document.createElement("a");
-        link.href = url; link.download = "infinyx-progress-" + todayKey() + ".png";
+        link.href = url; link.download = "aevum-progress-" + todayKey() + ".png";
         document.body.appendChild(link); link.click();
         setTimeout(function () { URL.revokeObjectURL(url); if (link.remove) link.remove(); }, 600);
       });
@@ -1206,7 +1206,7 @@
   function buildHow(task) {
     var HOW = {
       "GitHub repo + Vercel pe hello page deploy": "Kya karna hai: (1) github.com pe naya repo banao — naam 'a2z-tracker' (2) ek index.html file banao: sirf &lt;h1&gt;My A2Z Tracker&lt;/h1&gt; (3) Vercel.com → Add New → Project → ye repo import → Deploy (4) Live URL copy karo → repo ke About mein paste. DONE jab: browser mein URL kholo aur heading dikhe. ⏱ 30 min.",
-      "HTML/CSS skeleton: header, steps grid, footer (dark theme)": "⚠️ CONFUSION CLEAR: ye task tumhara APNA tracker banaana hai — INFINYX app ko samajhna NAHI hai! Ye alag portfolio project hai (repo: a2z-tracker). Kya karna hai: (1) index.html: header (title + 1-line tagline), beech mein 18 khali step cards ka grid, footer (2) style.css: dark background, light cards (3) phone mein kholo — teeno sections dikhne chahiye. ⏱ 45 min.",
+      "HTML/CSS skeleton: header, steps grid, footer (dark theme)": "⚠️ CONFUSION CLEAR: ye task tumhara APNA tracker banaana hai — AEVUM app ko samajhna NAHI hai! Ye alag portfolio project hai (repo: a2z-tracker). Kya karna hai: (1) index.html: header (title + 1-line tagline), beech mein 18 khali step cards ka grid, footer (2) style.css: dark background, light cards (3) phone mein kholo — teeno sections dikhne chahiye. ⏱ 45 min.",
       "Data model: 18 steps + problem counts (JSON file)": "Kya karna hai: (1) data.js banao — 18 objects: {step: 1, name: 'Learn the basics', total: 31} (Striver A2Z ke steps) (2) app.js mein se console.log(data) karo (3) DevTools (F12) → Console mein 18 objects dikhne chahiye. DONE jab: console mein data dikhe. ⏱ 30 min.",
       "Step cards with progress bars (done/total per step)": "Kya karna hai: (1) app.js: data se cards RENDER karo (2) har card mein progress bar: done ÷ total (3) done count localStorage se padho. DONE jab: refresh ke baad bars dikhein. ⏱ 45 min.",
       "Add-problem form + localStorage save": "Kya karna hai: (1) input box + 'Add' button (2) click pe done count +1 aur localStorage.setItem(...) (3) page refresh karo — count wahi rehna chahiye. DONE jab: refresh ke baad count same rahe. ⏱ 30 min.",
@@ -1214,7 +1214,7 @@
       "Mobile responsive + filters (all/unsolved/solved)": "Kya karna hai: (1) CSS media query: screen &lt; 600px pe grid 1 column (2) 3 filter buttons: All / Unsolved / Solved. DONE jab: phone mein sahi dikhe + filters chalein. ⏱ 45 min.",
       "README with screenshots + live link": "Kya karna hai: (1) README.md: project kya hai, live link, 2 screenshots (2) screenshot lo (Win+Shift+S) → repo mein drag. DONE jab: repo page pe README sahi dikhe. ⏱ 20 min.",
       "'Share progress' card (copy text for LinkedIn)": "Kya karna hai: (1) ek 'Share' button — click pe summary text copy (2) text: progress % + streak + link. DONE jab: copy karke paste kar sako. ⏱ 20 min.",
-      "FORGE. post: 'I built my own DSA tracker'": "Kya karna hai: INFINYX app → Content → LinkedIn Post Studio → naya format ya ye line add karo: 'I built my own DSA tracker from scratch! 🔗 link'. Ek click mein post. DONE jab: LinkedIn pe live ho. ⏱ 15 min."
+      "FORGE. post: 'I built my own DSA tracker'": "Kya karna hai: AEVUM app → Content → LinkedIn Post Studio → naya format ya ye line add karo: 'I built my own DSA tracker from scratch! 🔗 link'. Ek click mein post. DONE jab: LinkedIn pe live ho. ⏱ 15 min."
     };
     if (HOW[task]) return HOW[task];
     return "Is task ka chhota plan: (1) 1 line mein likho ki exact output kya dikhega (2) 25 min ka timer lagao aur shuru karo (3) VISUALLY check kiye bina done mat marko (4) atak gaye toh task ke exact words YouTube pe search karo — 90% baar koi chhota tutorial mil jaata hai. ⏱ 30-45 min.";
@@ -1355,7 +1355,7 @@
     h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#8CA5C1" stroke-width="11" stroke-linecap="round" transform="translate(4,4)"/>';
     h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#26344E" stroke-width="11" stroke-linecap="round"/>';
     h += "</svg>";
-    h += '<div class="lux-word">INFINYX<span class="lux-dot">.</span></div>';
+    h += '<div class="lux-word">AEVUM<span class="lux-dot">.</span></div>';
     h += '<div class="lux-tag">E N D L E S S &#160;&#160;B Y&#160;&#160; D E S I G N</div>';
     h += '<div class="lux-verts">LOOP. &#183; ORBIT. &#183; FORGE. &#183; BEYOND. &#183; QUEST. &#183; DRIFT. &#183; APEX.</div>';
     h += "</div>";
@@ -1741,7 +1741,7 @@
     h += '<div class="field"><label>Problems target</label><input data-path="week.snap.target" value="' + esc(state.week.snap.target) + '"></div>';
     h += '<div class="field"><label>#1 Goal</label><input data-path="week.snap.career" value="' + esc(state.week.snap.career) + '"></div></div>';
     h += '<div class="field"><label>Build task</label><input data-path="week.snap.dev" value="' + esc(state.week.snap.dev) + '"></div>';
-    h += '<div class="field"><label>INFINYX content plan</label><input data-path="week.snap.mad" value="' + esc(state.week.snap.mad) + '"></div>';
+    h += '<div class="field"><label>AEVUM content plan</label><input data-path="week.snap.mad" value="' + esc(state.week.snap.mad) + '"></div>';
     h += "</div>";
 
     h += '<div class="card"><div class="card-title"><h2>Month plan</h2><span class="tag">now: ' + esc(ml) + "</span></div>";
@@ -1936,7 +1936,7 @@
     h += '<div class="stat"><div class="n">' + st.tasksDone + "/" + st.tasksTot + '</div><div class="l">Tasks done</div></div>';
     h += '<div class="stat"><div class="n">' + st.streak + '</div><div class="l">Streak</div></div></div>';
     h += '<div class="stats3"><div class="stat"><div class="n">' + st.apps + '</div><div class="l">Applications</div></div>';
-    h += '<div class="stat"><div class="n">' + st.posts + '</div><div class="l">INFINYX posts</div></div>';
+    h += '<div class="stat"><div class="n">' + st.posts + '</div><div class="l">AEVUM posts</div></div>';
     h += '<div class="stat"><div class="n">' + st.skills + '</div><div class="l">Skills ticked</div></div></div>';
     h += '<div class="card"><div class="card-title"><h2>Monthly problems — last 6 months</h2><span class="tag">trend</span></div>';
     h += monthlyChart();
@@ -1971,7 +1971,7 @@
     });
     h += "</div>";
 
-    h += '<div class="card"><div class="card-title"><h2>5. INFINYX week post — auto drafted</h2><button class="btn small primary" data-action="weekpost">Copy post</button></div>';
+    h += '<div class="card"><div class="card-title"><h2>5. AEVUM week post — auto drafted</h2><button class="btn small primary" data-action="weekpost">Copy post</button></div>';
     h += '<div class="tpl">' + esc(weekPost()) + "</div>";
     h += '<div class="sub">DRIFT. template tumhare data se bhara hai — copy karke LinkedIn pe daal do.</div></div>';
 
@@ -2230,7 +2230,7 @@
       ["app", "LinkedIn Developer app banao — developers.linkedin.com → My Apps → Create app", "https://developers.linkedin.com/apps"],
       ["products", "Products tab → 'Share on LinkedIn' + 'Sign In with LinkedIn using OpenID Connect' add karo", ""],
       ["token", "Auth tab → OAuth 2.0 tools → Access token generate (scopes: w_member_social openid profile)", ""],
-      ["env", "Vercel → Settings → Environment Variables → LINKEDIN_TOKEN (token) + INFINYX_POST_KEY (neeche wali key) → phir redeploy", "https://vercel.com/dashboard"],
+      ["env", "Vercel → Settings → Environment Variables → LINKEDIN_TOKEN (token) + AEVUM_POST_KEY (neeche wali key) → phir redeploy", "https://vercel.com/dashboard"],
       ["key", "Wahi key yahan paste karo aur Test dabao"]
     ];
     liSteps.forEach(function (s) {
@@ -2241,7 +2241,7 @@
       h += "</div>";
     });
     h += '<div class="row" style="margin-top:10px">';
-    h += '<input id="liKey" class="lita" style="flex:1" placeholder="INFINYX_POST_KEY yahan paste karo..." value="' + esc(state.li.key || "") + '">';
+    h += '<input id="liKey" class="lita" style="flex:1" placeholder="AEVUM_POST_KEY yahan paste karo..." value="' + esc(state.li.key || "") + '">';
     h += '<button class="btn small primary" data-action="lisavekey">Key save</button>';
     h += '<button class="btn small ghost" data-action="litest">Test connection</button></div>';
     h += '<div class="sub" style="margin-top:8px">Key kuch secret rakho (jaise vx-7f3k9m) — kisi ko mat dena. Pro tip: LinkedIn engagement subah 8-10 aur sham 5-7 peak pe hoti hai.</div>';
@@ -2413,7 +2413,7 @@
     h += '<div class="sub">Flow: jis device pe abhi kaam kiya hai wahan <b>PUSH</b> &#8594; doosre device pe <b>PULL</b>. Phone ke purane data ko bhi aise hi cloud pe la sakti ho (phone: Push &#8594; laptop: Pull).</div></div>';
 
     h += '<div class="card"><div class="card-title"><h2>About</h2></div>';
-    h += listRow("PLATFORM", "INFINYX — Endless by design · personal learning platform", "");
+    h += listRow("PLATFORM", "AEVUM — Endless by design · personal learning platform", "");
     h += listRow("JOURNEY", activeDays() + " active days · streak " + streak() + " din · Week " + planWeek(), "");
     h += listRow("LAST BACKUP", state.lastBackup ? esc(state.lastBackup) + (state.lastBackup === todayKey() ? " (aaj!)" : "") : "kabhi nahi — abhi lo!", "");
     h += listRow("STREAK", streak() + " din (DSA)", "");
@@ -2937,7 +2937,7 @@
         method: id ? "PATCH" : "POST",
         headers: ghHeaders(token),
         body: JSON.stringify({
-          description: "INFINYX \u2014 Track \u00b7 Cover \u00b7 Niche \u00b7 state backup (auto)",
+          description: "AEVUM \u2014 Track \u00b7 Cover \u00b7 Niche \u00b7 state backup (auto)",
           public: false,
           files: { "mad-state.json": { content: content } }
         })
@@ -3483,7 +3483,7 @@
     home: "Home", sheet: "Sheet · LOOP.", cscore: "CS Core", skills: "Skills", projects: "Projects · FORGE.",
     roadmap: "Roadmap", plan: "Plan", review: "Review · DRIFT.", ppo: "PPO & Network",
     apply: "Apply", tracker: "Tracker",
-    hackathons: "Hackathons · ORBIT.", opensource: "Open Source · BEYOND.", content: "Content · INFINYX.",
+    hackathons: "Hackathons · ORBIT.", opensource: "Open Source · BEYOND.", content: "Content · AEVUM.",
     checklists: "Checklists", settings: "Settings", profile: "Profile"
   };
   var RENDER = {
@@ -3592,7 +3592,7 @@
     var navs = document.querySelectorAll("[data-nav]");
     for (i = 0; i < navs.length; i++) navs[i].classList.toggle("active", navs[i].getAttribute("data-nav") === name);
     var tt = document.getElementById("topTitle");
-    if (tt) tt.textContent = TITLES[name] || "INFINYX";
+    if (tt) tt.textContent = TITLES[name] || "AEVUM";
     var sf = document.getElementById("sideFoot");
       sf.innerHTML = '<div class="fl">&#128293; streak <b>' + streak() + '</b> din</div><div class="fl">active days <b>' + activeDays() + "</b> &#183; W" + planWeek() + "</div>";
     try { RENDER[name](); } catch (e) {
@@ -3792,13 +3792,13 @@
       if (state.dsa.stars[sid]) delete state.dsa.stars[sid]; else state.dsa.stars[sid] = true;
       save(); route();
     } else if (a === "exportnotes") {
-      var lines = ["INFINYX NOTES — " + todayKey()];
+      var lines = ["AEVUM NOTES — " + todayKey()];
       Object.keys(state.notes || {}).forEach(function (k) {
         if (state.notes[k]) lines.push("\n## " + k + "\n" + state.notes[k]);
       });
       var blob = new Blob([lines.join("\n")], { type: "text/plain" });
       var url = URL.createObjectURL(blob), lk = document.createElement("a");
-      lk.href = url; lk.download = "infinyx-notes-" + todayKey() + ".txt";
+      lk.href = url; lk.download = "aevum-notes-" + todayKey() + ".txt";
       document.body.appendChild(lk); lk.click(); lk.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
       toast("Notes export ho gaye!");
@@ -4016,7 +4016,7 @@
     } else if (a === "litest") {
       if (!state.li.key) { toast("Pehle key save karo"); return; }
       toast("Testing connection...");
-      fetch(liApiUrl(), { method: "GET", headers: { "x-infinyx-key": state.li.key } }).then(function (r) {
+      fetch(liApiUrl(), { method: "GET", headers: { "x-aevum-key": state.li.key } }).then(function (r) {
         return r.json().then(function (j) { return { s: r.status, j: j || {} }; });
       }).then(function (res) {
         if (res.j.ok) {
@@ -4134,7 +4134,7 @@
       try {
         var blob = new Blob([buildICS()], { type: "text/calendar" });
         var url = URL.createObjectURL(blob), link = document.createElement("a");
-        link.href = url; link.download = "infinyx-calendar.ics";
+        link.href = url; link.download = "aevum-calendar.ics";
         document.body.appendChild(link); link.click();
         setTimeout(function () { URL.revokeObjectURL(url); if (link.remove) link.remove(); }, 500);
         toast("Calendar file ready — phone/calendar app mein import karo 📅");
@@ -4142,7 +4142,7 @@
     } else if (a === "gcalall") {
       var dl3 = nextDeadline();
       if (!dl3) { toast("Koi upcoming deadline nahi mili"); return; }
-      openUrl(gcalLink(dl3.r.task, ymLastDay(dl3.r.to), "INFINYX deadline — " + (dl3.r.type || "")));
+      openUrl(gcalLink(dl3.r.task, ymLastDay(dl3.r.to), "AEVUM deadline — " + (dl3.r.type || "")));
     } else if (a === "gcalsingle") {
       var exid2 = t.getAttribute("data-id");
       (state.exams || []).forEach(function (x) {
