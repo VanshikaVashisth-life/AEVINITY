@@ -1180,7 +1180,7 @@
     var a = {};
     var revs = dueRevisions();
     var g = milestoneGoal();
-    if (new Date().getDay() === 0) a.review = "Sunday review due";
+    if (new Date().getDay() === 0 && !(dayRec(todayKey()).auto || {}).sunday) a.review = "Sunday review due";
     if (revs.length) a.review = (a.review ? a.review + " · " : "") + revs.length + " revisions due";
     var dl = nextDeadline();
     if (dl && dl.days <= 3 && isEligible(dl.r.id)) a.apply = "deadline in " + dl.days + " din";
@@ -1820,6 +1820,19 @@
     var grade = score >= 80 ? "A — on fire!" : score >= 60 ? "B — solid week" : score >= 40 ? "C — thoda push karo" : "D — fresh start karo";
 
     var h = head("drift. · sunday ritual", "Week <span class='accent'>review</span>.", "3 hisse: (1) numbers khud aa jayenge (2) app bataayegi kahan ho (3) tum 2 min mein apni baat likho. Bas.");
+
+    /* Sunday ritual — explicit tick, bell auto-clears */
+    var sunDone = !!((dayRec(todayKey()).auto || {}).sunday);
+    h += '<div class="card tight' + (sunDone ? " done" : "") + '"><div class="row" style="justify-content:space-between"><div class="grow">';
+    h += '<div class="m">SUNDAY RITUAL &#183; ye teen step</div>';
+    h += '<div class="d">1. Neeche week score + feedback padho &#183; 2. Review questions fill karo &#183; 3. Flashcards ka ek round karo</div>';
+    h += "</div>";
+    if (sunDone) {
+      h += '<span class="badge green">&#10003; DONE — bell se hat gaya</span></div>';
+    } else {
+      h += '<button class="btn primary" data-action="sundaydone">&#10003; Sunday ritual done</button></div>';
+    }
+    h += "</div>";
 
     /* INSIGHTS — flagship analytics engine (pace projection + trend + weak radar) */
     var ps = paceStats();
@@ -4119,6 +4132,11 @@
         if (jbox) jbox.value = ATS_ROLES[rk2].name + " — " + ATS_ROLES[rk2].trig.slice(0, 3).join(", ");
         atsCheck();
       }
+    } else if (a === "sundaydone") {
+      var srec = dayRec(todayKey());
+      srec.auto.sunday = true;
+      save(); route();
+      toast("Sunday ritual done ✓ — bell se alert hat gaya!");
     } else if (a === "switchacct") {
       switchAccount(t.getAttribute("data-id"));
     } else if (a === "newacct") {
