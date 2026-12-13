@@ -1,10 +1,28 @@
-# AEVUM — Endless by design
+<div align="center">
 
-> **Personal learning platform** ek CS student ke liye — jo daily use hota hai: DSA (Striver A2Z 455), CS Core, AI curriculum, projects pipeline, internships/opportunities, aur content system — sab ek jagah, zero login.
+![AEVUM — endless by design](assets/aevum-hero.png)
 
-![status](https://img.shields.io/badge/status-LIVE-FFC531) ![stack](https://img.shields.io/badge/stack-vanilla%20JS-blue) ![build](https://img.shields.io/badge/build-zero-orange) ![tests](https://img.shields.io/badge/tests-smoke%20suite-green)
+# ∞ AEVUM
 
-**Live:** https://aevum-endless.vercel.app · **Problem ye tha:** ek student ke goals 6 jagah bikhre hote hain (Notion, Excel, TUF, Google Calendar, LinkedIn drafts). Har tool ek slice deta hai — koi nahi bolta "aaj KYA karna hai".
+**E N D L E S S &nbsp; B Y &nbsp; D E S I G N**
+
+*Latin for **eternity*** — isliye logo **∞**, isliye tagline *endless*, aur journey bhi.
+Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
+
+[![live](https://img.shields.io/badge/live-aevum--endless.vercel.app-3E6494)](https://aevum-endless.vercel.app)
+![stack](https://img.shields.io/badge/stack-vanilla%20JS-22324B)
+![build](https://img.shields.io/badge/build-zero-orange)
+![tests](https://img.shields.io/badge/tests-65%20checks-green)
+
+**🚀 [Open the app](https://aevum-endless.vercel.app)**
+
+</div>
+
+---
+
+> **Problem:** ek CS student ke goals 6 jagah bikhre hote hain — Notion, Excel, TUF, Google Calendar, LinkedIn drafts. Har tool ek slice deta hai, koi nahi bolta *"aaj KYA karna hai."*
+>
+> **AEVUM** = DSA (Striver A2Z 455), CS Core, AI curriculum, projects pipeline, opportunities, content system — sab ek jagah, zero login. Daily use hota hai.
 
 ---
 
