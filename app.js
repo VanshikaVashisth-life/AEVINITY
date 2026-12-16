@@ -156,7 +156,13 @@
   Object.keys(SEM_PROJ_SEED).forEach(function (sk) {
     if (!state.semProj[sk]) state.semProj[sk] = JSON.parse(JSON.stringify(SEM_PROJ_SEED[sk]));
     else Object.keys(SEM_PROJ_SEED[sk]).forEach(function (fk) { if (state.semProj[sk][fk] === undefined) state.semProj[sk][fk] = SEM_PROJ_SEED[sk][fk]; });
+    ["research", "architecture", "testing", "deployment", "documentation", "demo", "evaluation"].forEach(function (fk) {
+      if (state.semProj[sk][fk] === undefined) state.semProj[sk][fk] = "";
+    });
+    if (state.semProj[sk].approved === undefined) state.semProj[sk].approved = false;
   });
+  if (!state.liveChecked) state.liveChecked = {};
+  if (!state.aiLayer) state.aiLayer = { key: "", base: "", model: "" };
   if (!state.appearance) state.appearance = {};
   if (!state.appearance.theme) state.appearance.theme = "light";
   if (!state.cards) state.cards = {};
@@ -499,6 +505,29 @@
       '<div class="sub" style="margin-top:8px">Tip: ATS simple text parse karta hai — fancy columns/graphics mat rakho. Keywords exact form mein daalo (JD mein "Python" hai toh "Python" likho). Missing skills pehle SEEKHO, phir resume mein daalo — warna interview mein pakde jaate.</div>';
   }
 
+  /* ---------- optional generative layer for Copilot (approval-gated) ---------- */
+  function askAI(q, cb) {
+    var L = state.aiLayer || {};
+    if (!L.key) { toast("Pehle Settings → Copilot AI layer mein key daalo"); return; }
+    toast("AI se pooch rhi hoon...");
+    fetch((L.base || "https://api.openai.com/v1").replace(/\/+$/, "") + "/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + L.key },
+      body: JSON.stringify({
+        model: L.model || "gpt-4o-mini",
+        messages: [
+          { role: "system", content: "You are AEVUM Copilot - an advisory career coach for a B.Tech CSE-AIML student in India. Concise, practical, honest. You only advise; you never perform actions or claim you did." },
+          { role: "user", content: q }
+        ],
+        max_tokens: 400
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      var out = (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) ||
+        (j && j.error && j.error.message) || "No response";
+      cb(out);
+    }).catch(function (e) { cb("Error: " + (e && e.message ? e.message : "network/CORS — base URL check karo")); });
+  }
+
   /* ---------- AI Copilot (advisory — spec Part 20) ---------- */
   function copilot() {
     var tips = [];
@@ -704,13 +733,20 @@
     out.sort(function (a, b) { return a.to < b.to ? -1 : a.to > b.to ? 1 : 0; });
     return out;
   }
+  function provBadge(key) {
+    var lv = (state.liveRem || {})[key];
+    if (lv === true) return "&#9989; verified live" + (state.liveChecked && state.liveChecked[key] ? " (" + esc(state.liveChecked[key]) + ")" : "");
+    if (lv === false) return "&#128338; recurring pattern — estimated window, official site pe confirm karo";
+    return "&#10067; unverified — official source pe check karo";
+  }
   function deadlineRow(d) {
     var days = ymDaysLeft(d.to);
     var urgent = days <= 30;
     var tb = TYPE_BADGE[d.type] || "";
     var h = '<div class="item"><div class="grow">';
     h += '<div class="m">' + esc(d.type || "PLAN") + " · by " + esc(d.to) + " · " + (days < 0 ? "window passed" : days === 0 ? "ABHI" : "in " + days + " days") + "</div>";
-    h += '<div class="t"' + (urgent ? ' style="color:#B05B5B"' : "") + ">" + esc(d.title) + "</div></div>";
+    h += '<div class="t"' + (urgent ? ' style="color:#B05B5B"' : "") + ">" + esc(d.title) + "</div>";
+    h += '<div class="d">' + provBadge(d.key) + "</div></div>";
     if (d.link) h += '<span class="btn small ' + (urgent ? "primary" : "ghost") + '" data-action="openlink" data-url="' + esc(d.link) + '">Open &#8599;</span>';
     return h + "</div>";
   }
@@ -2292,6 +2328,13 @@
       h += '<div class="taskexp" style="margin-top:12px"><b>' + esc(ans.t) + "</b><br>" + ans.d + "</div>";
     }
     h += "</div>";
+    var L2 = state.aiLayer || {};
+    h += '<div class="card"><div class="card-title"><h2>Ask AI</h2><span class="tag">' + (L2.key ? "optional layer connected" : "key chahiye — Settings") + "</span></div>";
+    h += '<div class="sub">Generative layer — sirf suggestions. Verify karo, koi action khud nahi hoga.</div>';
+    h += '<div class="row" style="margin-top:8px"><textarea class="lita" id="aiQ" rows="3" style="flex:1" placeholder="Kuch bhi poocho — concept, plan, resume line..."></textarea></div>';
+    h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="askai">Ask AI</button></div>';
+    if (state.aiLast) h += '<div class="taskexp" style="margin-top:10px"><b>AI suggestion (verify karo):</b><br>' + esc(state.aiLast) + "</div>";
+    h += "</div>";
     h += '<div class="card"><div class="card-title"><h2>Suggestions</h2><span class="tag">priority order</span></div>';
     copilot().forEach(function (tip) {
       h += '<div class="item"><div class="grow"><div class="t">' + esc(tip.t) + '</div><div class="d">' + esc(tip.d) + "</div></div>";
@@ -2546,6 +2589,17 @@
     h += '<span class="sub">Theme, accent aur motion — sab yahin se.</span></div>';
     h += "</div>";
 
+    /* Copilot AI layer (optional, approval-gated) */
+    var L = state.aiLayer || {};
+    h += '<div class="card"><div class="card-title"><h2>Copilot AI layer (optional)</h2><span class="tag">generative · approval-gated</span></div>';
+    h += '<div class="sub">Rule-based copilot hamesha free hai. AI answers ke liye apni API key daalo — sirf is browser mein save hoti hai, server pe nahi. AI kabhi khud apply/send nahi karta.</div>';
+    h += '<div class="grid2" style="margin-top:8px">';
+    h += '<div class="field"><label>API key (OpenAI-compatible)</label><input id="aiKey" type="password" value="' + esc(L.key || "") + '" placeholder="sk-..."></div>';
+    h += '<div class="field"><label>Base URL (optional)</label><input id="aiBase" value="' + esc(L.base || "") + '" placeholder="https://api.openai.com/v1"></div>';
+    h += '<div class="field"><label>Model</label><input id="aiModel" value="' + esc(L.model || "") + '" placeholder="gpt-4o-mini"></div>';
+    h += "</div>";
+    h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="saveailayer">Save AI layer</button></div></div>';
+
     /* DSA revision intervals */
     h += '<div class="card"><div class="card-title"><h2>DSA revision intervals</h2><span class="tag">spaced repetition</span></div>';
     h += '<div class="sub">Din mein, comma separated (default 1, 3, 7, 14, 30). Configurable — flashcards ka SM-2 alag chalta hai.</div>';
@@ -2698,7 +2752,7 @@
     h += '<div class="sub">Har semester ka APNA project — naya challenge, higher complexity. Sab editable — apne ideas replace kar do.</div>';
     ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"].forEach(function (sk, ix) {
       var pj = state.semProj[sk] || {};
-      h += "<details><summary>SEM " + (ix + 1) + " &#183; " + esc(pj.title || "Untitled") + "</summary><div class='details-body'>";
+      h += "<details><summary>SEM " + (ix + 1) + " &#183; " + esc(pj.title || "Untitled") + (pj.approved ? " &#183; &#9989; APPROVED flagship" : " &#183; proposal — approve karo") + "</summary><div class='details-body'>";
       h += '<div class="field"><label>Project title</label><input data-semp="' + sk + '.title" value="' + esc(pj.title || "") + '"></div>';
       h += '<div class="field"><label>Problem statement</label><textarea class="lita" rows="2" data-semp="' + sk + '.problem">' + esc(pj.problem || "") + "</textarea></div>";
       h += '<div class="grid2">';
@@ -2711,6 +2765,17 @@
       h += "</div>";
       h += '<div class="field"><label>Resume line</label><input data-semp="' + sk + '.resume" value="' + esc(pj.resume || "") + '"></div>';
       h += '<div class="field"><label>Interview explanation (decision + trade-off)</label><input data-semp="' + sk + '.interview" value="' + esc(pj.interview || "") + '"></div>';
+      h += '<div class="grid2">';
+      h += '<div class="field"><label>Research (existing solutions)</label><input data-semp="' + sk + '.research" value="' + esc(pj.research || "") + '"></div>';
+      h += '<div class="field"><label>Architecture</label><input data-semp="' + sk + '.architecture" value="' + esc(pj.architecture || "") + '"></div>';
+      h += '<div class="field"><label>Testing plan</label><input data-semp="' + sk + '.testing" value="' + esc(pj.testing || "") + '"></div>';
+      h += '<div class="field"><label>Deployment</label><input data-semp="' + sk + '.deployment" value="' + esc(pj.deployment || "") + '"></div>';
+      h += '<div class="field"><label>Documentation</label><input data-semp="' + sk + '.documentation" value="' + esc(pj.documentation || "") + '"></div>';
+      h += '<div class="field"><label>Demo / evaluation</label><input data-semp="' + sk + '.demo" value="' + esc(pj.demo || "") + '"></div>';
+      h += "</div>";
+      h += '<div class="row" style="margin-top:10px">';
+      h += '<button class="btn ' + (pj.approved ? "ghost" : "primary") + '" data-action="approveproj" data-s="' + sk + '">' + (pj.approved ? "&#9989; Approved — hatao" : "&#10003; Isse flagship approve karo") + "</button>";
+      h += '<span class="sub">Approval = ye project is semester ka official flagship. Tab tak ye proposal hai.</span></div>';
       h += "</div></details>";
     });
     h += "</div>";
@@ -3849,6 +3914,24 @@
         state.contacts[cidx].status = FLOWC[(ci7 + 1) % FLOWC.length];
         save(); renderPpo();
       }
+    } else if (a === "approveproj") {
+      var psk = t.getAttribute("data-s");
+      if (state.semProj && state.semProj[psk]) {
+        state.semProj[psk].approved = !state.semProj[psk].approved;
+        save(); renderRoadmap();
+        toast(state.semProj[psk].approved ? "Flagship approved ✅" : "Wapas proposal");
+      }
+    } else if (a === "saveailayer") {
+      state.aiLayer = {
+        key: ((document.getElementById("aiKey") || {}).value || "").trim(),
+        base: ((document.getElementById("aiBase") || {}).value || "").trim(),
+        model: ((document.getElementById("aiModel") || {}).value || "").trim()
+      };
+      save(); renderSettings(); toast("AI layer saved ✓");
+    } else if (a === "askai") {
+      var aq = ((document.getElementById("aiQ") || {}).value || "").trim();
+      if (!aq) { toast("Kuch toh poocho"); return; }
+      askAI(aq, function (ans) { state.aiLast = ans; save(); renderCopilot(); });
     } else if (a === "dsaexport") {
       try {
         var payload = {
@@ -4512,6 +4595,7 @@
         if (ld[k] && typeof ld[k].live === "boolean" && state.liveRem[k] !== ld[k].live) {
           state.liveRem[k] = ld[k].live; changed = true;
         }
+        if (ld[k] && ld[k].checked) state.liveChecked[k] = ld[k].checked;
       });
       if (changed) { save(); route(); }
     }).catch(function () {});

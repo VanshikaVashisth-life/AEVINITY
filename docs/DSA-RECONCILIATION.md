@@ -37,8 +37,6 @@ Mapping data: `docs/dsa_reconciliation.json` (problem id → matched current tit
 
 **Nothing gets deleted, nothing gets fabricated.** The swap is a single reversible step awaiting your approval.
 
-## Options for you
+## ✅ DECISION (2026-12-16): **Option B — keep the current in-app sheet**
 
-- **A. Swap to current sheet** (recommended — placements ke liye current syllabus): I run step 3 + 4
-- **B. Keep old sheet** (it's still a complete, well-linked practice set): reconciliation stays as reference
-- **C. Dual view**: current sheet as primary + old sheet as "practice archive"
+The verified 455-problem set stays as the practice dataset (it is complete and fully linked). The reconciliation mapping remains in `docs/dsa_reconciliation.json` as reference. No data was changed. Future migration is possible anytime using the mapping + progress export.
