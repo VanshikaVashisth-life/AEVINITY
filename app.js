@@ -517,7 +517,8 @@
     var L = state.aiLayer || {};
     if (!L.key) { toast("Pehle Settings → Copilot AI layer mein key daalo"); return; }
     toast("AI se pooch rhi hoon...");
-    fetch((L.base || "https://api.openai.com/v1").replace(/\/+$/, "") + "/chat/completions", {
+    var base = (L.base || "https://api.openai.com/v1").replace(/\/+$/, "");
+    fetch(base + "/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + L.key },
       body: JSON.stringify({
@@ -528,11 +529,17 @@
         ],
         max_tokens: 400
       })
-    }).then(function (r) { return r.json(); }).then(function (j) {
-      var out = (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) ||
-        (j && j.error && j.error.message) || "No response";
-      cb(out);
-    }).catch(function (e) { cb("Error: " + (e && e.message ? e.message : "network/CORS — base URL check karo")); });
+    }).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, j: j }; }).catch(function () { return { status: r.status, j: null }; });
+    }).then(function (res) {
+      var j = res.j || {};
+      if (j.choices && j.choices[0] && j.choices[0].message) { cb(j.choices[0].message.content); return; }
+      var msg = (j.error && j.error.message) || ("HTTP " + res.status);
+      if (res.status === 401) msg = "Key invalid ya provider mismatch — " + base + " pe ye key kaam nahi karegi. Settings mein sahi provider ka preset dabao (OpenAI key = OpenAI, Groq key = Groq).";
+      else if (res.status === 404 || /model/i.test(msg)) msg = "Model name galat lag rha hai — Settings mein model check karo (jaise gpt-4o-mini, llama-3.3-70b-versatile).";
+      else if (res.status === 429) msg = "Rate limit / quota khatam — thodi der baad try karo.";
+      cb("API: " + msg);
+    }).catch(function (e) { cb("Network/CORS error: " + (e && e.message ? e.message : "") + " — base URL sahi hai? preset use karo"); });
   }
 
   /* ---------- Company prep profiles (interconnected with applications) ---------- */
@@ -2721,7 +2728,16 @@
     h += '<div class="field"><label>Base URL (optional)</label><input id="aiBase" value="' + esc(L.base || "") + '" placeholder="https://api.openai.com/v1"></div>';
     h += '<div class="field"><label>Model</label><input id="aiModel" value="' + esc(L.model || "") + '" placeholder="gpt-4o-mini"></div>';
     h += "</div>";
-    h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="saveailayer">Save AI layer</button></div></div>';
+    h += '<div class="tgroup">PRESET (provider choose karo)</div><div class="row">';
+    [["openai", "OpenAI"], ["groq", "Groq (free tier)"], ["openrouter", "OpenRouter"]].forEach(function (pv) {
+      h += '<button class="chip" data-action="aipreset" data-p="' + pv[0] + '">' + pv[1] + "</button>";
+    });
+    h += "</div>";
+    h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="saveailayer">Save AI layer</button>';
+    h += '<button class="btn ghost" data-action="aitest">Test key</button></div>';
+    h += '<div class="sub" style="margin-top:6px">Key galat bol rha hai? 99% provider mismatch hota hai — OpenAI ki key sirf OpenAI pe chalti hai, Gemini/Claude ki nahi. Upar preset dabao phir Test.</div>';
+    if (state.aiLast) h += '<div class="taskexp" style="margin-top:8px">' + esc(state.aiLast) + "</div>";
+    h += "</div>";
 
     /* DSA revision intervals */
     h += '<div class="card"><div class="card-title"><h2>DSA revision intervals</h2><span class="tag">spaced repetition</span></div>';
@@ -4169,6 +4185,29 @@
         return;
       }
       askAI(aq, function (ans) { state.aiLast = ans; save(); renderCopilot(); });
+    } else if (a === "aipreset") {
+      var pp = t.getAttribute("data-p");
+      var PRESETS = {
+        openai: { base: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+        groq: { base: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
+        openrouter: { base: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini" }
+      };
+      var P = PRESETS[pp];
+      if (P) {
+        if (!state.aiLayer) state.aiLayer = { key: "", base: "", model: "" };
+        state.aiLayer.base = P.base;
+        state.aiLayer.model = P.model;
+        save(); renderSettings();
+        toast(pp + " preset set ✓ — apni key paste karo → Save → Test");
+      }
+    } else if (a === "aitest") {
+      if (!state.aiLayer || !state.aiLayer.key) { toast("Pehle key paste + Save karo"); return; }
+      askAI("ping — sirf 'ok' likho", function (ans) {
+        var good = ans && ans.indexOf("API:") !== 0 && ans.indexOf("Network") !== 0;
+        state.aiLast = (good ? "✅ Key SAHI hai — test response: " : "❌ Problem: ") + ans;
+        save(); renderSettings();
+        toast(good ? "Key working ✓" : "Key issue — reason neeche dikha");
+      });
     } else if (a === "dsaexport") {
       try {
         var payload = {
