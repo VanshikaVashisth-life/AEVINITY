@@ -72,6 +72,8 @@ Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
 
 ## 🗺️ Features (16 pages)
 
+**Platform utilities:** one-click **backup/export + restore** (Settings), DSA progress export, data validation, automatic backup reminders · **Company-wise interview prep profiles** (process, DSA patterns, OA, tech/HR rounds, sourced experiences) · **Opportunity verification timestamps** (verified live / estimated / unverified + last-checked dates) · **Referral tracking** (referrer per application + contacts CRM + referral summary).
+
 | Section | What it does |
 |---|---|
 | **HOME** | Smart daily dashboard — next problems (problem-level, not topic), custom todos, AI-path + build tasks with carry-over, deadline engine, "Aaj ka focus" with due alerts |
@@ -103,7 +105,7 @@ Deploy: push to GitHub → Vercel (Framework: Other). Optional env vars for Link
 
 - localStorage is per-device (opt-in Gist sync exists) — multi-device is the #1 follow-up.
 - Opportunity liveness is heuristic (page-signals), not official APIs — manual confirm loop exists for that reason.
-- Tests are smoke-level (vm-sandbox DOM stubs); a real CI test runner is on the roadmap.
+- **Testing**: automated regression suite — **119 checks** (`tests/smoke.js`) runs on **every push via GitHub Actions** (`.github/workflows/test.yml`): render integrity, div-balance across all pages, engine math (milestones, pace, tax, SM-2 spaced revision), rules (mastered, Sunday/exam modes), persistence shapes, handlers.
 
 ---
 

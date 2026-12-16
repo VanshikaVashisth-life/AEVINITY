@@ -2298,6 +2298,18 @@
     h += '<div id="ctcOut" style="margin-top:8px"><div class="sub">CTC daalo aur Calculate dabao — full breakdown yahan dikhega.</div></div>';
     h += "</div>";
 
+    /* Referral tracker — interconnected with Contacts CRM + company profiles */
+    var refs = (state.apps || []).filter(function (ap) { return ap.referrer; });
+    h += '<div class="card"><div class="card-title"><h2>Referral tracker</h2><span class="tag">' + refs.length + " with referral</span></div>";
+    h += '<div class="sub">Applications jismein referrer hai. Referral status Contacts CRM mein log karo — yahan summary dikhti hai.</div>';
+    if (!refs.length) h += '<div class="sub">Abhi koi referral nahi — application add waqt "Referrer" field bharo, ya Contacts CRM se referral maango (status cycle mein "Referral" step).</div>';
+    refs.forEach(function (ap) {
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(ap.company) + " · " + esc(ap.role || "") + "</div>";
+      h += '<div class="d">Referrer: ' + esc(ap.referrer) + " &#183; application status: " + esc(ap.status || "—") + (ap.followup ? " &#183; follow-up: " + esc(ap.followup) : "") + "</div></div>";
+      h += '<a class="btn small ghost" href="#/ppo">CRM</a></div>';
+    });
+    h += "</div>";
+
     h += '<details' + (state.apps.length ? "" : " open") + "><summary>Add application</summary><div class='details-body'>";
     h += '<div class="grid2"><div class="field"><label>Company / Program</label><input id="fCompany" placeholder="Microsoft"></div>';
     h += '<div class="field"><label>Role</label><input id="fRole" placeholder="SWE Intern 2028"></div></div>';
