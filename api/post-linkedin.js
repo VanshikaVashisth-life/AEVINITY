@@ -26,7 +26,7 @@ module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
 
   const key = req.headers["x-aevum-key"] || (req.body && req.body.key) || "";
-  const expected = process.env.AEVUM_POST_KEY || "";
+  const expected = (process.env.AEVUM_POST_KEY || process.env.INFINYX_POST_KEY || "");
   if (!expected) return res.status(500).json({ ok: false, error: "Server setup pending: AEVUM_POST_KEY env set nahi hai" });
   if (key !== expected) return res.status(403).json({ ok: false, error: "Key mismatch — app ki setup card mein wahi key daalo jo Vercel env mein hai" });
 

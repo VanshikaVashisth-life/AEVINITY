@@ -983,6 +983,26 @@
     if (state.dsa.st && state.dsa.st[id] !== undefined) return +state.dsa.st[id];
     return state.dsa.probs[id] ? 3 : 0;
   }
+  /* Clear, documented counting definitions (spec: fix DSA analytics) —
+     Solved = status >= 2 (With Help or better) · Independent = status >= 3 · Mastered = 5 */
+  function dsaCounts() {
+    var c = { notStarted: 0, attempted: 0, withHelp: 0, independent: 0, revise: 0, mastered: 0, solved: 0, independentN: 0, total: 0 };
+    SHEET.forEach(function (s) {
+      s.subs.forEach(function (sub) {
+        sub.problems.forEach(function (p) {
+          c.total++;
+          var stt = statusOf(p.id);
+          if (stt === 0) c.notStarted++;
+          else if (stt === 1) c.attempted++;
+          else if (stt === 2) { c.withHelp++; c.solved++; }
+          else if (stt === 3) { c.independent++; c.solved++; c.independentN++; }
+          else if (stt === 4) { c.revise++; c.solved++; c.independentN++; }
+          else if (stt === 5) { c.mastered++; c.solved++; c.independentN++; }
+        });
+      });
+    });
+    return c;
+  }
   function setDsaStatus(id, target) {
     target = +target;
     var cur = statusOf(id);
@@ -1124,9 +1144,8 @@
     var solved = totalSolved(), tot = 0;
     SHEET.forEach(function (s) { s.subs.forEach(function (sub) { tot += sub.problems.length; }); });
     var starCount = Object.keys(state.dsa.stars || {}).length;
-    var stc = [0, 0, 0, 0, 0, 0];
-    SHEET.forEach(function (s) { s.subs.forEach(function (sub) { sub.problems.forEach(function (p) { stc[statusOf(p.id)]++; }); }); });
-    var items = [["all", "All " + tot], ["unsolved", "Unsolved " + (tot - solved)], ["solved", "Solved " + solved], ["starred", "Starred " + starCount], ["help", "With help " + stc[2]], ["ind", "Independent " + stc[3]], ["revneed", "Revise " + stc[4]], ["mastered", "Mastered " + stc[5]]];
+    var stc = dsaCounts();
+    var items = [["all", "All " + stc.total], ["unsolved", "Unsolved " + (stc.total - stc.solved)], ["solved", "Solved " + stc.solved], ["starred", "Starred " + starCount], ["help", "With help " + stc.withHelp], ["ind", "Independent " + stc.independent], ["revneed", "Revise " + stc.revise], ["mastered", "Mastered " + stc.mastered]];
     var h = '<div class="chips">';
     items.forEach(function (it) {
       h += '<span class="chip' + (sheetFilter === it[0] ? " on" : "") + '" data-action="sheetfilter" data-t="' + it[0] + '">' + esc(it[1]) + "</span>";
@@ -2021,6 +2040,9 @@
     h += '<div class="card"><div class="card-title"><h2>Insights</h2><span class="tag">pace · trend · radar</span></div>';
     h += '<div class="hero"><div class="big">' + ps.avg.toFixed(1) + ' <span class="accent">problems/day</span></div>';
     h += '<div class="sub">14-day average · Trend: ' + ps.trend + " · last 7 din: <b>" + ps.s7 + "</b> vs pehle ke 7: <b>" + ps.p7 + "</b> · 30-din consistency: <b>" + ps.consistency + "%</b></div></div>";
+    var dc = dsaCounts();
+    h += '<div class="item"><div class="grow"><div class="t">&#128202; DSA counting definitions (clear hai)</div>';
+    h += '<div class="d"><b>Solved ' + dc.solved + "</b> = With Help + Independent + Revision + Mastered &#183; <b>Independent " + dc.independentN + "</b> = khud solve kiya &#183; Mastered " + dc.mastered + " = independent + revised &#183; baaki: " + dc.attempted + " attempted, " + dc.notStarted + " not started</div></div></div>";
     h += '<div class="item"><div class="grow"><div class="t">📈 Pace projection (linear model)</div>';
     h += '<div class="d">Abhi ke pace (' + ps.avg.toFixed(1) + "/din) pe baaki <b>" + ps.remaining + " problems</b> ≈ " + (ps.etaDays ? "<b>" + ps.etaDays + " din</b>" : "—") + (ps.eta ? " → A2Z complete: <b>" + ps.eta + "</b>" : " — pace zero hai, 1 problem se shuru karo") + "</div></div></div>";
     h += '<div class="tgroup">WEEKLY TREND · problems per week (last 8)</div>';
@@ -2129,7 +2151,7 @@
     h += '<div class="card"><div class="card-title"><h2>Revision queue</h2><span class="tag">' + revs2.length + " due</span></div>";
     if (!revs2.length) h += '<div class="sub">Revision queue saaf hai — badhiya! Naye solve items auto-schedule hote hain.</div>';
     revs2.forEach(function (r2) {
-      h += '<div class="item"><div class="grow"><div class="t">' + esc(r2.r.label) + '</div><div class="d">cycle ' + ((r2.r.idx || 0) + 1) + "/4 &#183; due " + esc(r2.r.due) + "</div></div>";
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(r2.r.label) + '</div><div class="d">cycle ' + ((r2.r.idx || 0) + 1) + "/" + REV_GAPS.length + " &#183; due " + esc(r2.r.due) + (r2.r.hist && r2.r.hist.length ? " &#183; history: " + esc(r2.r.hist.slice(-3).join(", ")) : "") + "</div></div>";
       h += '<span class="btn small primary" data-action="revdone" data-key="' + esc(r2.key) + '">Revised &#10003;</span>';
       h += '<span class="btn small ghost" data-action="revforget" data-key="' + esc(r2.key) + '">Nahi yaad</span></div>';
     });
@@ -3285,6 +3307,7 @@
       if (ct.context) h += '<div class="d">&#128172; ' + esc(ct.context) + "</div>";
       if (ct.notes) h += '<div class="d">&#128221; ' + esc(ct.notes) + "</div>";
       if ((ct.log || []).length) h += '<div class="d">&#128220; last: ' + esc(ct.log[ct.log.length - 1]) + "</div>";
+      if (ct.status === "Referral" || ct.status === "Call/Meet") h += '<div class="d">&#127942; referral path active &#183; company profile se prep jodo</div>';
       h += "</div>";
       if (ct.url) h += '<span class="btn small ghost" data-action="openlink" data-url="' + esc(ct.url) + '">Profile</span>';
       h += '<span class="btn small ghost" data-action="addlog" data-i="' + ix + '">+ Log</span>';
@@ -3480,6 +3503,16 @@
       [["process", "Hiring process"], ["dsa", "DSA difficulty & patterns"], ["cs", "CS Core focus"], ["oa", "OA preparation"], ["tech", "Technical interview"], ["hr", "HR round"], ["exp", "Experiences (sources ke saath)"], ["link", "Official careers link"], ["ref", "Referral / contact status"]].forEach(function (f9) {
         h += '<div class="field"><label>' + f9[1] + '</label><input data-comp="' + ck + "." + f9[0] + '" value="' + esc(c9[f9[0]] || "") + '"></div>';
       });
+      var CG = [["process", "Process clear hai"], ["plan", "DSA/OA plan ready"], ["practice", "OA practice ki"], ["stories", "STAR stories ready"]];
+      var cgDone = 0;
+      h += '<div class="tgroup">PREP PROGRESS &#183; placement readiness</div>';
+      CG.forEach(function (cg) {
+        var ong = !!((c9.done || {})[cg[0]]);
+        if (ong) cgDone++;
+        h += '<div class="item" style="padding:7px 4px"><div class="check' + (ong ? " on" : "") + '" data-action="compcheck" data-k="' + ck + '" data-g="' + cg[0] + '">' + (ong ? "&#10003;" : "") + "</div>";
+        h += '<div class="grow"><div class="d">' + cg[1] + "</div></div></div>";
+      });
+      h += '<div class="sub">' + cgDone + "/4 ready &#183; STAR stories ke liye Interview Kit &#8594; STAR story bank</div>";
       h += "</div></details>";
     });
     h += "</div>";
@@ -3612,6 +3645,7 @@
   /* ================= SPACED REPETITION + APEX ================= */
   var REV_GAPS = (state.dsa && state.dsa.revIntervals && state.dsa.revIntervals.length >= 3) ? state.dsa.revIntervals.slice() : [1, 3, 7, 14, 30];
   function scheduleRev(key, label) {
+    if (!state.rev[key]) state.rev[key] = { idx: 0, hist: [] };
     if (!state.rev) state.rev = {};
     var d = new Date(); d.setDate(d.getDate() + REV_GAPS[0]);
     state.rev[key] = { label: label, idx: 0, due: keyOf(d) };
@@ -4057,6 +4091,13 @@
         state.contacts[cidx].status = FLOWC[(ci7 + 1) % FLOWC.length];
         save(); renderPpo();
       }
+    } else if (a === "compcheck") {
+      var cck = t.getAttribute("data-k"), ccg = t.getAttribute("data-g");
+      if (state.compPrep && state.compPrep[cck]) {
+        if (!state.compPrep[cck].done) state.compPrep[cck].done = {};
+        state.compPrep[cck].done[ccg] = !state.compPrep[cck].done[ccg];
+        save(); renderPrep();
+      }
     } else if (a === "gatecheck") {
       var gsk = t.getAttribute("data-s"), gk = t.getAttribute("data-g");
       if (state.semProj && state.semProj[gsk]) {
@@ -4174,6 +4215,8 @@
       var ritem = (state.rev || {})[rfk];
       if (ritem) {
         ritem.ef = Math.max(1.3, (ritem.ef || 2.5) - 0.2);
+        if (!ritem.hist) ritem.hist = [];
+        ritem.hist.push(todayKey() + " \u2717 forgot");
         ritem.iv = 1; ritem.idx = 0;
         var dd4 = new Date(); dd4.setDate(dd4.getDate() + 1);
         ritem.due = keyOf(dd4);
@@ -4262,6 +4305,8 @@
       if (item) {
         item.ef = Math.max(1.3, (item.ef || 2.5) + 0.1);
         item.iv = Math.min(90, Math.max(2, Math.round((item.iv || 3) * item.ef)));
+        if (!item.hist) item.hist = [];
+        item.hist.push(todayKey() + " \u2713 revised");
         item.idx = (item.idx || 0) + 1;
         if (item.idx >= REV_GAPS.length) { delete state.rev[rk]; }
         else { var dd3 = new Date(); dd3.setDate(dd3.getDate() + item.iv); item.due = keyOf(dd3); }
@@ -4757,7 +4802,12 @@
               if (!state.dsa.probs) state.dsa.probs = {};
               if (!state.checks) state.checks = {};
               ["resume", "edge", "skills", "skillsTime", "build", "cs", "li", "gh", "pf", "tracks"].forEach(function (kk) { if (!state.checks[kk]) state.checks[kk] = {}; });
-              save(); route(); toast("Backup restored!");
+              if (!state.checks.research) state.checks.research = {};
+              if (!state.contacts) state.contacts = [];
+              save();
+              var nP2 = Object.keys(state.dsa.probs || {}).length;
+              toast("Backup restored ✓ — " + nP2 + " problems · " + Object.keys(state.daily || {}).length + " days · " + (state.contacts.length) + " contacts");
+              route();
             } else toast("File sahi nahi");
           } catch (e) { toast("File sahi nahi"); }
         };

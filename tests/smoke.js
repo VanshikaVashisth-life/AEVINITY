@@ -41,7 +41,7 @@ for (const f of ['' + ROOT + '/data.js', '' + ROOT + '/sheetdata.js'])
 const code = fs.readFileSync('' + ROOT + '/app.js', 'utf8');
 const i = code.lastIndexOf('})();');
 vm.runInContext(code.slice(0, i) +
-  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
+  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, dsaCounts: dsaCounts, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
   code.slice(i), sandbox, { filename: 'app.js' });
 
 const t = sandbox.__t;
@@ -348,8 +348,24 @@ check('revforget resets interval', code.includes('ritem.iv = 1'));
 check('intervals configurable via settings input', code.includes('data-intervals'));
 check('revisions visible in queue', (t.renderReview(), els['page-review'].innerHTML.includes('Revision queue')));
 
+
+// ---- 7o. analytics definitions + recovery + placement prep (inspection round 2) ----
+const dc2 = t.dsaCounts();
+check('dsaCounts: solved = help+independent+rev+mast', dc2.solved === dc2.withHelp + dc2.independent + dc2.revise + dc2.mastered);
+check('independent count >= mastered', dc2.independentN >= dc2.mastered);
+t.renderReview();
+check('counting definitions visible in Insights', els['page-review'].innerHTML.includes('DSA counting definitions'));
+check('revision history dated', code.includes('item.hist.push(todayKey()') && code.includes('history: '));
+check('import recovery with summary', code.includes('Backup restored') && code.includes('problems \u00b7'));
+t.renderPrep();
+check('company prep progress gates', els['page-prep'].innerHTML.includes('PREP PROGRESS') && els['page-prep'].innerHTML.includes('compcheck'));
+st.contacts = [{ name: 'Ravi', status: 'Referral', log: [] }];
+t.renderPpo();
+check('referral path visible in contacts', els['page-ppo'].innerHTML.includes('referral path active'));
+check('README setup + CI documented', fs.readFileSync(ROOT + '/README.md', 'utf8').includes('node tests/smoke.js'));
+
 // ---- 8. handlers wired ----
-const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata'];
+const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck'];
 check('all shell handlers wired', H.every(hh => code.includes('a === "' + hh + '"')));
 
 console.log(pass + ' passed, ' + fail + ' failed');

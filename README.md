@@ -93,13 +93,18 @@ Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
 2. **Sunday:** review auto-due → week score → flashcard session → LinkedIn week post (auto-drafted).
 3. **Monthly:** milestone recalcs pace targets; token/deadline trackers warn early.
 
-## 🚀 Setup
+## 🚀 Setup & development
 
 ```bash
-git clone https://github.com/VanshikaVashisth-life/INFINYX && cd AEVUM
+git clone https://github.com/VanshikaVashisth-life/AEVUM && cd AEVUM
+node tests/smoke.js     # 119+ regression checks (same suite as CI)
 python3 serve.py        # → http://localhost:4173
 ```
-Deploy: push to GitHub → Vercel (Framework: Other). Optional env vars for LinkedIn posting: `LINKEDIN_TOKEN`, `AEVUM_POST_KEY`.
+
+**Deploy:** push to GitHub → Vercel (Framework: Other) — auto-deploys.
+**LinkedIn posting (optional):** Vercel env vars `LINKEDIN_TOKEN` + `INFINYX_POST_KEY` (a.k.a. `AEVUM_POST_KEY` — code accepts both).
+**Backup & recovery:** Settings → *Export backup* (JSON) + *Restore from file* + *Validate data*; Sheet → *Export DSA progress*. Import shows a summary (problems/days/contacts). Bell reminds weekly.
+**CI:** `test.yml` runs the regression suite on every push; `live-check.yml` refreshes opportunity/contest data daily.
 
 ## ⚠️ Known limitations / next
 
