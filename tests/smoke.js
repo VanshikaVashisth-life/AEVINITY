@@ -406,14 +406,20 @@ check('8 sem workspaces persist through save/reload', Object.keys(roundTrip.semP
 
 
 // ---- 7q. Ask AI works zero-config (rule-based fallback) ----
-check('Ask AI auto-falls back to rule engine', code.includes('Rule-based Copilot') && code.includes('kind3 = "aaj"'));
-check('AI key remains optional', code.includes('if (!L3.key)'));
+check('Ask AI auto-falls back to rule engine', code.includes('AI offline — rule-based jawab') && code.includes('kind3 = "aaj"'));
+check('AI key remains optional', code.includes('hasKey'));
 
 
 // ---- 7r. AI key diagnostics (provider presets + test) ----
 check('provider presets wired', code.includes('aipreset') && code.includes('api.groq.com') && code.includes('openrouter.ai'));
 check('key test + clear 401 guidance', code.includes('a === "aitest"') && code.includes('provider mismatch'));
 check('smart error mapping (401/404/429)', code.includes('Rate limit') && code.includes('Model name galat'));
+
+
+// ---- 7s. keyless built-in AI (zero setup) ----
+check('keyless AI default (pollinations)', code.includes('text.pollinations.ai/openai') && code.includes('isPoll'));
+check('rule-based fallback on AI failure', code.includes('AI offline — rule-based jawab'));
+check('no forced key anymore', !code.includes('Pehle Settings → Copilot AI layer mein key daalo'));
 
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest'];

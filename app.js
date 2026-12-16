@@ -515,14 +515,20 @@
   /* ---------- optional generative layer for Copilot (approval-gated) ---------- */
   function askAI(q, cb) {
     var L = state.aiLayer || {};
-    if (!L.key) { toast("Pehle Settings → Copilot AI layer mein key daalo"); return; }
+    var hasKey = !!L.key;
+    /* Keyless default: Pollinations OpenAI-compatible endpoint (no auth, CORS-friendly).
+       With a key: standard /chat/completions on the configured provider. */
+    var isPoll = !hasKey || (L.base || "").indexOf("pollinations") >= 0;
+    var base = (L.base || (hasKey ? "https://api.openai.com/v1" : "https://text.pollinations.ai/openai")).replace(/\/+$/, "");
+    var url = isPoll ? base : base + "/chat/completions";
+    var headers = { "Content-Type": "application/json" };
+    if (hasKey && !isPoll) headers["Authorization"] = "Bearer " + L.key;
     toast("AI se pooch rhi hoon...");
-    var base = (L.base || "https://api.openai.com/v1").replace(/\/+$/, "");
-    fetch(base + "/chat/completions", {
+    fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + L.key },
+      headers: headers,
       body: JSON.stringify({
-        model: L.model || "gpt-4o-mini",
+        model: (L.model && L.model.trim()) ? L.model.trim() : (isPoll ? "openai" : "gpt-4o-mini"),
         messages: [
           { role: "system", content: "You are AEVUM Copilot - an advisory career coach for a B.Tech CSE-AIML student in India. Concise, practical, honest. You only advise; you never perform actions or claim you did." },
           { role: "user", content: q }
@@ -533,13 +539,13 @@
       return r.json().then(function (j) { return { status: r.status, j: j }; }).catch(function () { return { status: r.status, j: null }; });
     }).then(function (res) {
       var j = res.j || {};
-      if (j.choices && j.choices[0] && j.choices[0].message) { cb(j.choices[0].message.content); return; }
+      if (j.choices && j.choices[0] && j.choices[0].message) { cb(j.choices[0].message.content, true); return; }
       var msg = (j.error && j.error.message) || ("HTTP " + res.status);
-      if (res.status === 401) msg = "Key invalid ya provider mismatch — " + base + " pe ye key kaam nahi karegi. Settings mein sahi provider ka preset dabao (OpenAI key = OpenAI, Groq key = Groq).";
-      else if (res.status === 404 || /model/i.test(msg)) msg = "Model name galat lag rha hai — Settings mein model check karo (jaise gpt-4o-mini, llama-3.3-70b-versatile).";
-      else if (res.status === 429) msg = "Rate limit / quota khatam — thodi der baad try karo.";
-      cb("API: " + msg);
-    }).catch(function (e) { cb("Network/CORS error: " + (e && e.message ? e.message : "") + " — base URL sahi hai? preset use karo"); });
+      if (res.status === 401) msg = "Key invalid ya provider mismatch — " + base + " pe ye key kaam nahi karegi. Settings mein sahi provider ka preset dabao.";
+      else if (res.status === 404 || /model/i.test(msg)) msg = "Model name galat lag rha hai — Settings mein model check karo.";
+      else if (res.status === 429) msg = "Rate limit / quota — thodi der baad try karo.";
+      cb("API: " + msg, false);
+    }).catch(function (e) { cb("Network error: " + (e && e.message ? e.message : "") + " — internet check karo", false); });
   }
 
   /* ---------- Company prep profiles (interconnected with applications) ---------- */
@@ -2460,7 +2466,7 @@
     h += "</div>";
     var L2 = state.aiLayer || {};
     h += '<div class="card"><div class="card-title"><h2>Ask AI</h2><span class="tag">' + (L2.key ? "optional layer connected" : "key chahiye — Settings") + "</span></div>";
-    h += '<div class="sub">Zero setup — bina key ke bhi chalta hai (rule-based engine, tumhare real data se). Key daalne se generative AI answers milte hain. Dono mein: sirf suggestions, koi action khud nahi.</div>';
+    h += '<div class="sub">Built-in free AI — bilkul zero setup, key ki zarurat nahi. (Premium key optional hai Settings mein.) Rule-based engine bhi saath mein hai fallback ke liye. Sirf suggestions — koi action khud nahi.</div>';
     h += '<div class="row" style="margin-top:8px"><textarea class="lita" id="aiQ" rows="3" style="flex:1" placeholder="Kuch bhi poocho — concept, plan, resume line..."></textarea></div>';
     h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="askai">Ask AI</button></div>';
     if (state.aiLast) h += '<div class="taskexp" style="margin-top:10px"><b>AI suggestion (verify karo):</b><br>' + esc(state.aiLast) + "</div>";
@@ -4172,19 +4178,19 @@
       var aq = ((document.getElementById("aiQ") || {}).value || "").trim();
       if (!aq) { toast("Kuch toh poocho"); return; }
       var L3 = state.aiLayer || {};
-      if (!L3.key) {
-        var ql = aq.toLowerCase();
-        var kind3 = "week";
-        if (/aaj|today|abhi kya/.test(ql)) kind3 = "aaj";
-        else if (/focus|topic|kis|weak|seekh|padh|revision/.test(ql)) kind3 = "seekh";
-        else if (/interview|ready|taiyar/.test(ql)) kind3 = "ready";
-        else if (/apply|kahan|opportunity|job|intern/.test(ql)) kind3 = "apply";
-        var ra = copilotAnswer(kind3);
-        state.aiLast = "[Rule-based Copilot — zero setup] " + ra.t + ": " + ra.d.replace(/<[^>]*>/g, "") + " — (Generative AI chahiye toh Settings mein key daalo — optional.)";
-        save(); renderCopilot();
-        return;
-      }
-      askAI(aq, function (ans) { state.aiLast = ans; save(); renderCopilot(); });
+      askAI(aq, function (ans, okFlag) {
+        if (!okFlag) {
+          var ql = aq.toLowerCase();
+          var kind3 = "week";
+          if (/aaj|today|abhi kya/.test(ql)) kind3 = "aaj";
+          else if (/focus|topic|kis|weak|seekh|padh|revision/.test(ql)) kind3 = "seekh";
+          else if (/interview|ready|taiyar/.test(ql)) kind3 = "ready";
+          else if (/apply|kahan|opportunity|job|intern/.test(ql)) kind3 = "apply";
+          var ra = copilotAnswer(kind3);
+          ans = "[AI offline — rule-based jawab] " + ra.t + ": " + ra.d.replace(/<[^>]*>/g, "");
+        }
+        state.aiLast = ans; save(); renderCopilot();
+      });
     } else if (a === "aipreset") {
       var pp = t.getAttribute("data-p");
       var PRESETS = {
