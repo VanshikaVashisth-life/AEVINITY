@@ -1049,8 +1049,40 @@ const DATA = {
       qs: ["Virtual function kaise kaam karta hai internally?", "SOLID ka S explain karo example se.", "Vector vs list — kab kya?", "Singleton ka downside?", "Overloading vs overriding?"] },
     { subj: "Aptitude + CS MCQs", why: "OAs mein pehla filter (esp. India drives)", res: "GFG quizzes + IndiaBix", url: "https://www.geeksforgeeks.org",
       topics: ["Quant: percentages, ratios, probability, series", "Logical reasoning + puzzles", "CS MCQs: OS/DBMS/CN/OOP mix daily 10", "Output-based C++ questions", "SQL practice: 20 queries (joins + window functions)", "Memory hierarchy: cache levels, locality", "Time + work, speed-distance (frequent)"],
-      qs: ["Daily 10 MCQs — 1 month streak.", "Har OA se pehle 2 timed mocks."] }
-  ],
+      qs: ["Daily 10 MCQs — 1 month streak.", "Har OA se pehle 2 timed mocks."] },
+      { subj: "Software Engineering", why: "Interviews + real teams — process, testing, CI/CD", res: "Google SWE book (free) + GitHub Actions docs",
+      topics: [
+        "SDLC — waterfall vs iterative vs spiral; kab kaunsa model",
+        "Agile & Scrum — sprints, standups, retros; user stories kaise likhein",
+        "Requirement analysis — functional vs non-functional requirements",
+        "Software architecture — monolith vs modular; layered architecture",
+        "UML basics — class diagram, sequence diagram (interview-level)",
+        "Testing fundamentals — unit, integration, system, regression, acceptance",
+        "Unit testing — test cases kaise likhein; AAA pattern; mocking",
+        "TDD vs BDD — kya farq, kab use",
+        "CI/CD — pipeline kya hota hai; GitHub Actions se ek pipeline banao",
+        "Version control — branching strategies (feature branch, git flow), rebase vs merge",
+        "Code reviews — kaise review karein, kya dekhein (readability, tests, edge cases)",
+        "Debugging method — reproduce → isolate → hypothesise → verify; logging vs debugger",
+        "Maintainability — clean code, naming, DRY vs premature abstraction",
+        "Documentation — README, inline comments kab, ADR (architecture decision record) kya"
+      ],
+      qs: ["SDLC ke models batao — konsa kab", "Unit vs integration vs system testing", "CI/CD pipeline kya hota hai? ek example", "Code review mein kya dekhte ho?"] },
+    { subj: "Programming & Tools", why: "Daily engineering survival kit — interviews + internships dono", res: "Missing Semester (MIT) + Pro Git book",
+      topics: [
+        "Data representation — binary, hex, two's complement, floating point basics",
+        "Memory hierarchy — cache, RAM, disk; locality kyun matter karta hai",
+        "Compilers vs interpreters — compilation pipeline ka overview",
+        "Programming language fundamentals — static vs dynamic typing, stack vs heap",
+        "Linux & shell — ls/cd/grep/pipes/permissions; ek kaam CLI se karo roz",
+        "Git internals — commits, refs, HEAD; reset vs revert vs checkout",
+        "Debugging & profiling — breakpoints, call stack, basic profiler use",
+        "Package management — npm/pip basics; lockfiles kyun",
+        "Environment variables & secrets — .env, kabhi commit mat karo",
+        "Clean code habits — small functions, meaningful names, refactor ruthlessly"
+      ],
+      qs: ["Cache kyun matter karta hai performance ke liye?", "Compiler vs interpreter", "git reset vs revert vs checkout", "Secrets ko kaise handle karte ho?"] },
+],
 
   /* PPO + NETWORKING playbook */
   ppo: {

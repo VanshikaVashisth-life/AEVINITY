@@ -111,6 +111,8 @@
       profile: { year: 2, gradYear: 2029, women: true, cgpaBand: "8" },
       doneRem: {},
       freezes: {},
+      papers: [],
+      subTargets: [],
       semProj: JSON.parse(JSON.stringify(SEM_PROJ_SEED)),
       appearance: { theme: "light", accent: "navy", reduceMotion: false },
       cards: {},
@@ -133,7 +135,7 @@
   if (!state.daily || !state.week) state = seed();
   if (!state.dsa.probs) state.dsa.probs = {};
   if (!state.checks) state.checks = {};
-  ["resume", "edge", "skills", "skillsTime", "build", "cs", "li", "gh", "pf", "tracks"].forEach(function (k) { if (!state.checks[k]) state.checks[k] = {}; });
+  ["resume", "edge", "skills", "skillsTime", "build", "cs", "li", "gh", "pf", "tracks", "research"].forEach(function (k) { if (!state.checks[k]) state.checks[k] = {}; });
   if (!state.profile) state.profile = { year: 2, gradYear: 2029, women: true, cgpaBand: "8" };
   if (!state.doneRem) state.doneRem = {};
   if (!state.notes) state.notes = {};
@@ -143,6 +145,9 @@
   if (!state.liveRem) state.liveRem = {};
   if (!state.li) state.li = {};
   if (!state.freezes) state.freezes = {};
+  if (!state.papers) state.papers = [];
+  if (!state.subTargets) state.subTargets = [];
+  if (!state.contacts) state.contacts = [];
   if (!state.semProj) state.semProj = {};
   Object.keys(SEM_PROJ_SEED).forEach(function (sk) {
     if (!state.semProj[sk]) state.semProj[sk] = JSON.parse(JSON.stringify(SEM_PROJ_SEED[sk]));
@@ -2134,7 +2139,7 @@
   }
 
   /* ================================================================ TRACKER */
-  var STATUS_FLOW = ["Not applied", "Applied", "OA/Test", "Interview", "Offer"];
+  var STATUS_FLOW = ["Discovered", "Researching", "Eligible", "Preparing", "Ready to Apply", "Applied", "Assessment", "Interview", "Offer", "Rejected", "Withdrawn", "Closed"];
   function statusBadge(s) {
     var cls = "";
     if (s === "Offer") cls = " green";
@@ -2146,11 +2151,18 @@
   function renderTracker() {
     var h = head("career · tracker", "Application <span class='accent'>tracker</span>.", "Har application yahan daalo. Status tap = aage badhta hai.");
 
-    var counts = { Applied: 0, "OA/Test": 0, Interview: 0, Offer: 0 };
-    state.apps.forEach(function (a) { if (counts[a.status] !== undefined) counts[a.status]++; });
-    h += '<div class="stats3"><div class="stat"><div class="n">' + state.apps.length + '</div><div class="l">Total</div></div>';
-    h += '<div class="stat"><div class="n">' + counts.Applied + '</div><div class="l">Applied</div></div>';
-    h += '<div class="stat"><div class="n">' + counts.Offer + '</div><div class="l">Offers</div></div></div>';
+    var counts = { pipeline: 0, applied: 0, interview: 0, offer: 0 };
+    state.apps.forEach(function (a) {
+      var s5 = a.status || "";
+      if (["Discovered", "Researching", "Eligible", "Preparing", "Ready to Apply", "Not applied"].indexOf(s5) >= 0) counts.pipeline++;
+      else if (["Applied", "Assessment", "OA/Test"].indexOf(s5) >= 0) counts.applied++;
+      else if (s5 === "Interview") counts.interview++;
+      else if (s5 === "Offer") counts.offer++;
+    });
+    h += '<div class="stats4"><div class="stat"><div class="n">' + state.apps.length + '</div><div class="l">Total</div></div>';
+    h += '<div class="stat"><div class="n">' + counts.pipeline + '</div><div class="l">In pipeline</div></div>';
+    h += '<div class="stat"><div class="n">' + counts.interview + '</div><div class="l">Interviews</div></div>';
+    h += '<div class="stat"><div class="n">' + counts.offer + '</div><div class="l">Offers</div></div></div>';
 
     /* CTC -> in-hand calculator */
     h += '<div class="card"><div class="card-title"><h2>CTC → In-hand Calculator</h2><span class="tag">FY 2026-27 · new regime</span></div>';
@@ -2236,6 +2248,54 @@
   }
 
   /* ================================================================ OPEN SOURCE */
+  function renderResearch() {
+    var h = head("quest. · research", 'Research <span class="accent">workspace</span>.', "Paper reading → gap → idea → experiments → submission. Jo hua wahi — kuch fabricate nahi.");
+    var LIFE = ["Topic discovered", "Literature reviewed (5+ papers)", "Research gap identified", "Problem formulated", "Methodology decided", "Experiments / data ready", "Results analysed", "Paper drafted", "Submitted to venue", "Accepted"];
+    var ldone = 0;
+    LIFE.forEach(function (t2, i2) { if (state.checks.research["life" + i2]) ldone++; });
+    h += '<div class="card"><div class="card-title"><h2>Research lifecycle</h2><span class="tag">' + ldone + "/" + LIFE.length + " steps</span></div>";
+    h += '<div class="sub">Idea se publication tak — tick = sach mein hua.</div>';
+    LIFE.forEach(function (t2, i2) {
+      var on = !!state.checks.research["life" + i2];
+      h += '<div class="item' + (on ? " done" : "") + '"><div class="check' + (on ? " on" : "") + '" data-action="rescheck" data-key="life' + i2 + '">' + (on ? "&#10003;" : "") + "</div>";
+      h += '<div class="grow"><div class="t' + (on ? " done" : "") + '">' + esc(t2) + "</div></div></div>";
+    });
+    h += "</div>";
+
+    h += '<div class="card"><div class="card-title"><h2>Paper reading tracker</h2><span class="tag">' + (state.papers || []).length + " papers</span></div>";
+    (state.papers || []).forEach(function (p2, ix) {
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(p2.title) + "</div>";
+      h += '<div class="d">' + esc(p2.authors || "—") + (p2.venue ? " · " + esc(p2.venue) : "") + (p2.year ? " · " + esc(p2.year) : "") + " · <b>" + esc(p2.status || "To Read") + "</b></div>";
+      if (p2.notes) h += '<div class="d">&#128221; ' + esc(p2.notes) + "</div>";
+      h += "</div>";
+      if (p2.url) h += '<span class="btn small ghost" data-action="openlink" data-url="' + esc(p2.url) + '">Source</span>';
+      h += '<span class="btn small ghost" data-action="paperstatus" data-i="' + ix + '">Status &#8635;</span>';
+      h += '<span class="btn small ghost" data-action="delpaper" data-i="' + ix + '">&#10005;</span></div>';
+    });
+    if (!(state.papers || []).length) h += '<div class="sub">Abhi koi paper nahi — pehla add karo (jo paper padha uska problem + method + gap likhna zaroori).</div>';
+    h += '<div class="grid2" style="margin-top:10px">';
+    h += '<div class="field"><label>Paper title</label><input id="ppTitle" placeholder="Attention Is All You Need"></div>';
+    h += '<div class="field"><label>Authors</label><input id="ppAuthors" placeholder="Vaswani et al."></div>';
+    h += '<div class="field"><label>Year</label><input id="ppYear" placeholder="2017"></div>';
+    h += '<div class="field"><label>Venue</label><input id="ppVenue" placeholder="NeurIPS"></div>';
+    h += '<div class="field"><label>Source URL</label><input id="ppUrl" placeholder="https://arxiv.org/..."></div>';
+    h += '<div class="field"><label>Notes — problem, method, gap</label><input id="ppNotes" placeholder="kya seekha?"></div>';
+    h += "</div>";
+    h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="addpaper">+ Add paper</button></div>';
+    h += "</div>";
+
+    h += '<div class="card"><div class="card-title"><h2>Submission targets</h2><span class="tag">' + (state.subTargets || []).length + " targets</span></div>";
+    h += '<div class="sub">Venue + deadline note karo — reminders ke liye Exam tracker / Calendar export.</div>';
+    h += '<div class="row" style="margin-top:8px"><input id="ppSub" class="lita" style="flex:1" placeholder="e.g. IEEE conference — deadline 15 Mar 2027">';
+    h += '<button class="btn small primary" data-action="addsub">+ Add</button></div>';
+    (state.subTargets || []).forEach(function (s3, i3) {
+      h += '<div class="item"><div class="grow"><div class="d">' + esc(s3) + "</div></div>";
+      h += '<span class="btn small ghost" data-action="delsub" data-i="' + i3 + '">&#10005;</span></div>';
+    });
+    h += "</div>";
+    document.getElementById("page-research").innerHTML = h;
+    save();
+  }
   function renderOpensource() {
     var h = head("open. · gsoc & oss", "Open <span class='accent'>source</span>.", "Tier-3 ka tier-1 tag. GSoC 2027 attempt + 2028 target — poora plan.");
 
@@ -2949,7 +3009,7 @@
       h += '<textarea data-path="notes.cs-' + si + '" style="min-height:64px">' + esc((state.notes["cs-" + si]) || "") + "</textarea></div>";
       h += '<div class="row" style="margin-top:12px"><span class="btn small ghost" data-action="openlink" data-url="' + esc(s.url) + '">' + esc(s.res) + " &#8599;</span></div>";
       h += '<div class="tgroup">INTERVIEW QUESTIONS — practice</div>';
-      s.qs.forEach(function (q) {
+      (s.qs || []).forEach(function (q) {
         h += '<div class="item"><div class="grow"><div class="d">' + esc(q) + "</div></div></div>";
       });
       h += "</div>";
@@ -3005,6 +3065,28 @@
     h += '<div class="card"><div class="card-title"><h2>Referral math</h2></div>';
     h += '<div class="d amber">' + esc(DATA.ppo.math) + "</div></div>";
 
+    /* Networking contacts CRM (spec Part 16) */
+    h += '<div class="card"><div class="card-title"><h2>Networking contacts</h2><span class="tag">' + (state.contacts || []).length + " contacts</span></div>";
+    h += '<div class="sub">Real relationships track karo — naam, context, follow-up. Status tap = aage badhta hai.</div>';
+    (state.contacts || []).forEach(function (ct, ix) {
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(ct.name) + "</div>";
+      h += '<div class="d">' + esc(ct.org || "—") + (ct.role ? " · " + esc(ct.role) : "") + " · <b>" + esc(ct.status) + "</b>" + (ct.followup ? " · follow-up: " + esc(ct.followup) : "") + "</div>";
+      if (ct.context) h += '<div class="d">&#128172; ' + esc(ct.context) + "</div>";
+      h += "</div>";
+      if (ct.url) h += '<span class="btn small ghost" data-action="openlink" data-url="' + esc(ct.url) + '">Profile</span>';
+      h += '<span class="btn small ghost" data-action="contactcycle" data-i="' + ix + '">' + esc(ct.status) + " &#8635;</span>";
+      h += '<span class="btn small ghost" data-action="delcontact" data-i="' + ix + '">&#10005;</span></div>';
+    });
+    h += '<div class="grid2" style="margin-top:10px">';
+    h += '<div class="field"><label>Name</label><input id="ctName" placeholder="Priya Sharma"></div>';
+    h += '<div class="field"><label>Organization</label><input id="ctOrg" placeholder="Microsoft"></div>';
+    h += '<div class="field"><label>Role</label><input id="ctRole" placeholder="SDE 2 / Recruiter / Alumni"></div>';
+    h += '<div class="field"><label>LinkedIn URL</label><input id="ctUrl" placeholder="linkedin.com/in/..."></div>';
+    h += '<div class="field"><label>Context — kaise mili, kya common</label><input id="ctCtx" placeholder="hackathon judge, seniors ke through..."></div>';
+    h += '<div class="field"><label>Follow-up date</label><input id="ctFollow" placeholder="2026-12-25"></div>';
+    h += "</div>";
+    h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="addcontact">+ Add contact</button></div>';
+    h += "</div>";
     document.getElementById("page-ppo").innerHTML = h;
     save();
   }
@@ -3586,7 +3668,7 @@
     roadmap: "Roadmap", plan: "Plan", review: "Review · DRIFT.", ppo: "PPO & Network",
     apply: "Apply", tracker: "Tracker",
     hackathons: "Hackathons · ORBIT.", opensource: "Open Source · BEYOND.", content: "Content · AEVUM.",
-    checklists: "Checklists", settings: "Settings", profile: "Profile"
+    checklists: "Checklists", settings: "Settings", profile: "Profile", research: "Research"
   };
   var RENDER = {
     aipath: renderAiPath,
@@ -3602,7 +3684,7 @@
     home: renderHome, sheet: renderSheet, cscore: renderCscore, skills: renderSkills, projects: renderProjects, roadmap: renderRoadmap, ppo: renderPpo,
     roadmap: renderRoadmap, plan: renderPlan, review: renderReview, cscore: renderCscore, ppo: renderPpo, apply: renderApply, tracker: renderTracker,
     hackathons: renderHackathons, opensource: renderOpensource, content: renderContent,
-    checklists: renderChecklists, settings: renderSettings, profile: renderProfile
+    checklists: renderChecklists, settings: renderSettings, profile: renderProfile, research: renderResearch
   };
   var NAV_TREE = [
     { icon: "&#9679;", label: "Home", href: "#/home", key: "home" },
@@ -3628,7 +3710,8 @@
     ]},
     { icon: "&#9733;", label: "Events", children: [
       { label: "Hackathons", href: "#/hackathons", key: "hackathons" },
-      { label: "Open Source", href: "#/opensource", key: "opensource" }
+      { label: "Open Source", href: "#/opensource", key: "opensource" },
+      { label: "Research", href: "#/research", key: "research" }
     ]},
     { group: "PLAN & ME" },
     { icon: "&#9636;", label: "Plan", children: [
@@ -3682,7 +3765,7 @@
     el.innerHTML = h;
   }
 
-  var PAGE_GROUP = { sheet: "loop", codearena: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me" };
+  var PAGE_GROUP = { sheet: "loop", codearena: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me", research: "arena" };
   function route() {
     var name = (location.hash || "#/home").replace("#/", "").split("?")[0];
     if (!RENDER[name]) name = "home";
@@ -3756,6 +3839,62 @@
       if (!was) rec.auto.dsa = true;
       pickOfDay = null;
       save(); route();
+    } else if (a === "rescheck") {
+      var rkey = t.getAttribute("data-key");
+      state.checks.research[rkey] = !state.checks.research[rkey];
+      save(); renderResearch();
+    } else if (a === "addpaper") {
+      var pt = ((document.getElementById("ppTitle") || {}).value || "").trim();
+      if (!pt) { toast("Paper title daalo"); return; }
+      state.papers.unshift({
+        title: pt,
+        authors: ((document.getElementById("ppAuthors") || {}).value || "").trim(),
+        year: ((document.getElementById("ppYear") || {}).value || "").trim(),
+        venue: ((document.getElementById("ppVenue") || {}).value || "").trim(),
+        url: ((document.getElementById("ppUrl") || {}).value || "").trim(),
+        notes: ((document.getElementById("ppNotes") || {}).value || "").trim(),
+        status: "To Read"
+      });
+      save(); renderResearch(); toast("Paper added ✓ — notes zaroor likhna");
+    } else if (a === "delpaper") {
+      state.papers.splice(+t.getAttribute("data-i"), 1); save(); renderResearch();
+    } else if (a === "paperstatus") {
+      var pidx = +t.getAttribute("data-i");
+      var FLOWP = ["To Read", "Reading", "Read", "Summarised"];
+      if (state.papers[pidx]) {
+        var ci6 = FLOWP.indexOf(state.papers[pidx].status || "To Read");
+        state.papers[pidx].status = FLOWP[(ci6 + 1) % FLOWP.length];
+        save(); renderResearch();
+      }
+    } else if (a === "addsub") {
+      var sv = ((document.getElementById("ppSub") || {}).value || "").trim();
+      if (!sv) { toast("Venue + deadline likho"); return; }
+      state.subTargets.push(sv); save(); renderResearch();
+    } else if (a === "delsub") {
+      state.subTargets.splice(+t.getAttribute("data-i"), 1); save(); renderResearch();
+    } else if (a === "addcontact") {
+      var cn = ((document.getElementById("ctName") || {}).value || "").trim();
+      if (!cn) { toast("Naam daalo"); return; }
+      state.contacts.unshift({
+        name: cn,
+        org: ((document.getElementById("ctOrg") || {}).value || "").trim(),
+        role: ((document.getElementById("ctRole") || {}).value || "").trim(),
+        url: ((document.getElementById("ctUrl") || {}).value || "").trim(),
+        context: ((document.getElementById("ctCtx") || {}).value || "").trim(),
+        status: "To Connect",
+        followup: ((document.getElementById("ctFollow") || {}).value || "").trim()
+      });
+      save(); renderPpo(); toast("Contact added ✓");
+    } else if (a === "delcontact") {
+      state.contacts.splice(+t.getAttribute("data-i"), 1); save(); renderPpo();
+    } else if (a === "contactcycle") {
+      var cidx = +t.getAttribute("data-i");
+      var FLOWC = ["To Connect", "Connected", "Messaged", "Replied", "Call/Meet", "Referral", "Closed"];
+      if (state.contacts[cidx]) {
+        var ci7 = FLOWC.indexOf(state.contacts[cidx].status || "To Connect");
+        state.contacts[cidx].status = FLOWC[(ci7 + 1) % FLOWC.length];
+        save(); renderPpo();
+      }
     } else if (a === "dsax") {
       var dx = t.getAttribute("data-id");
       expDsa = (expDsa === dx) ? "" : dx;
