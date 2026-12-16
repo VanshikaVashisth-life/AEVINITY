@@ -1,34 +1,6 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-16",
   "contests": [
-    {
-      "name": "2026-2027 ICPC, NERC, Northern Eurasia Finals (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
-      "platform": "Codeforces",
-      "start": 1797149100,
-      "dur": 18000,
-      "url": "https://codeforces.com/contest/2296"
-    },
-    {
-      "name": "Monday Munch - DSA Challenge 033 (Rated)",
-      "platform": "CodeChef",
-      "start": 1797255000,
-      "dur": 0,
-      "url": "https://www.codechef.com/DSAMONDAY033"
-    },
-    {
-      "name": "Educational Codeforces Round 197 (Rated for Div. 2)",
-      "platform": "Codeforces",
-      "start": 1797258900,
-      "dur": 7200,
-      "url": "https://codeforces.com/contest/2293"
-    },
-    {
-      "name": "Codeforces Round (Div. 2)",
-      "platform": "Codeforces",
-      "start": 1797345300,
-      "dur": 7200,
-      "url": "https://codeforces.com/contest/2297"
-    },
     {
       "name": "Starters 269",
       "platform": "CodeChef",
@@ -37,11 +9,74 @@
       "url": "https://www.codechef.com/START269"
     },
     {
+      "name": "Biweekly Contest 198",
+      "platform": "LeetCode",
+      "start": 1797690600,
+      "dur": 5400,
+      "url": "https://leetcode.com/contest/biweekly-contest-198/"
+    },
+    {
+      "name": "Weekly Contest 533",
+      "platform": "LeetCode",
+      "start": 1797733800,
+      "dur": 5400,
+      "url": "https://leetcode.com/contest/weekly-contest-533/"
+    },
+    {
+      "name": "2026-2027 ICPC, SWERC (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
+      "platform": "Codeforces",
+      "start": 1797757500,
+      "dur": 18000,
+      "url": "https://codeforces.com/contest/2299"
+    },
+    {
+      "name": "Codeforces Round (Div. 1)",
+      "platform": "Codeforces",
+      "start": 1797950100,
+      "dur": 10800,
+      "url": "https://codeforces.com/contest/2302"
+    },
+    {
+      "name": "Codeforces Round (Div. 2)",
+      "platform": "Codeforces",
+      "start": 1797950100,
+      "dur": 10800,
+      "url": "https://codeforces.com/contest/2303"
+    },
+    {
+      "name": "Codeforces Round (Div. 3)",
+      "platform": "Codeforces",
+      "start": 1797950100,
+      "dur": 10800,
+      "url": "https://codeforces.com/contest/2304"
+    },
+    {
       "name": "Starters 270",
       "platform": "CodeChef",
       "start": 1798036200,
       "dur": 0,
       "url": "https://www.codechef.com/START270"
+    },
+    {
+      "name": "Codeforces Round (Div. 3)",
+      "platform": "Codeforces",
+      "start": 1798122900,
+      "dur": 9000,
+      "url": "https://codeforces.com/contest/2305"
+    },
+    {
+      "name": "Codeforces Round (Div. 2)",
+      "platform": "Codeforces",
+      "start": 1798295700,
+      "dur": 7200,
+      "url": "https://codeforces.com/contest/2300"
+    },
+    {
+      "name": "Good Bye 2026",
+      "platform": "Codeforces",
+      "start": 1798554900,
+      "dur": 10800,
+      "url": "https://codeforces.com/contest/2301"
     },
     {
       "name": "Starters 271",
