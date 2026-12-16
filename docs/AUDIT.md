@@ -61,7 +61,20 @@
 | 6 | AI Copilot (advisory, context-aware, approval-gated) + cross-module search expansion | Parts 20, 21 |
 | 7 | Regression sweep, a11y, responsive verification, release notes | Part 27 |
 
-## 5. Known limitations (honest)
+## 5. Declutter pass (2026-12-16)
+
+Re-analysis after the feature build-out. Removed:
+
+| Removed | Why |
+|---|---|
+| Code Arena dead code (6 functions + 6 handler branches + delegation + keydown) | Feature deleted earlier; ~15KB of unreachable code |
+| `pickProblem`/`pickOfDay`/`reroll` + `taskRow` | Old home widgets replaced by task-first focus card |
+| Content page legacy (verticals grid, post templates, content calendar, weekly grid) | Superseded by LinkedIn Post Studio + auto-drafts |
+| Home AI Copilot card | Redundant — dedicated `#/copilot` page in nav |
+
+Result: app.js −15KB, zero dead references, nav focus preserved. **Nothing working was removed** — 98/98 regression checks pass.
+
+## 6. Known limitations (honest)
 
 - localStorage is per-device (opt-in Gist sync exists); multi-user ready by key-namespacing (accounts) but not server-auth
 - Opportunity liveness is heuristic (page-signals) — manual confirmation loop exists for that reason

@@ -995,26 +995,6 @@
     }
     return shown ? h + "</div>" : "";
   }
-  var pickOfDay = null;
-  function pickProblem() {
-    if (pickOfDay) return pickOfDay;
-    var pool = [], curStep = 0;
-    DATA.dsaSteps.forEach(function (s) { if ((state.dsa.steps || {})[s.step] === "In progress") curStep = s.step; });
-    function collect(forceAll) {
-      SHEET.forEach(function (st) {
-        if (!forceAll && curStep && st.step !== curStep) return;
-        st.subs.forEach(function (sub) {
-          sub.problems.forEach(function (p) {
-            if (!state.dsa.probs[p.id]) pool.push({ p: p, step: st.step, sname: st.title });
-          });
-        });
-      });
-    }
-    collect(false);
-    if (!pool.length) collect(true);
-    pickOfDay = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
-    return pickOfDay;
-  }
 
   /* ---------- links ---------- */
   function tryCopy(txt) {
@@ -1089,17 +1069,6 @@
     return h + "</div>";
   }
   var TYPE_BADGE = { APPLY: "red", HACKATHON: "blue", RESUME: "green", OPEN: "amber", BUILD: "", LEARN: "" };
-  function taskRow(rec, key, label, text, sub, badge, link) {
-    var on = !!(rec.auto && rec.auto[key]);
-    var h = '<div class="task' + (on ? " done" : "") + '" data-action="task" data-k="' + key + '">';
-    h += '<div class="box">' + (on ? "&#10003;" : "") + "</div>";
-    h += '<div class="txt"><b class="tagline">' + esc(label) + "</b>" + esc(text);
-    if (sub) h += "<small>" + esc(sub) + "</small>";
-    h += "</div>";
-    if (badge) h += '<span class="badge' + (badge[1] ? " " + badge[1] : "") + '">' + esc(badge[0]) + "</span>";
-    if (link) h += '<span class="btn small primary" data-action="openlink" data-url="' + esc(link) + '">' + (badge && badge[0] === "APPLY" ? "Apply" : "Open") + " &#8599;</span>";
-    return h + "</div>";
-  }
   function listRow(m, t, d, extra, badgeText) {
     var h = '<div class="item"><div class="grow">';
     if (m) h += '<div class="m">' + esc(m) + "</div>";
@@ -1513,15 +1482,6 @@
       h += '<div class="exam-banner red"><div class="grow"><b>EXAM ALERT' + (ddx === 0 ? " &#183; AAJ!" : " &#183; " + ddx + " DIN BAAKI") + "</b> &#183; " + esc(ex.name) + (ex.syl ? " &#183; " + esc(ex.syl) : "") + "</div>";
       h += '<a class="btn small ghost" href="#/roadmap">Plan</a></div>';
     });
-
-    /* ---------- COPILOT (advisory) ---------- */
-    h += '<div class="card copilot-card"><div class="card-title"><h2>AI Copilot</h2><a class="btn small ghost" href="#/copilot">Full copilot &#8594;</a></div>';
-    h += '<div class="sub">Tumhare real data se suggestions. Ye khud kuch APPLY nahi karta — sirf batata hai, decision tumhari.</div>';
-    copilot().forEach(function (tip) {
-      h += '<div class="item"><div class="grow"><div class="t">' + esc(tip.t) + '</div><div class="d">' + esc(tip.d) + "</div></div>";
-      h += '<a class="btn small primary" href="' + tip.href + '">Dekho</a></div>';
-    });
-    h += "</div>";
 
     /* ---------- TODAY'S FOCUS ---------- */
     function frow(o) {
@@ -2494,27 +2454,7 @@
     h += '<div class="tpl">' + esc(todayPost()) + "</div>";
     h += '<div class="sub">Tumhare aaj ke solved problems se bana hai — edit karke post kar do.</div></div>';
 
-    h += '<div class="vgrid">';
-    DATA.mad.verticals.forEach(function (v) {
-      h += '<div class="vcard"><div class="vn">' + esc(v.name) + "</div><div class='vt'>" + esc(v.tag) + "</div><div class='vm'>" + esc(v.cadence) + " · " + esc(v.series) + "</div></div>";
-    });
-    h += "</div>";
-
-    h += '<div class="card"><div class="card-title"><h2>Post templates</h2><span class="tag">copy &amp; fill</span></div>';
-    DATA.mad.templates.forEach(function (tp, t) {
-      h += '<div style="margin-top:12px"><div class="row" style="justify-content:space-between">';
-      h += '<div class="t">' + esc(tp.name) + '</div><button class="btn small ghost" data-action="copy" data-i="' + t + '">Copy</button></div>';
-      h += '<div class="tpl">' + esc(tp.text) + "</div></div>";
-    });
-    h += "</div>";
-
-    h += '<div class="card"><div class="card-title"><h2>Content calendar</h2></div>';
-    h += "<table><tr><th>Month</th><th>LOOP (daily)</th><th>Secondary</th></tr>";
-    DATA.mad.calendar.forEach(function (c) {
-      h += "<tr><td class='mono'>" + esc(c.m) + "</td><td>" + esc(c.logic) + '</td><td class="dim">' + esc(c.second) + "</td></tr>";
-    });
-    h += "</table></div>";
-
+    
     h += '<div class="card"><div class="card-title"><h2>Weekly posting grid</h2></div>';
     h += "<table><tr><th>Day</th><th>Post 1</th><th>Post 2</th></tr>";
     DATA.mad.weekGrid.forEach(function (g) {
@@ -3278,109 +3218,10 @@
     { id: "java", label: "Java", name: "Main.java" },
     { id: "javascript", label: "JavaScript", name: "main.js" }
   ];
-  var TEMPLATES = {
-    "c++": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    // your code here\n    return 0;\n}\n",
-    "python": "import sys\ninput = sys.stdin.readline\n\n# your code here\n\ndef main():\n    pass\n\nif __name__ == '__main__':\n    main()\n",
-    "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner sc = new Scanner(System.in);\n        // your code here\n    }\n}\n",
-    "javascript": "const readline = require('readline');\nconst rl = readline.createInterface({ input: process.stdin });\nconst lines = [];\nrl.on('line', (l) => lines.push(l));\nrl.on('close', () => {\n    // your code here\n});\n"
-  };
-  function codeRec(pid) {
-    if (!state.code) state.code = {};
-    if (!state.code[pid]) state.code[pid] = { lang: "c++", src: TEMPLATES["c++"], stmt: "", tests: [{ inp: "", exp: "" }] };
-    return state.code[pid];
-  }
   function findProblem(pid) {
     var found = null;
     SHEET.forEach(function (s) { s.subs.forEach(function (sub) { sub.problems.forEach(function (p) { if (p.id === pid) found = { p: p, step: s.title, sub: sub.title }; }); }); });
     return found;
-  }
-  var activeTest = 0;
-  function allProblemIds() {
-    var ids = [];
-    SHEET.forEach(function (s) { s.subs.forEach(function (sub) { sub.problems.forEach(function (p) { ids.push(p.id); }); }); });
-    return ids;
-  }
-  function renderCodeArena() {
-    try {
-      if (!state.codePick || !findProblem(state.codePick)) {
-        var pk0 = pickProblem();
-        state.codePick = pk0 ? pk0.p.id : SHEET[0].subs[0].problems[0].id;
-      }
-      var info = findProblem(state.codePick);
-      var rec = codeRec(state.codePick);
-      if (activeTest >= rec.tests.length) activeTest = 0;
-      var solved = !!state.dsa.probs[state.codePick];
-
-      var h = head("loop. · code arena", "Code <span class='accent'>arena</span>.",
-        "Left = problem. Right = code + tests. Ctrl+Enter = run. Execution Piston engine se hota hai (internet chahiye).");
-      h += navChips("loop", "codearena");
-
-      /* toolbar */
-      h += '<div class="card tight"><div class="row" style="justify-content:space-between">';
-      h += '<div class="row"><button class="btn small ghost" data-action="prevproblem">&#8249; Prev</button>';
-      h += '<select data-arena="1" style="max-width:320px">';
-      SHEET.forEach(function (s) {
-        h += '<optgroup label="Step ' + s.step + '">';
-        s.subs.forEach(function (sub) { sub.problems.forEach(function (p) {
-          h += '<option value="' + esc(p.id) + '"' + (p.id === state.codePick ? " selected" : "") + ">" + esc(p.t) + "</option>";
-        }); });
-        h += "</optgroup>";
-      });
-      h += "</select>";
-      h += '<button class="btn small ghost" data-action="nextproblem">Next &#8250;</button></div>';
-      h += '<div class="row"><button class="btn ghost" data-action="runtests">&#9654; Run</button>';
-      h += '<button class="btn primary" data-action="submitcode">Submit &#10003;</button></div></div></div>';
-
-      /* split layout */
-      h += '<div class="arena-grid">';
-      /* LEFT — problem */
-      h += '<div class="panel">';
-      h += '<div class="m">PROBLEM &#183; ' + esc(info.step) + " &#183; " + esc(info.sub) + "</div>";
-      h += '<div class="arena-title">' + esc(info.p.t) + (info.p.d ? ' <span class="diff diff-' + esc(info.p.d) + '">' + esc(info.p.d) + "</span>" : "") + "</div>";
-      h += '<div class="row" style="margin-top:10px">';
-      LINK_LABELS.forEach(function (L) { if (info.p[L[0]]) h += '<span class="lchip" data-action="openlink" data-url="' + esc(info.p[L[0]]) + '">' + L[1] + "</span>"; });
-      h += '<span class="btn small ' + (solved ? "ghost" : "primary") + '" data-action="probcheck" data-id="' + esc(info.p.id) + '">' + (solved ? "Solved ✓" : "Mark solved") + "</span></div>";
-      h += '<div class="field"><label>Statement / notes — question links se padho, key points yahan likho</label>';
-      h += '<textarea class="stmt" data-path="code.' + esc(state.codePick) + '.stmt">' + esc(rec.stmt || "") + "</textarea></div>";
-      h += '<div class="m">EXAMPLES &#183; test cases se auto</div>';
-      rec.tests.forEach(function (tc, ti) {
-        h += '<div class="example"><div class="m">Example ' + (ti + 1) + "</div>";
-        h += '<div class="d"><b>Input:</b></div><pre>' + esc(tc.inp || "(empty)") + "</pre>";
-        h += '<div class="d" style="margin-top:6px"><b>Output:</b></div><pre>' + esc(tc.exp || "(empty)") + "</pre></div>";
-      });
-      h += "</div>";
-
-      /* RIGHT — editor + tests */
-      h += '<div class="panel">';
-      h += '<div class="editor-head"><span class="tab">Tab-1</span>';
-      h += '<select data-path="code.' + esc(state.codePick) + '.lang" data-rerender="1">';
-      LANGS.forEach(function (L) { h += '<option value="' + L.id + '"' + (rec.lang === L.id ? " selected" : "") + ">" + L.label + "</option>"; });
-      h += "</select>";
-      h += '<span class="grow"></span>';
-      h += '<button class="btn small ghost" data-action="resetcode">Template</button>';
-      h += '<button class="btn small ghost" data-action="runtests">&#9654; Run</button>';
-      h += '<button class="btn small primary" data-action="submitcode">Submit &#10003;</button></div>';
-      h += '<textarea class="editor" data-path="code.' + esc(state.codePick) + '.src" spellcheck="false">' + esc(rec.src) + "</textarea>";
-      h += '<div class="testbar"><div class="m">TEST CASES</div><div class="chips">';
-      rec.tests.forEach(function (tc, ti) {
-        h += '<span class="chip' + (ti === activeTest ? " on" : "") + '" data-action="picktest" data-i="' + ti + '">Test ' + (ti + 1) + "</span>";
-      });
-      h += '<span class="chip" data-action="addtest">+ Add</span></div>';
-      var tc = rec.tests[activeTest] || { inp: "", exp: "" };
-      h += '<div class="grid2"><div class="field"><label>Input (stdin)</label><textarea data-testfield="inp" data-i="' + activeTest + '" data-pid="' + esc(state.codePick) + '" style="min-height:70px">' + esc(tc.inp || "") + "</textarea></div>";
-      h += '<div class="field"><label>Expected output</label><textarea data-testfield="exp" data-i="' + activeTest + '" data-pid="' + esc(state.codePick) + '" style="min-height:70px">' + esc(tc.exp || "") + "</textarea></div></div>";
-      h += '<div class="row"><button class="btn small danger" data-action="deltest" data-i="' + activeTest + '">Test remove</button>';
-      h += '<button class="btn small ghost" data-action="runsingle">Custom input se run</button></div>';
-      h += '<div class="field"><label>Custom input (stdin)</label><textarea id="arenaInput" style="min-height:54px"></textarea></div>';
-      h += '<div id="runOut"></div>';
-      h += "</div></div>";
-
-      document.getElementById("page-codearena").innerHTML = h;
-      save();
-    } catch (e) {
-      var el = document.getElementById("page-codearena");
-      if (el) el.innerHTML = navChips("loop", "codearena") + '<div class="card"><div class="sub">Load problem: ' + esc(e.message) + " — page refresh karo (Ctrl+Shift+R).</div></div>";
-    }
   }
 
   function pistonRun(src, lang, stdin) {
@@ -3394,59 +3235,6 @@
   }
   function normOut(s) {
     return String(s || "").replace(/\r/g, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); }).join("\n").trim();
-  }
-  function runTests(single, andSubmit) {
-    var pid = state.codePick, rec = codeRec(pid);
-    var out = document.getElementById("runOut");
-    if (out) out.innerHTML = '<div class="sub">Run ho raha hai... (Piston engine)</div>';
-    var stdin = single ? ((document.getElementById("arenaInput") || {}).value || "") : null;
-    var tests = single ? [{ inp: stdin, exp: null }] : rec.tests;
-    var results = [];
-    var chain = Promise.resolve();
-    tests.forEach(function (tc, ti) {
-      chain = chain.then(function () {
-        return pistonRun(rec.src, rec.lang, tc.inp || "").then(function (res) {
-          var compileErr = res.compile && res.compile.stderr;
-          var stdout = res.run ? res.run.stdout : "";
-          var stderr = (res.run && res.run.stderr) || compileErr || "";
-          var code = res.run ? res.run.code : 1;
-          var pass = (tc.exp === null || tc.exp === undefined) ? null : (normOut(stdout) === normOut(tc.exp) && code === 0 && !compileErr);
-          results.push({ ti: ti, pass: pass, stdout: stdout, stderr: stderr, exp: tc.exp });
-        }).catch(function () {
-          results.push({ ti: ti, pass: false, stdout: "", stderr: "Network/engine error — internet connection check karo.", exp: tc.exp });
-        });
-      });
-    });
-    chain.then(function () {
-      var hh = "";
-      var real = results.filter(function (r) { return r.pass !== null; });
-      var allPass = real.length > 0 && real.every(function (r) { return r.pass; });
-      var verdict = single ? "OUTPUT" : (allPass ? "ALL TESTS PASSED" : real.length ? "KUCH TESTS FAIL" : "NO TESTS");
-      hh += '<div class="item"><div class="grow"><div class="t">' + verdict + (allPass ? " ✓" : "") + "</div></div>";
-      hh += '<span class="badge ' + (allPass ? "green" : single ? "" : "red") + '">' + (single ? "custom run" : results.filter(function (r) { return r.pass === true; }).length + "/" + real.length + " passed") + "</span></div>";
-      results.forEach(function (r) {
-        hh += '<div class="item" style="display:block"><div class="m">TEST ' + (r.ti + 1) + " · " + (r.pass === null ? "OUTPUT" : r.pass ? "PASS" : "FAIL") + "</div>";
-        if (r.stderr) hh += '<div class="d amber" style="margin-top:6px">Error: ' + esc(String(r.stderr).slice(0, 500)) + "</div>";
-        hh += '<div class="d" style="margin-top:6px"><b>Output:</b></div><div class="tpl">' + esc(r.stdout || "(empty)") + "</div>";
-        if (r.exp !== null && r.exp !== undefined) hh += '<div class="d" style="margin-top:8px"><b>Expected:</b></div><div class="tpl">' + esc(r.exp) + "</div>";
-        hh += "</div>";
-      });
-      if (andSubmit && real.length && real.every(function (r) { return r.pass; })) {
-        var info2 = findProblem(state.codePick);
-        if (info2 && !state.dsa.probs[state.codePick]) {
-          state.dsa.probs[state.codePick] = true;
-          state.dsa.total = Math.max(0, state.dsa.total + 1);
-          var recS = dayRec(todayKey());
-          recS.probs = (recS.probs || 0) + 1;
-          recS.auto.dsa = true;
-          save();
-          toast("SUBMIT PASSED ✓ — problem solved! Sheet mein tick ho gaya.");
-        } else {
-          toast("SUBMIT PASSED ✓ — already solved tha!");
-        }
-      }
-      if (out) out.innerHTML = hh;
-    });
   }
 
   /* ================= OPPORTUNITY PREP ================= */
@@ -3901,7 +3689,7 @@
     el.innerHTML = h;
   }
 
-  var PAGE_GROUP = { sheet: "loop", codearena: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me", research: "arena", copilot: "home" };
+  var PAGE_GROUP = { sheet: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me", research: "arena", copilot: "home" };
   function route() {
     var name = (location.hash || "#/home").replace("#/", "").split("?")[0];
     if (!RENDER[name]) name = "home";
@@ -3973,7 +3761,6 @@
       state.dsa.total = Math.max(0, state.dsa.total + (was ? -1 : 1));
       rec = dayRec(k); rec.probs = Math.max(0, rec.probs + (was ? -1 : 1));
       if (!was) rec.auto.dsa = true;
-      pickOfDay = null;
       save(); route();
     } else if (a === "copilotask") {
       state.copilotAsk = t.getAttribute("data-q");
@@ -4173,31 +3960,6 @@
       var curOpen = navOpen[gi] === undefined ? true : navOpen[gi];
       navOpen[gi] = !curOpen;
       renderSideNav((location.hash || "").replace("#/", "").split("?")[0]);
-    } else if (a === "picktest") {
-      activeTest = +t.getAttribute("data-i"); renderCodeArena();
-    } else if (a === "prevproblem" || a === "nextproblem") {
-      var ids2 = allProblemIds(), idx2 = ids2.indexOf(state.codePick);
-      idx2 += (a === "nextproblem" ? 1 : -1);
-      if (idx2 < 0) idx2 = ids2.length - 1;
-      if (idx2 >= ids2.length) idx2 = 0;
-      state.codePick = ids2[idx2]; activeTest = 0;
-      renderCodeArena();
-    } else if (a === "submitcode") {
-      runTests(false, true);
-    } else if (a === "runtests") {
-      runTests(false);
-    } else if (a === "runsingle") {
-      runTests(true);
-    } else if (a === "addtest") {
-      codeRec(state.codePick).tests.push({ inp: "", exp: "" });
-      renderCodeArena();
-    } else if (a === "deltest") {
-      codeRec(state.codePick).tests.splice(+t.getAttribute("data-i"), 1);
-      renderCodeArena();
-    } else if (a === "resetcode") {
-      var rc = codeRec(state.codePick);
-      rc.src = TEMPLATES[rc.lang] || TEMPLATES["c++"];
-      renderCodeArena(); toast("Template reset.");
     } else if (a === "starprob") {
       var sid = t.getAttribute("data-id");
       if (!state.dsa.stars) state.dsa.stars = {};
@@ -4259,8 +4021,6 @@
     } else if (a === "delsub") {
       var sI = +t.getAttribute("data-si"), sJ = +t.getAttribute("data-sj");
       if (state.gpa && state.gpa.sems[sI]) { state.gpa.sems[sI].subs.splice(sJ, 1); gpaOpenSem = sI; save(); renderRoadmap(); }
-    } else if (a === "reroll") {
-      pickOfDay = null; renderHome();
     } else if (a === "contest") {
       state.dsa.contests++; save(); route(); toast("Contest logged!");
     } else if (a === "sheetfilter") {
@@ -4367,8 +4127,6 @@
     } else if (a === "foll") {
       var f = prompt("LinkedIn followers?", String(state.mad.followers));
       if (f !== null && !isNaN(+f)) { state.mad.followers = Math.max(0, +f); save(); renderContent(); }
-    } else if (a === "copy") {
-      tryCopy(DATA.mad.templates[+t.getAttribute("data-i")].text);
     } else if (a === "lischip") {
       state.li.active = t.getAttribute("data-id"); save(); renderContent();
     } else if (a === "linew") {
@@ -4683,15 +4441,6 @@
       }
       return;
     }
-    if (t && t.getAttribute && t.getAttribute("data-arena") === "1") {
-      state.codePick = t.value; renderCodeArena(); return;
-    }
-    if (t && t.getAttribute && t.getAttribute("data-testfield")) {
-      var pid2 = t.getAttribute("data-pid"), i2 = +t.getAttribute("data-i"), f2 = t.getAttribute("data-testfield");
-      var rec2 = codeRec(pid2);
-      if (rec2.tests[i2]) rec2.tests[i2][f2] = t.value;
-      save(); return;
-    }
     if (t && t.hasAttribute && t.hasAttribute("data-dsm")) {
       dsaMeta(t.getAttribute("data-dsm"))[t.getAttribute("data-f")] = t.value; save(); return;
     }
@@ -4767,12 +4516,6 @@
     }
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(function () {});
-    }
-  });
-
-  document.addEventListener("keydown", function (ev) {
-    if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter" && (location.hash || "").indexOf("codearena") >= 0) {
-      ev.preventDefault(); runTests(false);
     }
   });
 
