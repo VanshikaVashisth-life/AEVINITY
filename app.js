@@ -2453,7 +2453,7 @@
     h += "</div>";
     var L2 = state.aiLayer || {};
     h += '<div class="card"><div class="card-title"><h2>Ask AI</h2><span class="tag">' + (L2.key ? "optional layer connected" : "key chahiye — Settings") + "</span></div>";
-    h += '<div class="sub">Generative layer — sirf suggestions. Verify karo, koi action khud nahi hoga.</div>';
+    h += '<div class="sub">Zero setup — bina key ke bhi chalta hai (rule-based engine, tumhare real data se). Key daalne se generative AI answers milte hain. Dono mein: sirf suggestions, koi action khud nahi.</div>';
     h += '<div class="row" style="margin-top:8px"><textarea class="lita" id="aiQ" rows="3" style="flex:1" placeholder="Kuch bhi poocho — concept, plan, resume line..."></textarea></div>';
     h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="askai">Ask AI</button></div>';
     if (state.aiLast) h += '<div class="taskexp" style="margin-top:10px"><b>AI suggestion (verify karo):</b><br>' + esc(state.aiLast) + "</div>";
@@ -4155,6 +4155,19 @@
     } else if (a === "askai") {
       var aq = ((document.getElementById("aiQ") || {}).value || "").trim();
       if (!aq) { toast("Kuch toh poocho"); return; }
+      var L3 = state.aiLayer || {};
+      if (!L3.key) {
+        var ql = aq.toLowerCase();
+        var kind3 = "week";
+        if (/aaj|today|abhi kya/.test(ql)) kind3 = "aaj";
+        else if (/focus|topic|kis|weak|seekh|padh|revision/.test(ql)) kind3 = "seekh";
+        else if (/interview|ready|taiyar/.test(ql)) kind3 = "ready";
+        else if (/apply|kahan|opportunity|job|intern/.test(ql)) kind3 = "apply";
+        var ra = copilotAnswer(kind3);
+        state.aiLast = "[Rule-based Copilot — zero setup] " + ra.t + ": " + ra.d.replace(/<[^>]*>/g, "") + " — (Generative AI chahiye toh Settings mein key daalo — optional.)";
+        save(); renderCopilot();
+        return;
+      }
       askAI(aq, function (ans) { state.aiLast = ans; save(); renderCopilot(); });
     } else if (a === "dsaexport") {
       try {

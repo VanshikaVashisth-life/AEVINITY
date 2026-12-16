@@ -404,6 +404,11 @@ check('8 sem workspaces persist through save/reload', Object.keys(roundTrip.semP
   check('migration fills new fields (semProj/cards/etc)', vm.runInContext('!!__s.state.semProj && !!__s.state.cards && !!__s.state.contacts && !!__s.state.compPrep && Array.isArray(__s.state.papers)', sb2) === true);
 })();
 
+
+// ---- 7q. Ask AI works zero-config (rule-based fallback) ----
+check('Ask AI auto-falls back to rule engine', code.includes('Rule-based Copilot') && code.includes('kind3 = "aaj"'));
+check('AI key remains optional', code.includes('if (!L3.key)'));
+
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck'];
 check('all shell handlers wired', H.every(hh => code.includes('a === "' + hh + '"')));
