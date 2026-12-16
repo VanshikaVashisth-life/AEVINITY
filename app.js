@@ -1515,7 +1515,7 @@
     });
 
     /* ---------- COPILOT (advisory) ---------- */
-    h += '<div class="card copilot-card"><div class="card-title"><h2>AI Copilot</h2><span class="tag">advisory · approval-gated</span></div>';
+    h += '<div class="card copilot-card"><div class="card-title"><h2>AI Copilot</h2><a class="btn small ghost" href="#/copilot">Full copilot &#8594;</a></div>';
     h += '<div class="sub">Tumhare real data se suggestions. Ye khud kuch APPLY nahi karta — sirf batata hai, decision tumhari.</div>';
     copilot().forEach(function (tip) {
       h += '<div class="item"><div class="grow"><div class="t">' + esc(tip.t) + '</div><div class="d">' + esc(tip.d) + "</div></div>";
@@ -2294,6 +2294,57 @@
   }
 
   /* ================================================================ OPEN SOURCE */
+  function copilotAnswer(kind) {
+    var dq = dsaDaily() || [];
+    var done = dq.filter(function (q) { return state.dsa.probs[q.id]; }).length;
+    var revs = dueRevisions();
+    var mg = milestoneGoal();
+    if (kind === "aaj") {
+      return { t: "Aaj ka plan", d: "Focus card ke tasks follow karo — abhi " + done + "/" + dq.length + " problems done" + (revs.length ? ", " + revs.length + " revisions due" : "") + (mg ? ", milestone pace " + mg.perDay + "/din" : "") + ". Exam/Sunday mode apne aap adjust ho jaata hai." };
+    }
+    if (kind === "seekh") {
+      var weak = struggleRadar()[0];
+      var rd = readiness();
+      return { t: "Focus area", d: "Weakest: <b>" + esc(weak ? weak.name : rd.low[0]) + "</b> " + (weak ? "(" + weak.pct + "% done, " + weak.star + " starred)" : "(" + rd.low[1] + "%)") + ". Strategy: iske EASY problems pehle, phir starred (tricky). Flashcards se concepts revise karo." };
+    }
+    if (kind === "ready") {
+      var rd2 = readiness();
+      return { t: "Interview readiness: " + rd2.score + "/100", d: rd2.parts.map(function (p) { return esc(p[0]) + " " + p[1] + "%"; }).join(" &#183; ") + ". Sabse bada gap: <b>" + esc(rd2.low[0]) + "</b> — Mock Interview (Prep page) se practice shuru karo." };
+    }
+    if (kind === "apply") {
+      var live = activeReminders().filter(function (r) { return isEligible(r.id) && !state.doneRem[r.id]; });
+      return { t: "Abhi kya apply karun", d: live.length ? live.length + " eligible opportunities active hain (Apply page). Priority: deadline &#8804; 30 din wali pehle. Har application tracker mein daalo." : "Abhi koi active eligible opportunity nahi — Contacts CRM + projects pe focus. Naya season aate hi Apply page auto-update hoti hai." };
+    }
+    return { t: "Is week ka plan", d: (mg ? "Milestone " + mg.target + " by " + mg.when + " — weekly pace ~" + (mg.perDay * 7) + " problems. " : "") + "Sunday = revision + backlog day. Week review (DRIFT) Sunday ko zaroor karna." };
+  }
+  function renderCopilot() {
+    var h = head("copilot · advisory", 'AI <span class="accent">Copilot</span>.', "Tumhare real data se advice. Khud kuch APPLY nahi karta — decision hamesha tumhari.");
+    h += '<div class="card"><div class="card-title"><h2>Quick asks</h2><span class="tag">data-driven answers</span></div>';
+    h += '<div class="row" style="margin-top:8px">';
+    [["aaj", "Aaj kya karun?"], ["seekh", "Kis topic pe focus karun?"], ["ready", "Interview ready hoon?"], ["apply", "Abhi kya apply karun?"], ["week", "Is week ka plan?"]].forEach(function (qq) {
+      h += '<button class="chip' + (state.copilotAsk === qq[0] ? " on" : "") + '" data-action="copilotask" data-q="' + qq[0] + '">' + qq[1] + "</button>";
+    });
+    h += "</div>";
+    if (state.copilotAsk) {
+      var ans = copilotAnswer(state.copilotAsk);
+      h += '<div class="taskexp" style="margin-top:12px"><b>' + esc(ans.t) + "</b><br>" + ans.d + "</div>";
+    }
+    h += "</div>";
+    h += '<div class="card"><div class="card-title"><h2>Suggestions</h2><span class="tag">priority order</span></div>';
+    copilot().forEach(function (tip) {
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(tip.t) + '</div><div class="d">' + esc(tip.d) + "</div></div>";
+      h += '<a class="btn small primary" href="' + tip.href + '">Dekho</a></div>';
+    });
+    h += '<div class="sub" style="margin-top:8px">Context: semester, progress, weak topics, projects, applications, deadlines — sab real data.</div>';
+    h += "</div>";
+    h += '<div class="card"><div class="card-title"><h2>Permission rules</h2><span class="tag">trust layer</span></div>';
+    ["Suggest kar sakta hai — apply/send khud kabhi nahi.", "Plans, tasks, records mein change sirf TUMHARI approval se.", "Kabhi kaam khud complete mark nahi karta.", "Progress ya achievements invent nahi karta.", "Time-sensitive info pe source + date dikhta hai.", "Verified info aur suggestions alag se dikhte hain."].forEach(function (r4) {
+      h += '<div class="item"><div class="check"></div><div class="grow"><div class="d">' + esc(r4) + "</div></div></div>";
+    });
+    h += "</div>";
+    document.getElementById("page-copilot").innerHTML = h;
+    save();
+  }
   function renderResearch() {
     var h = head("quest. · research", 'Research <span class="accent">workspace</span>.', "Paper reading → gap → idea → experiments → submission. Jo hua wahi — kuch fabricate nahi.");
     var LIFE = ["Topic discovered", "Literature reviewed (5+ papers)", "Research gap identified", "Problem formulated", "Methodology decided", "Experiments / data ready", "Results analysed", "Paper drafted", "Submitted to venue", "Accepted"];
@@ -3752,7 +3803,7 @@
     roadmap: "Roadmap", plan: "Plan", review: "Review · DRIFT.", ppo: "PPO & Network",
     apply: "Apply", tracker: "Tracker",
     hackathons: "Hackathons · ORBIT.", opensource: "Open Source · BEYOND.", content: "Content · AEVUM.",
-    checklists: "Checklists", settings: "Settings", profile: "Profile", research: "Research"
+    checklists: "Checklists", settings: "Settings", profile: "Profile", research: "Research", copilot: "AI Copilot"
   };
   var RENDER = {
     aipath: renderAiPath,
@@ -3768,10 +3819,11 @@
     home: renderHome, sheet: renderSheet, cscore: renderCscore, skills: renderSkills, projects: renderProjects, roadmap: renderRoadmap, ppo: renderPpo,
     roadmap: renderRoadmap, plan: renderPlan, review: renderReview, cscore: renderCscore, ppo: renderPpo, apply: renderApply, tracker: renderTracker,
     hackathons: renderHackathons, opensource: renderOpensource, content: renderContent,
-    checklists: renderChecklists, settings: renderSettings, profile: renderProfile, research: renderResearch
+    checklists: renderChecklists, settings: renderSettings, profile: renderProfile, research: renderResearch, copilot: renderCopilot
   };
   var NAV_TREE = [
     { icon: "&#9679;", label: "Home", href: "#/home", key: "home" },
+    { icon: "&#10022;", label: "AI Copilot", href: "#/copilot", key: "copilot" },
     { group: "LEARN" },
     { icon: "&#8734;", label: "Learn", children: [
       { label: "Sheet", href: "#/sheet", key: "sheet" },
@@ -3849,7 +3901,7 @@
     el.innerHTML = h;
   }
 
-  var PAGE_GROUP = { sheet: "loop", codearena: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me", research: "arena" };
+  var PAGE_GROUP = { sheet: "loop", codearena: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me", research: "arena", copilot: "home" };
   function route() {
     var name = (location.hash || "#/home").replace("#/", "").split("?")[0];
     if (!RENDER[name]) name = "home";
@@ -3923,6 +3975,9 @@
       if (!was) rec.auto.dsa = true;
       pickOfDay = null;
       save(); route();
+    } else if (a === "copilotask") {
+      state.copilotAsk = t.getAttribute("data-q");
+      save(); renderCopilot();
     } else if (a === "addstar") {
       var sq = ((document.getElementById("stQc") || {}).value || "").trim() || ((document.getElementById("stQ") || {}).value || "Story");
       var sit = ((document.getElementById("stSit") || {}).value || "").trim();
