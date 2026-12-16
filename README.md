@@ -9,12 +9,12 @@
 *Latin for **eternity*** — isliye logo **∞**, isliye tagline *endless*, aur journey bhi.
 Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
 
-[![live](https://img.shields.io/badge/live-aevum--endless.vercel.app-3E6494)](https://aevum-endless.vercel.app)
+[![live](https://img.shields.io/badge/live-aevum--endless.vercel.app-3E6494)](https://aevum-eternity.vercel.app)
 ![stack](https://img.shields.io/badge/stack-vanilla%20JS-22324B)
 ![build](https://img.shields.io/badge/build-zero-orange)
 ![tests](https://img.shields.io/badge/tests-65%20checks-green)
 
-**🚀 [Open the app](https://aevum-endless.vercel.app)**
+**🚀 [Open the app](https://aevum-eternity.vercel.app)**
 
 </div>
 
@@ -24,7 +24,7 @@ Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
 
 | | Kaise | Kab |
 |---|---|---|
-| **🌐 Live app** | **https://aevum-endless.vercel.app** — kholo aur bas, shuru | abhi, kuch bhi install nahi |
+| **🌐 Live app** | **https://aevum-eternity.vercel.app** — kholo aur bas, shuru | abhi, kuch bhi install nahi |
 | **📦 Offline file** | [AEVUM-App-offline.html](AEVUM-App-offline.html) download karo → browser mein kholo | internet ke bina bhi — single file, poora app |
 
 

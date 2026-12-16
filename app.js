@@ -29,6 +29,17 @@
 
   /* ---------- state ---------- */
   var LI_TPL_DEFAULT = "Day {day} 🚀 — {date}\n\nAaj ka grind:\n{problems}\n\n✅ Solved today: {count} | Total: {total}\n🔥 Streak: {streak} din | 📚 Focus: {step}\n\n{hashtags}";
+  /* Semester flagship projects — distinct, progressive (spec Part 4). Editable seeds, not fabricated progress. */
+  var SEM_PROJ_SEED = {
+    s1: { title: "CampusFix — campus issue board", problem: "Hostel/campus complaints (mess, wifi, maintenance) ke liye koi central jagah nahi — WhatsApp groups mein kho jaate hain.", users: "Students + hostel admin", gap: "Tracking nahi, status pata nahi, accountability nahi", stack: "HTML/CSS/JS + localStorage + Vercel", features: "Complaint post + category + photo, status flow (open → in-progress → resolved), admin view", milestones: "W1 UI · W2 data + status flow · W3 deploy + README", repo: "", resume: "Built a campus issue-tracking PWA with a complaint status workflow", interview: "State management without a framework; localStorage schema design" },
+    s2: { title: "SmartMess — menu, feedback & waste analytics", problem: "Mess ka menu fixed, feedback nahi milta, food waste ka koi data nahi.", users: "Mess committee + students", gap: "Data-driven menu planning nahi hoti", stack: "Python (Flask) + SQLite + Chart.js", features: "Weekly menu, feedback form, waste log, weekly analytics report", milestones: "W1 schema · W2 CRUD · W3 analytics · W4 deploy", repo: "", resume: "Full-stack mess analytics tool with feedback-driven weekly reports", interview: "Normalization (1NF-3NF), aggregate queries, schema trade-offs" },
+    s3: { title: "AttendAI — attendance with anomaly insights", problem: "Attendance registers scattered; warning sirf end mein milti hai.", users: "Students + class rep", gap: "Subject-wise trend + early warning nahi", stack: "Node/Express + MongoDB + vanilla JS", features: "Daily marking, subject-wise %, 75% threshold alerts, trend charts", milestones: "W1 model · W2 API · W3 alerts + charts · W4 deploy", repo: "", resume: "Attendance analytics app with threshold alerting and trend visualization", interview: "REST design, indexing on date queries, aggregation pipeline" },
+    s4: { title: "PeerPrep — mock interview matcher", problem: "Practice interviews ke liye partner dhundhna mushkil; scheduling messy.", users: "Coding clubs, juniors/seniors", gap: "Structured matching + feedback loop nahi", stack: "React + Node + Postgres", features: "Profile + slots, topic/level matching, session feedback, streak board", milestones: "W1 schema · W2 matching · W3 UI · W4 feedback flow", repo: "", resume: "Peer-to-peer mock interview platform with topic-based matching", interview: "Matching algorithm choice; race condition on slot booking" },
+    s5: { title: "PlagScan-Lite — document similarity checker", problem: "Assignments/lab reports mein plagiarism manually check karna impossible.", users: "Faculty + students (self-check)", gap: "Lightweight self-check tool nahi", stack: "Python + TF-IDF + cosine similarity + Flask UI", features: "Text/PDF input, pairwise similarity, highlighted matching passages", milestones: "W1 preprocessing · W2 engine · W3 UI · W4 eval on samples", repo: "", resume: "NLP similarity tool (TF-IDF + cosine) with highlighted-match reporting", interview: "Vectorization, cosine similarity, pairwise cost, MinHash idea" },
+    s6: { title: "EcoRoute — carbon-aware commute planner", problem: "Commute options ka carbon impact invisible — log default car use karte hain.", users: "Students + campus admin", gap: "Route + carbon trade-off koi nahi dikhata", stack: "Python (FastAPI) + graph algorithms + maps API", features: "Route options, CO2 estimate per mode, weekly savings dashboard", milestones: "W1 graph model · W2 routing · W3 carbon model · W4 dashboard", repo: "", resume: "Graph-based commute planner with CO2 trade-off analytics", interview: "Dijkstra vs A*, heuristic design, honest estimation assumptions" },
+    s7: { title: "InfraWatch — microservice health dashboard", problem: "Bade projects mein services fail hoti hain aur pata late chalta hai.", users: "Dev teams (learning project)", gap: "Simple self-hosted health dashboard + alerts", stack: "Docker + Node services + metrics + React dashboard", features: "Service registry, heartbeat checks, latency charts, alert rules", milestones: "W1 dockerize · W2 metrics · W3 dashboard · W4 alerting", repo: "", resume: "Self-hosted microservice monitoring dashboard with heartbeat alerting", interview: "Health checks vs observability; polling vs push; retry trade-offs" },
+    s8: { title: "Capstone — Adaptive Learning Engine", problem: "Sab ek hi pace pe padhte hain; weak topics pe data-driven focus nahi.", users: "Learners (demo cohort)", gap: "Mastery model + spaced repetition + recommender ek saath nahi", stack: "Python + ML (BKT-lite) + React + Postgres", features: "Knowledge state per topic, spaced-rep scheduling, next-topic recommender, eval report", milestones: "W1 data model · W2 BKT-lite · W3 scheduler + recommender · W4 eval + deploy", repo: "", resume: "Adaptive learning engine (knowledge tracing lite + SM-2) with evaluation report", interview: "BKT update rule; SM-2 vs half-life regression; eval design; automation ethics" }
+  };
   var FLASH = [
     ["OS", "Deadlock kya hai? Conditions?", "Jab processes ek-doosre ka resource wait karein bina aage badhe. 4 conditions: Mutual exclusion, Hold & wait, No preemption, Circular wait. Prevention: koi bhi condition tod do (jaise resource ordering se circular wait)."],
     ["OS", "Semaphore vs mutex?", "Mutex = sirf lock/unlock, owner hota hai, binary. Semaphore = counter (counting bhi hota hai), koi owner nahi — signalling ke liye. Mutex = mutual exclusion, semaphore = synchronisation + resource counting."],
@@ -100,6 +111,7 @@
       profile: { year: 2, gradYear: 2029, women: true, cgpaBand: "8" },
       doneRem: {},
       freezes: {},
+      semProj: JSON.parse(JSON.stringify(SEM_PROJ_SEED)),
       appearance: { theme: "light", accent: "navy", reduceMotion: false },
       cards: {},
       flash: { deck: "all", queue: [], pos: 0, flipped: false },
@@ -131,6 +143,11 @@
   if (!state.liveRem) state.liveRem = {};
   if (!state.li) state.li = {};
   if (!state.freezes) state.freezes = {};
+  if (!state.semProj) state.semProj = {};
+  Object.keys(SEM_PROJ_SEED).forEach(function (sk) {
+    if (!state.semProj[sk]) state.semProj[sk] = JSON.parse(JSON.stringify(SEM_PROJ_SEED[sk]));
+    else Object.keys(SEM_PROJ_SEED[sk]).forEach(function (fk) { if (state.semProj[sk][fk] === undefined) state.semProj[sk][fk] = SEM_PROJ_SEED[sk][fk]; });
+  });
   if (!state.appearance) state.appearance = {};
   if (!state.appearance.theme) state.appearance.theme = "light";
   if (!state.cards) state.cards = {};
@@ -772,7 +789,7 @@
   function liApiUrl() {
     var host = (window.location && window.location.hostname) || "";
     if ((location.protocol === "https:" || location.protocol === "http:") && host.indexOf("vercel.app") !== -1) return "api/post-linkedin";
-    return "https://aevum-endless.vercel.app/api/post-linkedin";
+    return "https://aevum-eternity.vercel.app/api/post-linkedin";
   }
   function liPostIt(text) {
     if (!text) { toast("Pehle post generate karo"); return; }
@@ -857,19 +874,74 @@
     return n;
   }
   var LINK_LABELS = [["b", "B"], ["y", "Y"], ["lc", "LC"], ["g", "G"], ["c", "C"], ["u", "TUF"]];
+  /* ---------- DSA strict status system (spec Part 5) ---------- */
+  var DSA_STATUS = ["Not Started", "Attempted", "Solved With Help", "Solved Independently", "Needs Revision", "Mastered"];
+  var expDsa = "";
+  function dsaMeta(id) {
+    if (!state.dsa.meta) state.dsa.meta = {};
+    if (!state.dsa.meta[id]) state.dsa.meta[id] = { approach: "", tc: "", sc: "", mistakes: "", learned: "", conf: "", time: "", attempts: "", revs: 0 };
+    return state.dsa.meta[id];
+  }
+  function statusOf(id) {
+    if (state.dsa.st && state.dsa.st[id] !== undefined) return +state.dsa.st[id];
+    return state.dsa.probs[id] ? 3 : 0;
+  }
+  function setDsaStatus(id, target) {
+    target = +target;
+    var cur = statusOf(id);
+    if (target === 5 && cur < 3) { toast("Strict rule: Mastered = pehle 'Solved Independently'"); return; }
+    if (target === 5 && !(dsaMeta(id).revs > 0)) { toast("Strict rule: Mastered ke liye kam se kam 1 revision zaroori hai"); return; }
+    if (!state.dsa.st) state.dsa.st = {};
+    state.dsa.st[id] = target;
+    if (target >= 3) {
+      state.dsa.probs[id] = true;
+      if (!state.dsa.solvedDate) state.dsa.solvedDate = {};
+      if (!state.dsa.solvedDate[id]) state.dsa.solvedDate[id] = todayKey();
+    } else if (target <= 1) {
+      state.dsa.probs[id] = false;
+    }
+    save(); renderSheet();
+  }
+  function dsaDetail(p) {
+    var m = dsaMeta(p.id), stt = statusOf(p.id);
+    var h = '<div class="dsadet">';
+    h += '<div class="row" style="gap:6px;flex-wrap:wrap">';
+    for (var s = 0; s < DSA_STATUS.length; s++) {
+      h += '<button class="chip' + (stt === s ? " on" : "") + '" data-action="dsast" data-id="' + esc(p.id) + '" data-s="' + s + '">' + DSA_STATUS[s] + "</button>";
+    }
+    h += "</div>";
+    if (stt < 5) h += '<div class="sub" style="margin:8px 0 2px">Strict rule: <b>Mastered</b> = independent solve + kam se kam 1 revision. Dekhna != aana.</div>';
+    h += '<div class="grid2" style="margin-top:8px">';
+    h += '<div class="field"><label>Approach / pattern</label><input data-dsm="' + esc(p.id) + '" data-f="approach" value="' + esc(m.approach) + '" placeholder="two pointers, hashing..."></div>';
+    h += '<div class="field"><label>Time complexity</label><input data-dsm="' + esc(p.id) + '" data-f="tc" value="' + esc(m.tc) + '" placeholder="O(n)"></div>';
+    h += '<div class="field"><label>Space complexity</label><input data-dsm="' + esc(p.id) + '" data-f="sc" value="' + esc(m.sc) + '" placeholder="O(1)"></div>';
+    h += '<div class="field"><label>Time taken</label><input data-dsm="' + esc(p.id) + '" data-f="time" value="' + esc(m.time) + '" placeholder="25 min"></div>';
+    h += '<div class="field"><label>Attempts</label><input data-dsm="' + esc(p.id) + '" data-f="attempts" value="' + esc(m.attempts) + '" placeholder="1"></div>';
+    h += '<div class="field"><label>Confidence (1-5)</label><input data-dsm="' + esc(p.id) + '" data-f="conf" value="' + esc(m.conf) + '" placeholder="4"></div>';
+    h += "</div>";
+    h += '<div class="field"><label>Mistakes / edge cases</label><input data-dsm="' + esc(p.id) + '" data-f="mistakes" value="' + esc(m.mistakes) + '" placeholder="kahan phasa?"></div>';
+    h += '<div class="field"><label>What I learned</label><input data-dsm="' + esc(p.id) + '" data-f="learned" value="' + esc(m.learned) + '"></div>';
+    h += '<div class="row" style="margin-top:6px"><span class="sub">Revisions done: ' + (m.revs || 0) + '</span>';
+    h += '<button class="btn small ghost" data-action="dsax" data-id="' + esc(p.id) + '">Band karo &#9650;</button></div>';
+    return h + "</div>";
+  }
   function probRows(sub, filter) {
     var h = '<div class="subsec"><div class="m">' + esc(sub.title) + "</div>";
     var shown = 0;
     for (var i = 0; i < sub.problems.length; i++) {
-      var p = sub.problems[i], on = !!state.dsa.probs[p.id];
+      var p = sub.problems[i], on = !!state.dsa.probs[p.id], stt = statusOf(p.id);
       if (filter === "unsolved" && on) continue;
       if (filter === "solved" && !on) continue;
       if (filter === "starred" && !(state.dsa.stars || {})[p.id]) continue;
+      if (filter === "help" && stt !== 2) continue;
+      if (filter === "ind" && stt !== 3) continue;
+      if (filter === "revneed" && stt !== 4) continue;
+      if (filter === "mastered" && stt !== 5) continue;
       if (searchQ && p.t.toLowerCase().indexOf(searchQ.toLowerCase()) < 0) continue;
       shown++;
       h += '<div class="prow' + (on ? " done" : "") + '">';
       h += '<div class="check' + (on ? " on" : "") + '" data-action="probcheck" data-id="' + esc(p.id) + '">' + (on ? "&#10003;" : "") + "</div>";
-      h += '<div class="pt">' + esc(p.t) + (p.d ? ' <span class="diff diff-' + esc(p.d) + '">' + esc(p.d) + "</span>" : "") + "</div>";
+      h += '<div class="pt" data-action="dsax" data-id="' + esc(p.id) + '" style="cursor:pointer;flex:1">' + esc(p.t) + (p.d ? ' <span class="diff diff-' + esc(p.d) + '">' + esc(p.d) + "</span>" : "") + ' <span class="stchip st' + stt + '">' + DSA_STATUS[stt] + "</span></div>";
       h += '<span class="starchip' + ((state.dsa.stars || {})[p.id] ? " on" : "") + '" data-action="starprob" data-id="' + esc(p.id) + '">' + ((state.dsa.stars || {})[p.id] ? "&#9733;" : "&#9734;") + "</span>";
       h += '<div class="plinks">';
       for (var j = 0; j < LINK_LABELS.length; j++) {
@@ -877,6 +949,7 @@
         if (p[L[0]]) h += '<span class="lchip" data-action="openlink" data-url="' + esc(p[L[0]]) + '">' + L[1] + "</span>";
       }
       h += "</div></div>";
+      if (expDsa === p.id) h += dsaDetail(p);
     }
     return shown ? h + "</div>" : "";
   }
@@ -964,7 +1037,9 @@
     var solved = totalSolved(), tot = 0;
     SHEET.forEach(function (s) { s.subs.forEach(function (sub) { tot += sub.problems.length; }); });
     var starCount = Object.keys(state.dsa.stars || {}).length;
-    var items = [["all", "All " + tot], ["unsolved", "Unsolved " + (tot - solved)], ["solved", "Solved " + solved], ["starred", "Starred " + starCount]];
+    var stc = [0, 0, 0, 0, 0, 0];
+    SHEET.forEach(function (s) { s.subs.forEach(function (sub) { sub.problems.forEach(function (p) { stc[statusOf(p.id)]++; }); }); });
+    var items = [["all", "All " + tot], ["unsolved", "Unsolved " + (tot - solved)], ["solved", "Solved " + solved], ["starred", "Starred " + starCount], ["help", "With help " + stc[2]], ["ind", "Independent " + stc[3]], ["revneed", "Revise " + stc[4]], ["mastered", "Mastered " + stc[5]]];
     var h = '<div class="chips">';
     items.forEach(function (it) {
       h += '<span class="chip' + (sheetFilter === it[0] ? " on" : "") + '" data-action="sheetfilter" data-t="' + it[0] + '">' + esc(it[1]) + "</span>";
@@ -1103,7 +1178,7 @@
       x.fillStyle = "#B08A45"; x.font = "italic 26px Georgia";
       x.fillText("Complete hona zaroori nahi, chalta rehna zaroori hai.", 72, 1120);
       x.fillStyle = "#FFFFFF"; x.font = "20px monospace";
-      x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  aevum-endless.vercel.app", 72, 1165);
+      x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  aevum-eternity.vercel.app", 72, 1165);
       cv.toBlob(function (blob) {
         var url = URL.createObjectURL(blob), link = document.createElement("a");
         link.href = url; link.download = "aevum-progress-" + todayKey() + ".png";
@@ -1320,7 +1395,7 @@
     state.aiAssign.last = k;
     return queue;
   }
-  var openStep = 0;
+  var openStep = 1;
   function renderHome() {
     var k = todayKey(), rec = dayRec(k);
     var today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
@@ -2372,6 +2447,11 @@
     h += '<span class="sub">Theme, accent aur motion — sab yahin se.</span></div>';
     h += "</div>";
 
+    /* DSA revision intervals */
+    h += '<div class="card"><div class="card-title"><h2>DSA revision intervals</h2><span class="tag">spaced repetition</span></div>';
+    h += '<div class="sub">Din mein, comma separated (default 1, 3, 7, 14, 30). Configurable — flashcards ka SM-2 alag chalta hai.</div>';
+    h += '<div class="row" style="margin-top:8px"><input class="lita" style="flex:1" data-intervals="1" value="' + esc((state.dsa.revIntervals || [1, 3, 7, 14, 30]).join(", ")) + '"></div></div>';
+
     /* Calendar export */
     h += '<div class="card"><div class="card-title"><h2>Calendar export</h2><span class="tag">.ics + Google</span></div>';
     h += '<div class="sub">Saare upcoming deadlines, exams aur live contests — ek click mein phone/laptop calendar mein (30 min reminders ke saath).</div>';
@@ -2512,6 +2592,28 @@
     h += '<input id="exDate" class="lita" style="flex:1" type="date">';
     h += '<input id="exSyl" class="lita" style="flex:2" placeholder="Syllabus (units)">';
     h += '<button class="btn small primary" data-action="addexam">Add exam</button></div>';
+    h += "</div>";
+
+    /* Semester flagship projects — 8 workspaces, progressive */
+    h += '<div class="card"><div class="card-title"><h2>Semester flagship projects</h2><span class="tag">8 semesters · progressive</span></div>';
+    h += '<div class="sub">Har semester ka APNA project — naya challenge, higher complexity. Sab editable — apne ideas replace kar do.</div>';
+    ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"].forEach(function (sk, ix) {
+      var pj = state.semProj[sk] || {};
+      h += "<details><summary>SEM " + (ix + 1) + " &#183; " + esc(pj.title || "Untitled") + "</summary><div class='details-body'>";
+      h += '<div class="field"><label>Project title</label><input data-semp="' + sk + '.title" value="' + esc(pj.title || "") + '"></div>';
+      h += '<div class="field"><label>Problem statement</label><textarea class="lita" rows="2" data-semp="' + sk + '.problem">' + esc(pj.problem || "") + "</textarea></div>";
+      h += '<div class="grid2">';
+      h += '<div class="field"><label>Target users</label><input data-semp="' + sk + '.users" value="' + esc(pj.users || "") + '"></div>';
+      h += '<div class="field"><label>Gap (existing solutions mein kya nahi)</label><input data-semp="' + sk + '.gap" value="' + esc(pj.gap || "") + '"></div>';
+      h += '<div class="field"><label>Tech stack</label><input data-semp="' + sk + '.stack" value="' + esc(pj.stack || "") + '"></div>';
+      h += '<div class="field"><label>Milestones</label><input data-semp="' + sk + '.milestones" value="' + esc(pj.milestones || "") + '"></div>';
+      h += '<div class="field"><label>GitHub repo</label><input data-semp="' + sk + '.repo" value="' + esc(pj.repo || "") + '" placeholder="github.com/username/..."></div>';
+      h += '<div class="field"><label>Core features</label><input data-semp="' + sk + '.features" value="' + esc(pj.features || "") + '"></div>';
+      h += "</div>";
+      h += '<div class="field"><label>Resume line</label><input data-semp="' + sk + '.resume" value="' + esc(pj.resume || "") + '"></div>';
+      h += '<div class="field"><label>Interview explanation (decision + trade-off)</label><input data-semp="' + sk + '.interview" value="' + esc(pj.interview || "") + '"></div>';
+      h += "</div></details>";
+    });
     h += "</div>";
     var curIdx = -1;
     SEM_RANGES.forEach(function (r, i) { if (r[0] <= c && c <= r[1]) curIdx = i; });
@@ -3295,7 +3397,7 @@
   }
 
   /* ================= SPACED REPETITION + APEX ================= */
-  var REV_GAPS = [3, 7, 21, 60];
+  var REV_GAPS = (state.dsa && state.dsa.revIntervals && state.dsa.revIntervals.length >= 3) ? state.dsa.revIntervals.slice() : [1, 3, 7, 14, 30];
   function scheduleRev(key, label) {
     if (!state.rev) state.rev = {};
     var d = new Date(); d.setDate(d.getDate() + REV_GAPS[0]);
@@ -3654,6 +3756,12 @@
       if (!was) rec.auto.dsa = true;
       pickOfDay = null;
       save(); route();
+    } else if (a === "dsax") {
+      var dx = t.getAttribute("data-id");
+      expDsa = (expDsa === dx) ? "" : dx;
+      renderSheet();
+    } else if (a === "dsast") {
+      setDsaStatus(t.getAttribute("data-id"), t.getAttribute("data-s"));
     } else if (a === "remdone") {
       var rid = t.getAttribute("data-id");
       state.doneRem[rid] = !state.doneRem[rid];
@@ -3818,6 +3926,7 @@
         if (item.idx >= REV_GAPS.length) { delete state.rev[rk]; }
         else { var dd3 = new Date(); dd3.setDate(dd3.getDate() + item.iv); item.due = keyOf(dd3); }
         state.revDoneCount = (state.revDoneCount || 0) + 1;
+        if (rk.indexOf("dp-") === 0) { dsaMeta(rk.slice(3)).revs = (dsaMeta(rk.slice(3)).revs || 0) + 1; }
       }
       save(); route(); toast("Revision done! Agla cycle pe schedule ho gaya.");
     } else if (a === "contribmode") {
@@ -4278,6 +4387,19 @@
       var rec2 = codeRec(pid2);
       if (rec2.tests[i2]) rec2.tests[i2][f2] = t.value;
       save(); return;
+    }
+    if (t && t.hasAttribute && t.hasAttribute("data-dsm")) {
+      dsaMeta(t.getAttribute("data-dsm"))[t.getAttribute("data-f")] = t.value; save(); return;
+    }
+    if (t && t.hasAttribute && t.hasAttribute("data-semp")) {
+      var sp3 = t.getAttribute("data-semp").split(".");
+      if (state.semProj && state.semProj[sp3[0]]) { state.semProj[sp3[0]][sp3[1]] = t.value; save(); }
+      return;
+    }
+    if (t && t.getAttribute && t.getAttribute("data-intervals") === "1") {
+      var pints = t.value.split(",").map(function (x) { return parseInt(x, 10); }).filter(function (x) { return x > 0 && x < 365; });
+      if (pints.length >= 3) { state.dsa.revIntervals = pints; REV_GAPS = pints; save(); toast("Revision intervals: " + pints.join(" / ") + " din ✓"); }
+      return;
     }
     if (t && t.getAttribute && t.getAttribute("data-path")) {
       setPath(state, t.getAttribute("data-path"), t.value);

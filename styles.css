@@ -714,6 +714,18 @@ html[data-theme="dark"] .gh-sub,html[data-theme="dark"] .fc-sub{color:#9DB2CE}
 .ph-name{font-family:var(--display);font-size:24px;font-weight:700;color:#22324B}
 .ph-tag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#8B9BB2;margin-top:4px}
 
+/* ── DSA status system ── */
+.stchip{font-family:var(--mono);font-size:8px;letter-spacing:.1em;border-radius:6px;padding:2.5px 7px;
+  border:1px solid transparent;vertical-align:middle;white-space:nowrap}
+.stchip.st0{background:#EDF1F7;color:#8B9BB2;border-color:#DCE4EF}
+.stchip.st1{background:#F6EAD8;color:#8A6D3B;border-color:#E8D6B4}
+.stchip.st2{background:#F6E4E4;color:#A85858;border-color:#E9C8C6}
+.stchip.st3{background:#E2EDF3;color:#2C4C7C;border-color:#C4D8E6}
+.stchip.st4{background:#F3E7D2;color:#9A6238;border-color:#E4CBA5}
+.stchip.st5{background:#E2EDE7;color:#2E6B52;border-color:#BCD9C8}
+.dsadet{background:#F5F8FC;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 10px}
+.dsadet .field label{letter-spacing:.12em}
+
 /* ── chrome polish: no overflow, thoughtful icons, clear heatmap ── */
 .top-actions{min-width:0;flex-shrink:0;display:flex;align-items:center;gap:10px}
 .top-div{width:1px;height:22px;background:var(--line);flex:none}
