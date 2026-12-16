@@ -163,6 +163,13 @@
   });
   if (!state.liveChecked) state.liveChecked = {};
   if (!state.aiLayer) state.aiLayer = { key: "", base: "", model: "" };
+  if (!state.appPrep) state.appPrep = {};
+  if (!state.compPrep) state.compPrep = {};
+  if (!state.lastBackup) state.lastBackup = "";
+  Object.keys(SEM_PROJ_SEED).forEach(function (sk) {
+    if (state.semProj[sk] && !state.semProj[sk].gates) state.semProj[sk].gates = {};
+  });
+  (state.contacts || []).forEach(function (c8) { if (!c8.log) c8.log = []; });
   if (!state.appearance) state.appearance = {};
   if (!state.appearance.theme) state.appearance.theme = "light";
   if (!state.cards) state.cards = {};
@@ -528,6 +535,18 @@
     }).catch(function (e) { cb("Error: " + (e && e.message ? e.message : "network/CORS — base URL check karo")); });
   }
 
+  /* ---------- Company prep profiles (interconnected with applications) ---------- */
+  var COMP_SEED = {
+    microsoft: { name: "Microsoft", process: "OA (Codility) → 2-3 technical rounds → AA → HR", dsa: "Medium-Hard; arrays, trees, graphs, DP + ek design discussion", cs: "OS + DBMS + OOP strong", oa: "2-3 problems, 60-90 min — time management crucial", tech: "DSA + project deep-dive; intern level design basics", hr: "Why MS? teamwork stories (STAR format)", exp: "LeetCode Microsoft tag + Glassdoor (dates verify karna)", link: "https://careers.microsoft.com", ref: "" },
+    google: { name: "Google", process: "OA (role-wise) → 2-3 technical → Googleyness → hiring committee", dsa: "Hard; graphs, DP, greedy — clean code + complexity proofs", cs: "Algorithm depth matters; OS/network basics", oa: "STEP ke liye STEP OA; internships mein general OA", tech: "45-min DSA rounds — communication as important as code", hr: "Googleyness — curiosity + leadership examples", exp: "LeetCode Google tag + verified interview blogs", link: "https://careers.google.com", ref: "" },
+    amazon: { name: "Amazon", process: "OA (workstyle + debugging + coding) → 2-4 LP-based rounds", dsa: "Medium-Hard; trees, graphs, heaps", cs: "OS + DBMS + design basics", oa: "Workstyle assessment + 2 coding problems + work simulation", tech: "DSA + har round mein Leadership Principles", hr: "STAR stories mapped to LPs (ownership, dive deep...)", exp: "Glassdoor + LeetCode Amazon tag", link: "https://amazon.jobs", ref: "" },
+    tcs: { name: "TCS (NQT / CodeVita)", process: "NQT (aptitude + coding) → technical → HR", dsa: "Easy-Medium; arrays, strings, patterns; CodeVita = competitive level", cs: "CS fundamentals + aptitude dono strong", oa: "NQT: aptitude + hands-on coding (C/Java/Python)", tech: "Projects discussion + CS core basics", hr: "Standard HR — relocation, bonding questions ready rakho", exp: "TCS NQT official prep + YouTube experiences (dated dekho)", link: "https://learning.tcsionhub.in", ref: "" },
+    startup: { name: "Startups (off-campus)", process: "Assignment → 1-2 technical → founder round", dsa: "Medium; practical problem-solving > puzzles", cs: "Full-stack practical knowledge", oa: "Take-home assignment (48-72h)", tech: "Build-with-me round; live coding common", hr: "Culture fit, ownership stories", exp: "LinkedIn + Wellfound (har posting verify karo)", link: "https://wellfound.com", ref: "" }
+  };
+
+  if (!state.compPrep || !Object.keys(state.compPrep).length) state.compPrep = JSON.parse(JSON.stringify(COMP_SEED));
+  else Object.keys(COMP_SEED).forEach(function (ck) { if (!state.compPrep[ck]) state.compPrep[ck] = JSON.parse(JSON.stringify(COMP_SEED[ck])); });
+
   /* ---------- AI Copilot (advisory — spec Part 20) ---------- */
   function copilot() {
     var tips = [];
@@ -746,7 +765,7 @@
     var h = '<div class="item"><div class="grow">';
     h += '<div class="m">' + esc(d.type || "PLAN") + " · by " + esc(d.to) + " · " + (days < 0 ? "window passed" : days === 0 ? "ABHI" : "in " + days + " days") + "</div>";
     h += '<div class="t"' + (urgent ? ' style="color:#B05B5B"' : "") + ">" + esc(d.title) + "</div>";
-    h += '<div class="d">' + provBadge(d.key) + "</div></div>";
+    h += '<div class="d">' + provBadge(d.key) + (isEligible(d.key) ? " &#183; &#9989; 2029 batch eligible" : " &#183; &#9888;&#65039; batch/year check karo") + "</div></div>";
     if (d.link) h += '<span class="btn small ' + (urgent ? "primary" : "ghost") + '" data-action="openlink" data-url="' + esc(d.link) + '">Open &#8599;</span>';
     return h + "</div>";
   }
@@ -957,7 +976,7 @@
   var expDsa = "";
   function dsaMeta(id) {
     if (!state.dsa.meta) state.dsa.meta = {};
-    if (!state.dsa.meta[id]) state.dsa.meta[id] = { approach: "", tc: "", sc: "", mistakes: "", learned: "", conf: "", time: "", attempts: "", revs: 0 };
+    if (!state.dsa.meta[id]) state.dsa.meta[id] = { approach: "", tc: "", sc: "", mistakes: "", learned: "", conf: "", time: "", attempts: "", revs: 0, retries: [] };
     return state.dsa.meta[id];
   }
   function statusOf(id) {
@@ -970,6 +989,11 @@
     if (target === 5 && cur < 3) { toast("Strict rule: Mastered = pehle 'Solved Independently'"); return; }
     if (target === 5 && !(dsaMeta(id).revs > 0)) { toast("Strict rule: Mastered ke liye kam se kam 1 revision zaroori hai"); return; }
     if (!state.dsa.st) state.dsa.st = {};
+    if (target === 1) {
+      var mt = dsaMeta(id);
+      if (!mt.retries) mt.retries = [];
+      mt.retries.push(todayKey());
+    }
     state.dsa.st[id] = target;
     if (target >= 3) {
       state.dsa.probs[id] = true;
@@ -999,6 +1023,11 @@
     h += "</div>";
     h += '<div class="field"><label>Mistakes / edge cases</label><input data-dsm="' + esc(p.id) + '" data-f="mistakes" value="' + esc(m.mistakes) + '" placeholder="kahan phasa?"></div>';
     h += '<div class="field"><label>What I learned</label><input data-dsm="' + esc(p.id) + '" data-f="learned" value="' + esc(m.learned) + '"></div>';
+    h += '<div class="sub" style="margin-top:8px"><b>Evidence for mastery:</b> ' +
+      (stt >= 3 ? "&#9989; independent solve" : "&#10060; independent solve abhi nahi") + " &#183; " +
+      ((m.revs || 0) > 0 ? "&#9989; " + (m.revs || 0) + " revision(s)" : "&#10060; revision pending") + " &#183; " +
+      "confidence " + esc(m.conf || "—") + "/5 &#183; re-attempts: " + ((m.retries || []).length) +
+      ((m.retries || []).length ? " (" + esc((m.retries || []).slice(-3).join(", ")) + ")" : "") + "</div>";
     h += '<div class="row" style="margin-top:6px"><span class="sub">Revisions done: ' + (m.revs || 0) + '</span>';
     h += '<button class="btn small ghost" data-action="dsax" data-id="' + esc(p.id) + '">Band karo &#9650;</button></div>';
     return h + "</div>";
@@ -1314,6 +1343,10 @@
     if (revs.length) a.review = (a.review ? a.review + " · " : "") + revs.length + " revisions due";
     var dl = nextDeadline();
     if (dl && dl.days <= 3 && isEligible(dl.r.id)) a.apply = "deadline in " + dl.days + " din";
+    var soon2 = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
+    var fu = (state.apps || []).filter(function (a8) { return a8.followup && a8.followup <= soon2; }).length;
+    if (fu) a.tracker = (a.tracker ? a.tracker + " · " : "") + fu + " follow-up(s) due";
+    if (!state.lastBackup) a.settings = "backup pending — Settings se export karo";
     var liveN = activeReminders().filter(function (r) { return isEligible(r.id) && !state.doneRem[r.id] && state.liveRem[r.id] !== false; }).length;
     if (liveN) a.apply = (a.apply ? a.apply + " · " : "") + liveN + " opportunities";
     (state.exams || []).forEach(function (ex) {
@@ -2001,6 +2034,52 @@
     h += '<div class="sub" style="margin-top:8px">Engine: linear pace projection + star-density struggle radar + weekly trend. Research-backed: weak-area focus + spaced repetition = retention.</div>';
     h += "</div>";
 
+    /* Mistake notebook + pattern mastery (interconnected with Sheet) */
+    var mnote = [];
+    Object.keys(state.dsa.meta || {}).forEach(function (id) {
+      var m = state.dsa.meta[id];
+      if ((m.mistakes || m.learned) && state.dsa.probs[id]) {
+        var info = findProblem(id);
+        mnote.push({ id: id, t: info ? info.p.t : id, m: m });
+      }
+    });
+    h += '<div class="card"><div class="card-title"><h2>Mistake notebook</h2><span class="tag">' + mnote.length + " entries</span></div>";
+    h += '<div class="sub">Jo galtiyan hui — wahi asli syllabus. Sheet ke problem detail panel mein likho, yahan sab ek jagah.</div>';
+    if (!mnote.length) h += '<div class="sub">Abhi khali — Sheet mein kisi solved problem ke naam pe click karo aur "Mistakes / What I learned" bharo.</div>';
+    mnote.slice(0, 8).forEach(function (e5) {
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(e5.t) + "</div>";
+      if (e5.m.mistakes) h += '<div class="d">&#10060; ' + esc(e5.m.mistakes) + "</div>";
+      if (e5.m.learned) h += '<div class="d">&#9989; ' + esc(e5.m.learned) + "</div>";
+      h += "</div>";
+      h += '<span class="btn small ghost" data-action="findprob" data-q="' + esc(e5.t) + '">Sheet mein kholo</span></div>';
+    });
+    h += "</div>";
+
+    var patMap = {};
+    Object.keys(state.dsa.meta || {}).forEach(function (id) {
+      var m2 = state.dsa.meta[id];
+      var pat = (m2.approach || "").trim();
+      if (!pat) return;
+      var key2 = pat.toLowerCase();
+      if (!patMap[key2]) patMap[key2] = { name: pat, n: 0, mastered: 0, done: 0 };
+      patMap[key2].n++;
+      var stt2 = statusOf(id);
+      if (stt2 >= 3) patMap[key2].done++;
+      if (stt2 === 5) patMap[key2].mastered++;
+    });
+    var pats = Object.keys(patMap).map(function (k2) { return patMap[k2]; }).sort(function (a, b) { return b.n - a.n; });
+    h += '<div class="card"><div class="card-title"><h2>Pattern mastery</h2><span class="tag">' + pats.length + " patterns</span></div>";
+    h += '<div class="sub">Har problem ke detail mein "Approach/pattern" likhne se ye mastery banti hai.</div>';
+    if (!pats.length) h += '<div class="sub">Abhi koi pattern tagged nahi — Sheet mein jaake approach likho (two pointers, sliding window...).</div>';
+    pats.slice(0, 8).forEach(function (p6) {
+      var pct2 = Math.round(p6.done / Math.max(1, p6.n) * 100);
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(p6.name) + "</div>";
+      h += '<div class="bar" style="margin-top:6px"><i style="width:' + pct2 + '%"></i></div>';
+      h += '<div class="d">' + p6.done + "/" + p6.n + " solved &#183; " + p6.mastered + " mastered</div></div>";
+      h += '<span class="badge ' + (pct2 >= 70 ? "green" : pct2 >= 40 ? "amber" : "red") + '">' + pct2 + "%</span></div>";
+    });
+    h += "</div>";
+
     /* Flashcards — active recall */
     h += '<div class="card"><div class="card-title"><h2>Flashcards</h2><span class="tag">active recall</span></div>';
     h += '<div class="sub">Interview ka asli weapon — pehle khud answer bolo, phir flip karo. "Aata hai" = spaced repeat (3/7/21/60 din).</div>';
@@ -2605,6 +2684,12 @@
     h += '<div class="sub">Din mein, comma separated (default 1, 3, 7, 14, 30). Configurable — flashcards ka SM-2 alag chalta hai.</div>';
     h += '<div class="row" style="margin-top:8px"><input class="lita" style="flex:1" data-intervals="1" value="' + esc((state.dsa.revIntervals || [1, 3, 7, 14, 30]).join(", ")) + '"></div></div>';
 
+    /* Data health */
+    h += '<div class="card"><div class="card-title"><h2>Data health</h2><span class="tag">backup + validation</span></div>';
+    h += '<div class="sub">Last backup: <b>' + esc(state.lastBackup || "kabhi nahi 😬") + "</b> &#183; har ~7 din mein backup lo (bell yaad dilati hai). Migration-safe: export kabhi bhi valid JSON hai.</div>";
+    h += '<div class="row" style="margin-top:8px"><button class="btn small primary" data-action="validatedata">Validate data</button>';
+    h += '<button class="btn small ghost" data-action="export">Export backup</button></div></div>';
+
     /* Calendar export */
     h += '<div class="card"><div class="card-title"><h2>Calendar export</h2><span class="tag">.ics + Google</span></div>';
     h += '<div class="sub">Saare upcoming deadlines, exams aur live contests — ek click mein phone/laptop calendar mein (30 min reminders ke saath).</div>';
@@ -2773,6 +2858,16 @@
       h += '<div class="field"><label>Documentation</label><input data-semp="' + sk + '.documentation" value="' + esc(pj.documentation || "") + '"></div>';
       h += '<div class="field"><label>Demo / evaluation</label><input data-semp="' + sk + '.demo" value="' + esc(pj.demo || "") + '"></div>';
       h += "</div>";
+      var GATES = [["research", "Research done"], ["competitor", "Competitor analysis"], ["arch", "Architecture review"], ["milestones", "Milestones tracked"], ["testing", "Test coverage"], ["deploy", "Deployed"], ["demo", "Demo ready"], ["resume", "Resume-ready review"]];
+      var gDone = 0;
+      h += '<div class="tgroup">QUALITY GATES &#183; 8/8 = flagship ready</div>';
+      GATES.forEach(function (g8) {
+        var on8 = !!(pj.gates || {})[g8[0]];
+        if (on8) gDone++;
+        h += '<div class="item' + (on8 ? " done" : "") + '" style="padding:8px 4px"><div class="check' + (on8 ? " on" : "") + '" data-action="gatecheck" data-s="' + sk + '" data-g="' + g8[0] + '">' + (on8 ? "&#10003;" : "") + "</div>";
+        h += '<div class="grow"><div class="d">' + g8[1] + "</div></div></div>";
+      });
+      h += '<div class="sub">' + gDone + "/8 gates passed</div>";
       h += '<div class="row" style="margin-top:10px">';
       h += '<button class="btn ' + (pj.approved ? "ghost" : "primary") + '" data-action="approveproj" data-s="' + sk + '">' + (pj.approved ? "&#9989; Approved — hatao" : "&#10003; Isse flagship approve karo") + "</button>";
       h += '<span class="sub">Approval = ye project is semester ka official flagship. Tab tak ye proposal hai.</span></div>';
@@ -3176,8 +3271,11 @@
       h += '<div class="item"><div class="grow"><div class="t">' + esc(ct.name) + "</div>";
       h += '<div class="d">' + esc(ct.org || "—") + (ct.role ? " · " + esc(ct.role) : "") + " · <b>" + esc(ct.status) + "</b>" + (ct.followup ? " · follow-up: " + esc(ct.followup) : "") + "</div>";
       if (ct.context) h += '<div class="d">&#128172; ' + esc(ct.context) + "</div>";
+      if (ct.notes) h += '<div class="d">&#128221; ' + esc(ct.notes) + "</div>";
+      if ((ct.log || []).length) h += '<div class="d">&#128220; last: ' + esc(ct.log[ct.log.length - 1]) + "</div>";
       h += "</div>";
       if (ct.url) h += '<span class="btn small ghost" data-action="openlink" data-url="' + esc(ct.url) + '">Profile</span>';
+      h += '<span class="btn small ghost" data-action="addlog" data-i="' + ix + '">+ Log</span>';
       h += '<span class="btn small ghost" data-action="contactcycle" data-i="' + ix + '">' + esc(ct.status) + " &#8635;</span>";
       h += '<span class="btn small ghost" data-action="delcontact" data-i="' + ix + '">&#10005;</span></div>';
     });
@@ -3188,6 +3286,7 @@
     h += '<div class="field"><label>LinkedIn URL</label><input id="ctUrl" placeholder="linkedin.com/in/..."></div>';
     h += '<div class="field"><label>Context — kaise mili, kya common</label><input id="ctCtx" placeholder="hackathon judge, seniors ke through..."></div>';
     h += '<div class="field"><label>Follow-up date</label><input id="ctFollow" placeholder="2026-12-25"></div>';
+    h += '<div class="field"><label>Notes</label><input id="ctNotes" placeholder="kya baat hui, kya next"></div>';
     h += "</div>";
     h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="addcontact">+ Add contact</button></div>';
     h += "</div>";
@@ -3356,6 +3455,36 @@
       h += '<button class="btn primary" data-action="mockend">Finish → report 📊</button>';
       h += '<button class="btn ghost" data-action="mockreset">Cancel</button></div>';
     }
+    h += "</div>";
+
+    /* Company prep profiles — interconnected with applications */
+    h += '<div class="card"><div class="card-title"><h2>Company prep profiles</h2><span class="tag">' + Object.keys(state.compPrep || {}).length + " companies</span></div>";
+    h += '<div class="sub">Process, focus areas, experiences (sources ke saath) — aur Tracker ki applications seedha yahan linked dikhti hain.</div>';
+    Object.keys(state.compPrep || {}).forEach(function (ck) {
+      var c9 = state.compPrep[ck];
+      var nmWord = (c9.name || "").toLowerCase().split(" ")[0];
+      var linked = (state.apps || []).filter(function (a9) { return (a9.company || "").toLowerCase().indexOf(nmWord) >= 0; }).length;
+      h += "<details><summary>" + esc(c9.name) + (linked ? " &#183; " + linked + " application(s) tracker mein" : " &#183; abhi apply nahi kiya") + "</summary><div class='details-body'>";
+      [["process", "Hiring process"], ["dsa", "DSA difficulty & patterns"], ["cs", "CS Core focus"], ["oa", "OA preparation"], ["tech", "Technical interview"], ["hr", "HR round"], ["exp", "Experiences (sources ke saath)"], ["link", "Official careers link"], ["ref", "Referral / contact status"]].forEach(function (f9) {
+        h += '<div class="field"><label>' + f9[1] + '</label><input data-comp="' + ck + "." + f9[0] + '" value="' + esc(c9[f9[0]] || "") + '"></div>';
+      });
+      h += "</div></details>";
+    });
+    h += "</div>";
+
+    /* Application prep checklist (interconnected: opportunities → prep → tracker) */
+    h += '<div class="card"><div class="card-title"><h2>Application prep checklist</h2><span class="tag">har application ke liye</span></div>';
+    var appNames = (state.apps || []).map(function (a9) { return a9.company; }).filter(Boolean);
+    h += '<div class="sub">JD analyze → resume tailor → referral → apply → follow-up. Har step tracked.</div>';
+    if (!appNames.length) h += '<div class="sub">Pehle Tracker mein application add karo — phir yahan uski preparation track hogi.</div>';
+    var PREP_STEPS = ["JD analyzed (keywords nikaale)", "Resume tailored (ATS check kiya)", "Referral/contact explore kiya", "Applied (confirmation saved)", "Follow-up date set"];
+    appNames.slice(0, 6).forEach(function (cn2, ix2) {
+      var st9 = state.appPrep[cn2] || {};
+      var done9 = PREP_STEPS.filter(function (s9, i9) { return st9["s" + i9]; }).length;
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(cn2) + "</div>";
+      h += '<div class="d">' + done9 + "/" + PREP_STEPS.length + " steps &#183; " + PREP_STEPS.map(function (s9, i9) { return (st9["s" + i9] ? "&#9989; " : "&#9898; ") + s9; }).join(" &#183; ") + "</div></div>";
+      h += '<button class="btn small ghost" data-action="prepcycle" data-c="' + esc(cn2) + '">Next step &#10003;</button></div>';
+    });
     h += "</div>";
 
     /* Resume versions manager (spec Part 18) */
@@ -3900,6 +4029,8 @@
         role: ((document.getElementById("ctRole") || {}).value || "").trim(),
         url: ((document.getElementById("ctUrl") || {}).value || "").trim(),
         context: ((document.getElementById("ctCtx") || {}).value || "").trim(),
+        notes: ((document.getElementById("ctNotes") || {}).value || "").trim(),
+        log: [], last: "",
         status: "To Connect",
         followup: ((document.getElementById("ctFollow") || {}).value || "").trim()
       });
@@ -3914,6 +4045,36 @@
         state.contacts[cidx].status = FLOWC[(ci7 + 1) % FLOWC.length];
         save(); renderPpo();
       }
+    } else if (a === "gatecheck") {
+      var gsk = t.getAttribute("data-s"), gk = t.getAttribute("data-g");
+      if (state.semProj && state.semProj[gsk]) {
+        if (!state.semProj[gsk].gates) state.semProj[gsk].gates = {};
+        state.semProj[gsk].gates[gk] = !state.semProj[gsk].gates[gk];
+        save(); renderRoadmap();
+      }
+    } else if (a === "findprob") {
+      searchQ = t.getAttribute("data-q") || "";
+      if (location.hash === "#/sheet") route(); else location.hash = "#/sheet";
+    } else if (a === "addlog") {
+      var lgi = +t.getAttribute("data-i");
+      var msg = prompt("Interaction note? (kya baat hui, kya next)");
+      if (msg && state.contacts && state.contacts[lgi]) {
+        if (!state.contacts[lgi].log) state.contacts[lgi].log = [];
+        state.contacts[lgi].log.push(todayKey() + ": " + msg.trim());
+        state.contacts[lgi].last = todayKey();
+        save(); renderPpo();
+      }
+    } else if (a === "prepcycle") {
+      var pcv = t.getAttribute("data-c");
+      if (!state.appPrep[pcv]) state.appPrep[pcv] = {};
+      for (var ps9 = 0; ps9 < 5; ps9++) {
+        if (!state.appPrep[pcv]["s" + ps9]) { state.appPrep[pcv]["s" + ps9] = true; break; }
+      }
+      save(); renderPrep(); toast("Prep step done ✓");
+    } else if (a === "validatedata") {
+      var nP = Object.keys((state.dsa || {}).probs || {}).length, nR = Object.keys(state.rev || {}).length;
+      var okAll = !!state.daily && Array.isArray(state.apps) && !!state.gpa && !!state.semProj && !!state.dsa;
+      toast(okAll ? "Data valid ✓ — " + nP + " problems · " + nR + " revisions · " + (state.contacts || []).length + " contacts" : "Data shape issue — backup se restore karo!");
     } else if (a === "approveproj") {
       var psk = t.getAttribute("data-s");
       if (state.semProj && state.semProj[psk]) {
@@ -4481,6 +4642,8 @@
       state.profile = p2;
       save(); renderChrome(); renderProfile(); toast("Profile saved ✓");
     } else if (a === "export") {
+      state.lastBackup = todayKey();
+      save();
       var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       var url = URL.createObjectURL(blob), link = document.createElement("a");
       link.href = url; link.download = "mad-backup-" + todayKey() + ".json";
@@ -4540,6 +4703,11 @@
         }
         save(); renderRoadmap();
       }
+      return;
+    }
+    if (t && t.hasAttribute && t.hasAttribute("data-comp")) {
+      var cp2 = t.getAttribute("data-comp").split(".");
+      if (state.compPrep && state.compPrep[cp2[0]]) { state.compPrep[cp2[0]][cp2[1]] = t.value; save(); }
       return;
     }
     if (t && t.hasAttribute && t.hasAttribute("data-dsm")) {
