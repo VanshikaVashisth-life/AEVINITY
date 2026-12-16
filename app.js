@@ -113,6 +113,8 @@
       freezes: {},
       papers: [],
       subTargets: [],
+      starStories: [],
+      resumes: [],
       semProj: JSON.parse(JSON.stringify(SEM_PROJ_SEED)),
       appearance: { theme: "light", accent: "navy", reduceMotion: false },
       cards: {},
@@ -148,6 +150,8 @@
   if (!state.papers) state.papers = [];
   if (!state.subTargets) state.subTargets = [];
   if (!state.contacts) state.contacts = [];
+  if (!state.starStories) state.starStories = [];
+  if (!state.resumes) state.resumes = [];
   if (!state.semProj) state.semProj = {};
   Object.keys(SEM_PROJ_SEED).forEach(function (sk) {
     if (!state.semProj[sk]) state.semProj[sk] = JSON.parse(JSON.stringify(SEM_PROJ_SEED[sk]));
@@ -337,6 +341,20 @@
       });
       res = probs.concat(res);
     }
+    if (q.length >= 2) {
+      (state.papers || []).forEach(function (p2) {
+        if (res.length < 8 && (p2.title || "").toLowerCase().indexOf(q) >= 0) res.push({ kind: "PAPER", label: p2.title, href: "#/research" });
+      });
+      (state.contacts || []).forEach(function (c3) {
+        if (res.length < 8 && (c3.name || "").toLowerCase().indexOf(q) >= 0) res.push({ kind: "PERSON", label: c3.name + " · " + (c3.org || ""), href: "#/ppo" });
+      });
+      (state.apps || []).forEach(function (a3) {
+        if (res.length < 8 && (a3.company || "").toLowerCase().indexOf(q) >= 0) res.push({ kind: "APP", label: a3.company + " · " + (a3.role || ""), href: "#/tracker" });
+      });
+      (state.exams || []).forEach(function (e4) {
+        if (res.length < 8 && (e4.name || "").toLowerCase().indexOf(q) >= 0) res.push({ kind: "EXAM", label: e4.name, href: "#/roadmap" });
+      });
+    }
     return res.slice(0, 8);
   }
   function paletteRender() {
@@ -479,6 +497,25 @@
       '<div class="tgroup">MISSING — ye add karo (agar sach mein aata hai)</div><div style="margin-top:6px">' + (missing.length ? chips(missing, "red") : "— sab match! 🎉") + "</div>" +
       '<div class="tgroup" style="margin-top:10px">MATCHED</div><div style="margin-top:6px">' + (matched.length ? chips(matched, "green") : "—") + "</div>" +
       '<div class="sub" style="margin-top:8px">Tip: ATS simple text parse karta hai — fancy columns/graphics mat rakho. Keywords exact form mein daalo (JD mein "Python" hai toh "Python" likho). Missing skills pehle SEEKHO, phir resume mein daalo — warna interview mein pakde jaate.</div>';
+  }
+
+  /* ---------- AI Copilot (advisory — spec Part 20) ---------- */
+  function copilot() {
+    var tips = [];
+    var revs = dueRevisions();
+    var mg = milestoneGoal();
+    var dq = dsaDaily() || [];
+    var doneToday = dq.filter(function (q) { return state.dsa.probs[q.id]; }).length;
+    var rd = readiness();
+    var exp = (state.exams || []).filter(function (e2) { return !e2.done && examDays(e2.date) >= 0 && examDays(e2.date) <= 7; });
+    var pipe = (state.apps || []).filter(function (a2) { return ["Applied", "Assessment", "Interview"].indexOf(a2.status) >= 0; }).length;
+    if (exp.length) tips.push({ t: "Exam week mode", d: exp[0].name + " " + (examDays(exp[0].date) === 0 ? "AAJ hai" : examDays(exp[0].date) + " din mein") + " — flashcards + starred problems pe focus.", href: "#/review" });
+    if (revs.length >= 3) tips.push({ t: "Revision alert", d: revs.length + " revisions due — pehle ye karo, warna kal backlog ban jaayega.", href: "#/review" });
+    if (mg && doneToday < mg.perDay) tips.push({ t: "Pace check", d: "Milestone (" + mg.target + " by " + mg.when + ") ke liye aaj " + (mg.perDay - doneToday) + " aur problems chahiye.", href: "#/sheet" });
+    if (rd.low && rd.low[1] < 30) tips.push({ t: "Weakest area: " + rd.low[0], d: "Sirf " + rd.low[1] + "% — is week isko target karo (easy-first).", href: "#/apex" });
+    if (pipe) tips.push({ t: "Applications follow-up", d: pipe + " active applications — follow-up dates check karo.", href: "#/tracker" });
+    if (!tips.length) tips.push({ t: "Sab smooth chal rha hai", d: "Aaj ka plan follow karo — focus card upar hai.", href: "#/home" });
+    return tips.slice(0, 3);
   }
 
   /* ---------- contests (live, backend se) ---------- */
@@ -1476,6 +1513,15 @@
       h += '<div class="exam-banner red"><div class="grow"><b>EXAM ALERT' + (ddx === 0 ? " &#183; AAJ!" : " &#183; " + ddx + " DIN BAAKI") + "</b> &#183; " + esc(ex.name) + (ex.syl ? " &#183; " + esc(ex.syl) : "") + "</div>";
       h += '<a class="btn small ghost" href="#/roadmap">Plan</a></div>';
     });
+
+    /* ---------- COPILOT (advisory) ---------- */
+    h += '<div class="card copilot-card"><div class="card-title"><h2>AI Copilot</h2><span class="tag">advisory · approval-gated</span></div>';
+    h += '<div class="sub">Tumhare real data se suggestions. Ye khud kuch APPLY nahi karta — sirf batata hai, decision tumhari.</div>';
+    copilot().forEach(function (tip) {
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(tip.t) + '</div><div class="d">' + esc(tip.d) + "</div></div>";
+      h += '<a class="btn small primary" href="' + tip.href + '">Dekho</a></div>';
+    });
+    h += "</div>";
 
     /* ---------- TODAY'S FOCUS ---------- */
     function frow(o) {
@@ -3406,6 +3452,22 @@
     }
     h += "</div>";
 
+    /* Resume versions manager (spec Part 18) */
+    h += '<div class="card"><div class="card-title"><h2>Resume versions</h2><span class="tag">' + (state.resumes || []).length + " versions</span></div>";
+    h += '<div class="sub">Har role ke liye tailored resume — kaunsa version, kab, kya badla.</div>';
+    (state.resumes || []).forEach(function (r3, ix) {
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(r3.role) + (r3.company ? " · " + esc(r3.company) : "") + "</div>";
+      h += '<div class="d">' + esc(r3.date || "") + (r3.notes ? " · " + esc(r3.notes) : "") + "</div></div>";
+      h += '<span class="btn small ghost" data-action="delresume" data-i="' + ix + '">&#10005;</span></div>';
+    });
+    h += '<div class="grid2" style="margin-top:10px">';
+    h += '<div class="field"><label>Role</label><input id="rsRole" placeholder="SDE Intern / AIML Intern"></div>';
+    h += '<div class="field"><label>Company (optional)</label><input id="rsCo" placeholder="Microsoft"></div>';
+    h += '<div class="field"><label>Notes — kya tailor kiya</label><input id="rsNotes" placeholder="projects reorder, keywords add"></div>';
+    h += "</div>";
+    h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="addresume">+ Add version</button></div>';
+    h += "</div>";
+
     /* ATS resume keyword check */
     h += '<div class="card"><div class="card-title"><h2>ATS Resume Checker</h2><span class="tag">JD keyword match</span></div>';
     h += '<div class="sub">Resume text + job description paste karo — ATS jaisa keyword match dikhega + missing keywords.</div>';
@@ -3474,6 +3536,28 @@
     h += "</div>";
     h += '<div class="sub">Mantra: slow bolo, pehle socho phir code karo, approach loud bolo. All the best!</div>';
 
+    /* STAR story bank (spec Part 17) — genuine experiences only */
+    h += '<div class="card"><div class="card-title"><h2>STAR story bank</h2><span class="tag">' + (state.starStories || []).length + " stories</span></div>";
+    h += '<div class="sub">Behavioral interviews = apni ASLI stories. Invent mat karo — jo hua wahi, STAR format mein.</div>';
+    (state.starStories || []).forEach(function (s4, ix) {
+      h += "<details><summary>" + esc(s4.q) + "</summary><div class='details-body'>";
+      h += '<div class="d"><b>Situation:</b> ' + esc(s4.sit) + "</div>";
+      h += '<div class="d"><b>Task:</b> ' + esc(s4.task) + "</div>";
+      h += '<div class="d"><b>Action:</b> ' + esc(s4.act) + "</div>";
+      h += '<div class="d"><b>Result:</b> ' + esc(s4.res) + "</div>";
+      h += '<div class="row" style="margin-top:8px"><button class="btn small ghost" data-action="delstar" data-i="' + ix + '">Delete story</button></div>';
+      h += "</div></details>";
+    });
+    h += '<div class="grid2" style="margin-top:10px">';
+    h += '<div class="field"><label>Question</label><select id="stQ">' + ["Tell me about yourself", "Strengths & weaknesses", "Why this company?", "Failure & learning", "Leadership example", "Team conflict", "Tight deadline / pressure", "Ethical dilemma", "Biggest achievement", "Adaptability / change"].map(function (qq) { return "<option>" + qq + "</option>"; }).join("") + "</select></div>";
+    h += '<div class="field"><label>Custom question (optional)</label><input id="stQc" placeholder="agar alag sawaal ho"></div>';
+    h += '<div class="field"><label>Situation</label><input id="stSit" placeholder="context kya tha"></div>';
+    h += '<div class="field"><label>Task</label><input id="stTask" placeholder="tumhari zimmedari"></div>';
+    h += '<div class="field"><label>Action</label><input id="stAct" placeholder="tumne KIYA kya"></div>';
+    h += '<div class="field"><label>Result — honest, measurable</label><input id="stRes" placeholder="kya hua, kya seekha"></div>';
+    h += "</div>";
+    h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="addstar">+ Add story</button></div>';
+    h += "</div>";
     document.getElementById("page-interviewkit").innerHTML = h;
     save();
   }
@@ -3839,6 +3923,32 @@
       if (!was) rec.auto.dsa = true;
       pickOfDay = null;
       save(); route();
+    } else if (a === "addstar") {
+      var sq = ((document.getElementById("stQc") || {}).value || "").trim() || ((document.getElementById("stQ") || {}).value || "Story");
+      var sit = ((document.getElementById("stSit") || {}).value || "").trim();
+      if (!sit) { toast("Situation toh likho — asli experience, invented nahi"); return; }
+      state.starStories.unshift({
+        q: sq,
+        sit: sit,
+        task: ((document.getElementById("stTask") || {}).value || "").trim(),
+        act: ((document.getElementById("stAct") || {}).value || "").trim(),
+        res: ((document.getElementById("stRes") || {}).value || "").trim()
+      });
+      save(); renderInterviewKit(); toast("STAR story added ✓");
+    } else if (a === "delstar") {
+      state.starStories.splice(+t.getAttribute("data-i"), 1); save(); renderInterviewKit();
+    } else if (a === "addresume") {
+      var rr2 = ((document.getElementById("rsRole") || {}).value || "").trim();
+      if (!rr2) { toast("Role likho"); return; }
+      state.resumes.unshift({
+        role: rr2,
+        company: ((document.getElementById("rsCo") || {}).value || "").trim(),
+        notes: ((document.getElementById("rsNotes") || {}).value || "").trim(),
+        date: todayKey()
+      });
+      save(); renderPrep(); toast("Resume version added ✓");
+    } else if (a === "delresume") {
+      state.resumes.splice(+t.getAttribute("data-i"), 1); save(); renderPrep();
     } else if (a === "rescheck") {
       var rkey = t.getAttribute("data-key");
       state.checks.research[rkey] = !state.checks.research[rkey];
