@@ -70,9 +70,9 @@ Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
 - **Struggle radar** — per-step star-density + completion % → surfaces the topics where I'm actually stuck, and recommends easy-first practice.
 - **Weekly trend** — hand-rolled canvas chart (no chart library).
 
-## 🗺️ Features (16 pages)
+## 🗺️ Features (29 routes)
 
-**Platform utilities:** one-click **backup/export + restore** (Settings), DSA progress export, data validation, automatic backup reminders · **Company-wise interview prep profiles** (process, DSA patterns, OA, tech/HR rounds, sourced experiences) · **Opportunity verification timestamps** (verified live / estimated / unverified + last-checked dates) · **Referral tracking** (referrer per application + contacts CRM + referral summary).
+**Platform utilities:** **status transitions are rule-enforced** (Needs Revision/Mastered require an independent solve; history preserved separately) · one-click **backup/export + restore** (Settings), DSA progress export, data validation, automatic backup reminders · **Company-wise interview prep profiles** (process, DSA patterns, OA, tech/HR rounds, sourced experiences) · **Opportunity verification timestamps** (verified live / estimated / unverified + last-checked dates) · **Referral tracking** (referrer per application + contacts CRM + referral summary).
 
 | Section | What it does |
 |---|---|
@@ -110,7 +110,7 @@ python3 serve.py        # → http://localhost:4173
 
 - localStorage is per-device (opt-in Gist sync exists) — multi-device is the #1 follow-up.
 - Opportunity liveness is heuristic (page-signals), not official APIs — manual confirm loop exists for that reason.
-- **Testing**: automated regression suite — **119 checks** (`tests/smoke.js`) runs on **every push via GitHub Actions** (`.github/workflows/test.yml`): render integrity, div-balance across all pages, engine math (milestones, pace, tax, SM-2 spaced revision), rules (mastered, Sunday/exam modes), persistence shapes, handlers.
+- **Testing**: automated regression suite — **127+ checks** (`tests/smoke.js`) runs on **every push via GitHub Actions** (`.github/workflows/test.yml`): render integrity, div-balance across all pages, engine math (milestones, pace, tax, SM-2 spaced revision), rules (mastered, Sunday/exam modes), persistence shapes, handlers.
 
 ---
 

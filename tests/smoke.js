@@ -364,6 +364,46 @@ t.renderPpo();
 check('referral path visible in contacts', els['page-ppo'].innerHTML.includes('referral path active'));
 check('README setup + CI documented', fs.readFileSync(ROOT + '/README.md', 'utf8').includes('node tests/smoke.js'));
 
+
+// ---- 7p. status transitions + history + legacy migration (inspection round 3) ----
+const pidT = allIds[10];
+t.setDsaStatus(pidT, 2);
+check('status 2 (assisted) settable', t.statusOf(pidT) === 2);
+t.setDsaStatus(pidT, 4);
+check('rule: Needs Revision BLOCKED without independent solve', t.statusOf(pidT) !== 4);
+t.setDsaStatus(pidT, 5);
+check('rule: Mastered BLOCKED without independent solve', t.statusOf(pidT) !== 5);
+t.setDsaStatus(pidT, 3);
+t.setDsaStatus(pidT, 4);
+check('rule: Needs Revision allowed after independent', t.statusOf(pidT) === 4);
+check('history preserved separately from status', t.dsaMeta(pidT).everIndependent === true && (t.dsaMeta(pidT).history || []).length >= 2);
+const dc3 = t.dsaCounts();
+check('analytics math consistent', dc3.solved === dc3.withHelp + dc3.independent + dc3.revise + dc3.mastered);
+
+// sem workspaces save/reload roundtrip
+st.semProj.s3.title = 'Custom Title X';
+const roundTrip = JSON.parse(JSON.stringify(st));
+check('8 sem workspaces persist through save/reload', Object.keys(roundTrip.semProj).length === 8 && roundTrip.semProj.s3.title === 'Custom Title X');
+
+// legacy state migration (older version shape loads cleanly)
+(function () {
+  const legacy = JSON.stringify({ version: 2, daily: {}, week: { snap: { target: '5' }, review: {} }, weeksDone: {}, months: {}, dsa: { total: 3, probs: { xyz: true }, steps: {}, contests: 0 }, apps: [], mad: { day: 1 }, checks: {}, profile: { year: 2, gradYear: 2029, women: true, cgpaBand: '8' }, doneRem: {} });
+  function makeEl2() { return { innerHTML: '', textContent: '', value: '', style: {}, dataset: {}, classList: { add() {}, remove() {}, toggle() {}, contains() { return false } }, appendChild() {}, remove() {}, addEventListener() {}, querySelectorAll() { return [] }, querySelector() { return null }, focus() {}, setAttribute() {}, getAttribute() { return null }, checked: false } }
+  const els2 = {};
+  const sb2 = { console, setTimeout, clearTimeout, setInterval, clearInterval, localStorage: { getItem: k => k === 'mad-state-v2' ? legacy : null, setItem: () => {}, removeItem: () => {} }, document: { getElementById: id => (els2[id] = els2[id] || makeEl2()), querySelector: () => makeEl2(), querySelectorAll: () => [], createElement: () => makeEl2(), addEventListener() {}, body: makeEl2(), documentElement: makeEl2() }, window: { addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), location: { hostname: 'x', protocol: 'https:' }, open() {}, scrollTo() {} }, location: { hash: '#/home', href: '', hostname: 'x', protocol: 'https:' }, navigator: { clipboard: { writeText() {} } }, fetch: () => Promise.resolve({ ok: false, json: () => Promise.resolve(null) }), prompt: () => 'X', confirm: () => true, alert: () => {} };
+  sb2.globalThis = sb2;
+  vm.createContext(sb2);
+  for (const f of [ROOT + '/data.js', ROOT + '/sheetdata.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), sb2, { filename: f });
+  const code2 = fs.readFileSync(ROOT + '/app.js', 'utf8');
+  const i2 = code2.lastIndexOf('})();');
+  vm.runInContext(code2.slice(0, i2) + ';globalThis.__s = { get state(){ return state; }, route: route };' + code2.slice(i2), sb2, { filename: 'app.js' });
+  let crashed = false, homeLen = 0;
+  try { vm.runInContext('__s.route()', sb2); homeLen = (els2['page-home'] || {}).innerHTML.length; } catch (e) { crashed = true; }
+  check('legacy state (v2) loads without crash', !crashed && homeLen > 300);
+  check('legacy progress preserved after migration', vm.runInContext('__s.state.dsa.probs.xyz === true && __s.state.mad.day === 1', sb2) === true);
+  check('migration fills new fields (semProj/cards/etc)', vm.runInContext('!!__s.state.semProj && !!__s.state.cards && !!__s.state.contacts && !!__s.state.compPrep && Array.isArray(__s.state.papers)', sb2) === true);
+})();
+
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck'];
 check('all shell handlers wired', H.every(hh => code.includes('a === "' + hh + '"')));

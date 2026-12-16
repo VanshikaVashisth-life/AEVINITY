@@ -996,8 +996,8 @@
           else if (stt === 1) c.attempted++;
           else if (stt === 2) { c.withHelp++; c.solved++; }
           else if (stt === 3) { c.independent++; c.solved++; c.independentN++; }
-          else if (stt === 4) { c.revise++; c.solved++; c.independentN++; }
-          else if (stt === 5) { c.mastered++; c.solved++; c.independentN++; }
+          else if (stt === 4) { c.revise++; c.solved++; if ((dsaMeta(p.id).everIndependent)) c.independentN++; }
+          else if (stt === 5) { c.mastered++; c.solved++; if ((dsaMeta(p.id).everIndependent)) c.independentN++; }
         });
       });
     });
@@ -1006,8 +1006,18 @@
   function setDsaStatus(id, target) {
     target = +target;
     var cur = statusOf(id);
-    if (target === 5 && cur < 3) { toast("Strict rule: Mastered = pehle 'Solved Independently'"); return; }
+    /* Transition rules (analytics integrity):
+       Needs Revision & Mastered require an independent solve first.
+       Mastered additionally requires at least one revision. */
+    if ((target === 4 || target === 5) && cur < 3) {
+      toast("Rule: '" + DSA_STATUS[target] + "' sirf independent solve ke baad — pehle 'Solved Independently' karo");
+      return;
+    }
     if (target === 5 && !(dsaMeta(id).revs > 0)) { toast("Strict rule: Mastered ke liye kam se kam 1 revision zaroori hai"); return; }
+    var mHist = dsaMeta(id);
+    if (!mHist.history) mHist.history = [];
+    mHist.history.push(todayKey() + ": " + DSA_STATUS[cur] + " → " + DSA_STATUS[target]);
+    if (target >= 3) mHist.everIndependent = true;
     if (!state.dsa.st) state.dsa.st = {};
     if (target === 1) {
       var mt = dsaMeta(id);
@@ -2042,7 +2052,7 @@
     h += '<div class="sub">14-day average · Trend: ' + ps.trend + " · last 7 din: <b>" + ps.s7 + "</b> vs pehle ke 7: <b>" + ps.p7 + "</b> · 30-din consistency: <b>" + ps.consistency + "%</b></div></div>";
     var dc = dsaCounts();
     h += '<div class="item"><div class="grow"><div class="t">&#128202; DSA counting definitions (clear hai)</div>';
-    h += '<div class="d"><b>Solved ' + dc.solved + "</b> = With Help + Independent + Revision + Mastered &#183; <b>Independent " + dc.independentN + "</b> = khud solve kiya &#183; Mastered " + dc.mastered + " = independent + revised &#183; baaki: " + dc.attempted + " attempted, " + dc.notStarted + " not started</div></div></div>";
+    h += '<div class="d"><b>Assisted ' + dc.withHelp + "</b> &#183; <b>Independent " + dc.independentN + "</b> (kabhi independent solve hua — history preserved) &#183; <b>Revision-pending " + dc.revise + "</b> &#183; <b>Mastered " + dc.mastered + "</b> (independent + revised) &#183; Solved total " + dc.solved + " = assisted + independent + revise + mastered &#183; baaki " + dc.attempted + " attempted, " + dc.notStarted + " not started</div></div></div>";
     h += '<div class="item"><div class="grow"><div class="t">📈 Pace projection (linear model)</div>';
     h += '<div class="d">Abhi ke pace (' + ps.avg.toFixed(1) + "/din) pe baaki <b>" + ps.remaining + " problems</b> ≈ " + (ps.etaDays ? "<b>" + ps.etaDays + " din</b>" : "—") + (ps.eta ? " → A2Z complete: <b>" + ps.eta + "</b>" : " — pace zero hai, 1 problem se shuru karo") + "</div></div></div>";
     h += '<div class="tgroup">WEEKLY TREND · problems per week (last 8)</div>';
