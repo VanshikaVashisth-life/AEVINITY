@@ -1620,6 +1620,8 @@
     h += '<button class="btn small ghost" data-action="contest">Contest +1</button>';
     h += '<span class="badge amber">contests: ' + state.dsa.contests + "</span></div></div>";
 
+    h += '<div class="row" style="margin-top:10px"><button class="btn small ghost" data-action="dsaexport">&#11015;&#65039; Export DSA progress</button>';
+    h += '<span class="sub">Statuses, metadata, solved dates, revisions — sab ka backup (migration-safe).</span></div>';
     h += '<div class="field" style="margin-top:16px"><label>Search problems (455 mein se)</label><input id="sheetSearch" data-search="1" placeholder="e.g. kadane, LRU, dijkstra, palindrome..." value="' + esc(searchQ) + '"></div>';
     h += filterChips();
 
@@ -3847,6 +3849,22 @@
         state.contacts[cidx].status = FLOWC[(ci7 + 1) % FLOWC.length];
         save(); renderPpo();
       }
+    } else if (a === "dsaexport") {
+      try {
+        var payload = {
+          exported: todayKey(), app: "AEVUM",
+          problems: state.dsa.probs || {}, statuses: state.dsa.st || {},
+          meta: state.dsa.meta || {}, solvedDate: state.dsa.solvedDate || {},
+          stars: state.dsa.stars || {}, revIntervals: state.dsa.revIntervals || null,
+          revisions: state.rev || {}
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob), link = document.createElement("a");
+        link.href = url; link.download = "aevum-dsa-progress-" + todayKey() + ".json";
+        document.body.appendChild(link); link.click();
+        setTimeout(function () { URL.revokeObjectURL(url); if (link.remove) link.remove(); }, 500);
+        toast("DSA progress exported ✓ — safe backup");
+      } catch (e) { toast("Export fail: " + (e && e.message ? e.message : "try again")); }
     } else if (a === "dsax") {
       var dx = t.getAttribute("data-id");
       expDsa = (expDsa === dx) ? "" : dx;

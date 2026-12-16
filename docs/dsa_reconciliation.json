@@ -1,0 +1,1625 @@
+{
+ "generated": "2026-12-16",
+ "source_current": "takeuforward A2Z payload via geckguy parse (445 items: 407 practice + 38 theory)",
+ "source_old": "bugaddr a2z_old_sheet (455 problems, in-app sheetdata.js)",
+ "mapping": {
+  "iflssttmnts": {
+   "new": "Find eventual safe states",
+   "m": "fuzzy:fuzzy"
+  },
+  "pttrns": {
+   "new": "Pattern 1",
+   "m": "fuzzy:fuzzy"
+  },
+  "cstl": {
+   "new": "STL",
+   "m": "fuzzy:subset"
+  },
+  "jvcllctins": {
+   "new": "Java Collections",
+   "m": "exact"
+  },
+  "cntdigits": {
+   "new": "Count all Digits of a Number",
+   "m": "fuzzy:subset"
+  },
+  "rvrsnmbr": {
+   "new": "Reverse a number",
+   "m": "exact"
+  },
+  "chckplindrm": {
+   "new": "Palindrome Check",
+   "m": "fuzzy:subset"
+  },
+  "rmstrngnmbrs": {
+   "new": "LCM of two numbers",
+   "m": "fuzzy:fuzzy"
+  },
+  "printlldivisrs": {
+   "new": "Find the smallest divisor",
+   "m": "fuzzy:fuzzy"
+  },
+  "chckfrprim": {
+   "new": "Check for Prime Number",
+   "m": "fuzzy:subset"
+  },
+  "smffirstnnmbrs": {
+   "new": "Sum of First N Numbers",
+   "m": "exact"
+  },
+  "fctrilfnnmbrs": {
+   "new": "Factorial of a given number",
+   "m": "fuzzy:fuzzy"
+  },
+  "rvrsnrry": {
+   "new": "Reverse an array",
+   "m": "exact"
+  },
+  "chckifstringisplindrmrnt": {
+   "new": "Palindrome Check",
+   "m": "fuzzy:subset"
+  },
+  "fibnccinmbr": {
+   "new": "Fibonacci Number",
+   "m": "exact"
+  },
+  "hshingthry": {
+   "new": "Theory",
+   "m": "fuzzy:subset"
+  },
+  "cntingfrqncisfrrylmnts": {
+   "new": "Sum of Array Elements",
+   "m": "fuzzy:fuzzy"
+  },
+  "findthhighstlwstfrqncylmnt": {
+   "new": "Sum of Highest and Lowest Frequency",
+   "m": "fuzzy:fuzzy"
+  },
+  "slctinsrt": {
+   "new": "Selection Sort",
+   "m": "exact"
+  },
+  "bbblsrt": {
+   "new": "Bubble Sort",
+   "m": "exact"
+  },
+  "insrtinsrt": {
+   "new": "Insertion Sorting",
+   "m": "fuzzy:fuzzy"
+  },
+  "mrgsrt": {
+   "new": "Merge Sorting",
+   "m": "fuzzy:fuzzy"
+  },
+  "rcrsivbbblsrt": {
+   "new": "Bubble Sort",
+   "m": "fuzzy:subset"
+  },
+  "rcrsivinsrtinsrt": {
+   "new": "Insertion Sorting",
+   "m": "fuzzy:fuzzy"
+  },
+  "qicksrt": {
+   "new": "Quick Sorting",
+   "m": "fuzzy:fuzzy"
+  },
+  "lrgstlmntinnrry": {
+   "new": "Largest Element",
+   "m": "fuzzy:subset"
+  },
+  "scndlrgstlmntinnrrywithtsrting": {
+   "new": "Largest Element",
+   "m": "fuzzy:subset"
+  },
+  "chckifthrryissrtd": {
+   "new": "Check if the Array is Sorted I",
+   "m": "fuzzy:subset"
+  },
+  "rmvdplictsfrmsrtdrry": {
+   "new": "Remove duplicates from sorted array",
+   "m": "exact"
+  },
+  "lftrttnrrybynplc": {
+   "new": "Left Rotate Array by One",
+   "m": "fuzzy:subset"
+  },
+  "lftrttnrrybydplcs": {
+   "new": "Left Rotate Array by K Places",
+   "m": "fuzzy:fuzzy"
+  },
+  "mvzrstnd": {
+   "new": "Move Zeros to End",
+   "m": "exact"
+  },
+  "linrsrch": {
+   "new": "Linear Search",
+   "m": "exact"
+  },
+  "findthnin": {
+   "new": "Find the MST weight",
+   "m": "fuzzy:fuzzy"
+  },
+  "findmissingnmbrinnrry": {
+   "new": "Find missing number",
+   "m": "fuzzy:subset"
+  },
+  "mximmcnsctivns": {
+   "new": "Maximum Consecutive Ones",
+   "m": "exact"
+  },
+  "longestsubarraywithsumpositives": {
+   "new": "Longest subarray with sum K",
+   "m": "fuzzy:subset"
+  },
+  "longestsubarraywithsumkposneg": {
+   "new": "Longest subarray with sum K",
+   "m": "fuzzy:subset"
+  },
+  "2smprblm": {
+   "new": "M Coloring Problem",
+   "m": "fuzzy:fuzzy"
+  },
+  "srtnrryf0s1snd2s": {
+   "new": "Sort an array of 0's 1's and 2's",
+   "m": "exact"
+  },
+  "mjritylmntn2tims": {
+   "new": "Majority Element-I",
+   "m": "fuzzy:fuzzy"
+  },
+  "kdnslgrithmmximmsbrrysm": {
+   "new": "Kadane's Algorithm",
+   "m": "fuzzy:subset"
+  },
+  "stckbyndsll": {
+   "new": "Best time to buy and sell stock",
+   "m": "fuzzy:subset"
+  },
+  "nxtprmttin": {
+   "new": "Next Permutation",
+   "m": "exact"
+  },
+  "ldrsinnrryprblm": {
+   "new": "Leaders in an Array",
+   "m": "fuzzy:subset"
+  },
+  "lngstcnsctivsqncinnrry": {
+   "new": "Longest Consecutive Sequence in an Array",
+   "m": "exact"
+  },
+  "stmtrixzrs": {
+   "new": "Set Matrix Zeroes",
+   "m": "fuzzy:fuzzy"
+  },
+  "rttmtrixby90dgrs": {
+   "new": "Rotate matrix by 90 degrees",
+   "m": "exact"
+  },
+  "printthmtrixinspirlmnnr": {
+   "new": "Print the matrix in spiral manner",
+   "m": "exact"
+  },
+  "sbrrywithgivnsm": {
+   "new": "Count subarrays with given sum",
+   "m": "exact"
+  },
+  "psclstringl": {
+   "new": "Pascal's Triangle I",
+   "m": "fuzzy:subset"
+  },
+  "mjritylmntn3tims": {
+   "new": "Majority Element-I",
+   "m": "fuzzy:fuzzy"
+  },
+  "3smprblm": {
+   "new": "3 Sum",
+   "m": "fuzzy:subset"
+  },
+  "4smprblm": {
+   "new": "4 Sum",
+   "m": "fuzzy:subset"
+  },
+  "lrgstsbrrywith0sm": {
+   "new": "Largest Subarray with Sum 0",
+   "m": "fuzzy:subset"
+  },
+  "cntnmbrfsbrryswithgivnxrk": {
+   "new": "Count subarrays with given xor K",
+   "m": "fuzzy:subset"
+  },
+  "mrgvrlppingsbintrvls": {
+   "new": "Non-overlapping Intervals",
+   "m": "fuzzy:fuzzy"
+  },
+  "mrgtwsrtdrryswithtxtrspc": {
+   "new": "Merge two sorted arrays without extra space",
+   "m": "exact"
+  },
+  "findthrptingndmissingnmbr-i": {
+   "new": "Find the repeating and missing number",
+   "m": "exact"
+  },
+  "cntinvrsins": {
+   "new": "Count Inversions",
+   "m": "exact"
+  },
+  "rvrspirs": {
+   "new": "Reverse Pairs",
+   "m": "exact"
+  },
+  "mximmprdctsbrry": {
+   "new": "Maximum Product Subarray in an Array",
+   "m": "fuzzy:subset"
+  },
+  "binrysrchtfindxinsrtdrry": {
+   "new": "Search X in sorted array",
+   "m": "fuzzy:subset"
+  },
+  "implmntlwrbnd": {
+   "new": "Lower Bound",
+   "m": "fuzzy:subset"
+  },
+  "implmntpprbnd": {
+   "new": "Upper Bound",
+   "m": "fuzzy:subset"
+  },
+  "srchinsrtpsitin": {
+   "new": "Search insert position",
+   "m": "exact"
+  },
+  "chckifinptrryissrtd": {
+   "new": "Floor and Ceil in Sorted Array",
+   "m": "fuzzy:subset"
+  },
+  "srchinrttdsrtdrryi": {
+   "new": "Search in rotated sorted array-I",
+   "m": "exact"
+  },
+  "srchinrttdsrtdrryii": {
+   "new": "Search in rotated sorted array-II",
+   "m": "exact"
+  },
+  "findminimminrttdsrtdrry": {
+   "new": "Find minimum in Rotated Sorted Array",
+   "m": "exact"
+  },
+  "findthwmnytimshsnrrybnrttd": {
+   "new": "Find out how many times the array is rotated",
+   "m": "fuzzy:fuzzy"
+  },
+  "singllmntinsrtdrry": {
+   "new": "Single element in sorted array",
+   "m": "fuzzy:subset"
+  },
+  "findpklmnt": {
+   "new": "Find peak element",
+   "m": "exact"
+  },
+  "findsqrrtfnmbrinlgn": {
+   "new": "Find square root of a number",
+   "m": "fuzzy:subset"
+  },
+  "findthnthrtfnmbrsingbinrysrch": {
+   "new": "Find Nth root of a number",
+   "m": "fuzzy:subset"
+  },
+  "kktingbnns": {
+   "new": "Koko eating bananas",
+   "m": "exact"
+  },
+  "minimmdystmkmbqts": {
+   "new": "Minimum days to make M bouquets",
+   "m": "exact"
+  },
+  "findthsmllstdivisr": {
+   "new": "Find the smallest divisor",
+   "m": "exact"
+  },
+  "cpcitytshippckgswithinddys": {
+   "new": "Capacity to Ship Packages Within D Days",
+   "m": "exact"
+  },
+  "kthmissingpsitivnmbr": {
+   "new": "Kth Missing Positive Number",
+   "m": "exact"
+  },
+  "ggrssivcws": {
+   "new": "Aggressive Cows",
+   "m": "exact"
+  },
+  "bkllctinprblm": {
+   "new": "Book Allocation Problem",
+   "m": "exact"
+  },
+  "splitrrylrgstsm": {
+   "new": "Split array - largest sum",
+   "m": "exact"
+  },
+  "painterspartition": {
+   "new": "Painter's Partition",
+   "m": "exact"
+  },
+  "minimizmxdistnctgssttin": {
+   "new": "Minimize Max Distance to Gas Station",
+   "m": "exact"
+  },
+  "mdinf2srtdrrys": {
+   "new": "Median of 2 sorted arrays",
+   "m": "exact"
+  },
+  "kthlmntf2srtdrrys": {
+   "new": "Kth element of 2 sorted arrays",
+   "m": "exact"
+  },
+  "findthrwwithmximmnmbrf1s": {
+   "new": "Find row with maximum 1's",
+   "m": "fuzzy:subset"
+  },
+  "srchin2dmtrix": {
+   "new": "Search in a 2D Matrix",
+   "m": "fuzzy:fuzzy"
+  },
+  "SearchRowColumnWiseSortedMatrix": {
+   "new": "Search in rotated sorted array-I",
+   "m": "fuzzy:fuzzy"
+  },
+  "findpklmnt-i": {
+   "new": "Find peak element",
+   "m": "fuzzy:subset"
+  },
+  "mtrixmdin": {
+   "new": "Matrix Median",
+   "m": "exact"
+  },
+  "rvrswrdsingivnstringplindrmchck": {
+   "new": "Palindrome Check",
+   "m": "fuzzy:subset"
+  },
+  "lrgstddnmbrinstring": {
+   "new": "Largest Odd Number in a String",
+   "m": "exact"
+  },
+  "lngstcmmnprfix": {
+   "new": "Longest Common Prefix",
+   "m": "exact"
+  },
+  "ismrphicstring": {
+   "new": "Isomorphic Strings",
+   "m": "fuzzy:fuzzy"
+  },
+  "chckwhthrnstringisrttinfnthr": {
+   "new": "Check if String is Palindrome or Not",
+   "m": "fuzzy:fuzzy"
+  },
+  "chckiftwstringsrngrmfchthr": {
+   "new": "Check if two trees are identical or not",
+   "m": "fuzzy:fuzzy"
+  },
+  "srtchrctrsbyfrqncy": {
+   "new": "Sort Characters by Frequency",
+   "m": "exact"
+  },
+  "mximmnstingdpthfprnthsis": {
+   "new": "Maximum Width of BT",
+   "m": "fuzzy:fuzzy"
+  },
+  "implmntti": {
+   "new": "Implement Min Heap",
+   "m": "fuzzy:fuzzy"
+  },
+  "cntnmbrfsbstrings": {
+   "new": "Count number of Nice subarrays",
+   "m": "fuzzy:fuzzy"
+  },
+  "lngstplindrmicsbstringditwithtdp": {
+   "new": "Longest palindromic subsequence",
+   "m": "fuzzy:fuzzy"
+  },
+  "rvrsvrywrdinstring": {
+   "new": "Reverse every word in a string",
+   "m": "exact"
+  },
+  "intrdctintlinkdlistlrnbtstrctndhwisndrprsntd": {
+   "new": "Introduction",
+   "m": "fuzzy:subset"
+  },
+  "insrtingndinlinkdlist": {
+   "new": "Insertion in Linked List",
+   "m": "fuzzy:fuzzy"
+  },
+  "dltingndinlinkdlist": {
+   "new": "Deletion in Linked List",
+   "m": "fuzzy:fuzzy"
+  },
+  "intrdctintdlllrnbtstrctndhwisndrprsntd": {
+   "new": "Introduction",
+   "m": "fuzzy:subset"
+  },
+  "insrtndindll": {
+   "new": "Insertion in DLL",
+   "m": "fuzzy:fuzzy"
+  },
+  "dltndindll": {
+   "new": "Delete a node in BST",
+   "m": "fuzzy:fuzzy"
+  },
+  "rvrsdll": {
+   "new": "Reverse a LL",
+   "m": "fuzzy:fuzzy"
+  },
+  "rvrslinkdlistitrtiv": {
+   "new": "Traversal in Linked List",
+   "m": "fuzzy:fuzzy"
+  },
+  "rvrsllrcrsiv": {
+   "new": "Reverse a LL",
+   "m": "fuzzy:subset"
+  },
+  "dtctlpinll": {
+   "new": "Detect a loop in LL",
+   "m": "exact"
+  },
+  "findthstrtingpintinll": {
+   "new": "Find the starting point in LL",
+   "m": "exact"
+  },
+  "lngthflpinll": {
+   "new": "Length of loop in LL",
+   "m": "exact"
+  },
+  "chckifllisplindrmrnt": {
+   "new": "Check if LL is palindrome or not",
+   "m": "exact"
+  },
+  "sgrrgtddndvnndsinll": {
+   "new": "Segregate odd and even nodes in Linked List",
+   "m": "fuzzy:fuzzy"
+  },
+  "rmvnthndfrmthbckfthll": {
+   "new": "Remove Nth node from the back of the LL",
+   "m": "exact"
+  },
+  "dltthmiddlndfll": {
+   "new": "Delete the middle node in LL",
+   "m": "fuzzy:fuzzy"
+  },
+  "srtll": {
+   "new": "Sort LL",
+   "m": "exact"
+  },
+  "srtllf0s1snd2sbychnginglinks": {
+   "new": "Sort LL",
+   "m": "fuzzy:subset"
+  },
+  "findthintrsctinpintfyll": {
+   "new": "Find the intersection point of Y LL",
+   "m": "exact"
+  },
+  "dd1tnmbrrprsntdbyll": {
+   "new": "Add one to a number represented by LL",
+   "m": "fuzzy:fuzzy"
+  },
+  "dd2nmbrsinll": {
+   "new": "Add two numbers in Linked List",
+   "m": "fuzzy:fuzzy"
+  },
+  "dltllccrrncsfkyindll": {
+   "new": "Delete all occurrences of a key in DLL",
+   "m": "exact"
+  },
+  "findpirswithgivnsmindll": {
+   "new": "Find Pairs with Given Sum in Doubly Linked List",
+   "m": "fuzzy:fuzzy"
+  },
+  "rmvdplictsfrmsrtddll": {
+   "new": "Remove duplicates from sorted DLL",
+   "m": "exact"
+  },
+  "rvrsllingrpfgivnsizk": {
+   "new": "Reverse LL in group of given size K",
+   "m": "exact"
+  },
+  "rttll": {
+   "new": "Rotate a LL",
+   "m": "exact"
+  },
+  "flttningfll": {
+   "new": "Flattening of LL",
+   "m": "exact"
+  },
+  "clnlinkdlistwithrndmndnxtpintr": {
+   "new": "Clone a LL with random and next pointer",
+   "m": "fuzzy:fuzzy"
+  },
+  "rcrsivimplmnttinfti": {
+   "new": "Trie Implementation and Operations",
+   "m": "fuzzy:fuzzy"
+  },
+  "pwxn": {
+   "new": "Pow(x,n)",
+   "m": "exact"
+  },
+  "cntgdnmbrs": {
+   "new": "Count of odd numbers in Array",
+   "m": "fuzzy:fuzzy"
+  },
+  "srtstcksingrcrsin": {
+   "new": "Implement Stack using Arrays",
+   "m": "fuzzy:fuzzy"
+  },
+  "rvrsstcksingrcrsin": {
+   "new": "Reverse a String I",
+   "m": "fuzzy:fuzzy"
+  },
+  "gnrtprnthsis": {
+   "new": "Generate Parentheses",
+   "m": "fuzzy:fuzzy"
+  },
+  "printllsbsqncspwrst": {
+   "new": "Power Set",
+   "m": "fuzzy:subset"
+  },
+  "lrnllpttrnsfsbsqncsthry": {
+   "new": "Theory",
+   "m": "fuzzy:subset"
+  },
+  "cntllsbsqncswithsmk": {
+   "new": "Count all subsequences with sum K",
+   "m": "exact"
+  },
+  "chckifthrxistssbsqncwithsmk": {
+   "new": "Check if there exists a subsequence with sum K",
+   "m": "exact"
+  },
+  "cmbintinsm": {
+   "new": "Combination Sum",
+   "m": "exact"
+  },
+  "cmbintinsmii": {
+   "new": "Combination Sum II",
+   "m": "exact"
+  },
+  "sbstsmi": {
+   "new": "Subsets I",
+   "m": "fuzzy:fuzzy"
+  },
+  "sbstsmii": {
+   "new": "Subsets II",
+   "m": "fuzzy:fuzzy"
+  },
+  "cmbintinsmiii": {
+   "new": "Combination Sum III",
+   "m": "exact"
+  },
+  "lttrcmbintinsfphnnmbr": {
+   "new": "Letter Combinations of a Phone Number",
+   "m": "exact"
+  },
+  "plindrmprtitining": {
+   "new": "Palindrome partitioning",
+   "m": "exact"
+  },
+  "wrdsrch": {
+   "new": "Word Search",
+   "m": "exact"
+  },
+  "nqn": {
+   "new": "N Queen",
+   "m": "exact"
+  },
+  "rtinmz": {
+   "new": "Rat in a Maze",
+   "m": "exact"
+  },
+  "wrdbrk": {
+   "new": "Word Search",
+   "m": "fuzzy:fuzzy"
+  },
+  "mclringprblm": {
+   "new": "M Coloring Problem",
+   "m": "exact"
+  },
+  "sdkslvr": {
+   "new": "Sudoku Solver",
+   "m": "fuzzy:fuzzy"
+  },
+  "xprssinddprtrs": {
+   "new": "Trie Implementation and Operations",
+   "m": "fuzzy:fuzzy"
+  },
+  "intrdctintbitmnipltinthry": {
+   "new": "Theory",
+   "m": "fuzzy:subset"
+  },
+  "chckifthithbitisstrnt": {
+   "new": "Check if a tree is a BST or not",
+   "m": "fuzzy:fuzzy"
+  },
+  "chckifnmbrisddrnt": {
+   "new": "Check if a Number is Prime or Not",
+   "m": "fuzzy:fuzzy"
+  },
+  "chckifnmbrispwrf2rnt": {
+   "new": "Check if a Number is Prime or Not",
+   "m": "fuzzy:fuzzy"
+  },
+  "cntthnmbrfstbits": {
+   "new": "Count number of Nice subarrays",
+   "m": "fuzzy:fuzzy"
+  },
+  "swptwnmbrs": {
+   "new": "GCD of Two Numbers",
+   "m": "fuzzy:fuzzy"
+  },
+  "dividtwintgrswithtsingmltiplictindivisinndmdprtr": {
+   "new": "Divide two numbers without multiplication and division",
+   "m": "fuzzy:fuzzy"
+  },
+  "pwrst": {
+   "new": "Power Set",
+   "m": "exact"
+  },
+  "fndxrfnmbrsfrmltr": {
+   "new": "XOR of numbers in a given range",
+   "m": "fuzzy:fuzzy"
+  },
+  "printprimfctrsfnmbr": {
+   "new": "Prime factorisation of a Number",
+   "m": "fuzzy:fuzzy"
+  },
+  "lldivisrsfnmbr": {
+   "new": "Divisors of a Number",
+   "m": "fuzzy:subset"
+  },
+  "findprimfctristinfnmbrsingsiv": {
+   "new": "Prime factorisation of a Number",
+   "m": "fuzzy:subset"
+  },
+  "pwrnx": {
+   "new": "Power Set",
+   "m": "fuzzy:fuzzy"
+  },
+  "implmntstcksingrrys": {
+   "new": "Implement Stack using Arrays",
+   "m": "exact"
+  },
+  "implmntqsingrrys": {
+   "new": "Implement Queue using Arrays",
+   "m": "exact"
+  },
+  "implmntstcksingq": {
+   "new": "Implement Stack using Queue",
+   "m": "exact"
+  },
+  "implmntqsingstck": {
+   "new": "Implement Queue using Stack",
+   "m": "exact"
+  },
+  "implmntstcksinglinkdlist": {
+   "new": "Implement stack using Linkedlist",
+   "m": "exact"
+  },
+  "implmntqsinglinkdlist": {
+   "new": "Implement queue using Linkedlist",
+   "m": "exact"
+  },
+  "chckfrblncdprnthsis": {
+   "new": "Balanced Paranthesis",
+   "m": "fuzzy:subset"
+  },
+  "implmntminstck": {
+   "new": "Implement Min Stack",
+   "m": "exact"
+  },
+  "nxtgrtrlmnt": {
+   "new": "Next Greater Element",
+   "m": "exact"
+  },
+  "nxtgrtrlmnt2": {
+   "new": "Next Greater Element - 2",
+   "m": "exact"
+  },
+  "nxtsmllrlmnt": {
+   "new": "Next Greater Element",
+   "m": "fuzzy:fuzzy"
+  },
+  "trppingrinwtr": {
+   "new": "Trapping Rainwater",
+   "m": "exact"
+  },
+  "smfsbrryminimm": {
+   "new": "Sum of Subarray Minimums",
+   "m": "fuzzy:fuzzy"
+  },
+  "stridcllisin": {
+   "new": "Asteroid Collision",
+   "m": "exact"
+  },
+  "smfsbrryrngs": {
+   "new": "Sum of Subarray Ranges",
+   "m": "exact"
+  },
+  "rmvkdigits": {
+   "new": "Remove K Digits",
+   "m": "exact"
+  },
+  "lrgstrctnglinhistgrm": {
+   "new": "Largest rectangle in a histogram",
+   "m": "exact"
+  },
+  "mximlrctngls": {
+   "new": "Maximum Rectangles",
+   "m": "fuzzy:fuzzy"
+  },
+  "slidingwindwmximm": {
+   "new": "Sliding Window Maximum",
+   "m": "exact"
+  },
+  "stckspnprblm": {
+   "new": "Stock span problem",
+   "m": "exact"
+  },
+  "thclbrityprblm": {
+   "new": "Celebrity Problem",
+   "m": "fuzzy:subset"
+  },
+  "lrcchimprtnt": {
+   "new": "LRU Cache",
+   "m": "fuzzy:subset"
+  },
+  "lfcch": {
+   "new": "LFU Cache",
+   "m": "exact"
+  },
+  "lngstsbstringwithtrptingchrctrs": {
+   "new": "Longest Substring Without Repeating Characters",
+   "m": "exact"
+  },
+  "mxcnsctivnsiii": {
+   "new": "Max Consecutive Ones III",
+   "m": "exact"
+  },
+  "fritintbskts": {
+   "new": "Fruit Into Baskets",
+   "m": "exact"
+  },
+  "lngstrptingchrctrrplcmnt": {
+   "new": "Longest Repeating Character Replacement",
+   "m": "exact"
+  },
+  "binrysbrrywithsm": {
+   "new": "Binary Subarrays With Sum",
+   "m": "fuzzy:fuzzy"
+  },
+  "cntnmbrfnicsbrrys": {
+   "new": "Count number of Nice subarrays",
+   "m": "exact"
+  },
+  "nmbrfsbstringcntiningllthrchrctrs": {
+   "new": "Number of Substrings Containing All Three Characters",
+   "m": "fuzzy:fuzzy"
+  },
+  "mximmpintycnbtinfrmcrds": {
+   "new": "Maximum Points You Can Obtain from Cards",
+   "m": "fuzzy:fuzzy"
+  },
+  "lngstsbstringwithtmstkdistinctchrctrs": {
+   "new": "Longest Substring With At Most K Distinct Characters",
+   "m": "exact"
+  },
+  "sbrrywithkdiffrntintgrs": {
+   "new": "Subarrays with K Different Integers",
+   "m": "fuzzy:fuzzy"
+  },
+  "minimmwindwsbstring": {
+   "new": "Minimum Window Substring",
+   "m": "exact"
+  },
+  "minimmwindwsbsqnc": {
+   "new": "Minimum Window Substring",
+   "m": "fuzzy:fuzzy"
+  },
+  "intrdctintprirityqssingbinryhps": {
+   "new": "Introduction",
+   "m": "fuzzy:subset"
+  },
+  "chckifnrryrprsntsminhprnt": {
+   "new": "Check if an array represents a min heap",
+   "m": "fuzzy:subset"
+  },
+  "cnvrtminhptmxhp": {
+   "new": "Convert Min Heap to Max Heap",
+   "m": "exact"
+  },
+  "kthlrgstlmntinnrrysprirityq": {
+   "new": "Largest Element",
+   "m": "fuzzy:subset"
+  },
+  "kthsmllstlmntinnrrysprirityq": {
+   "new": "K-th Largest element in an array",
+   "m": "fuzzy:fuzzy"
+  },
+  "srtksrtdrry": {
+   "new": "Search X in sorted array",
+   "m": "fuzzy:fuzzy"
+  },
+  "mrgmsrtdlists": {
+   "new": "Merge two Sorted Lists",
+   "m": "fuzzy:fuzzy"
+  },
+  "tskschdlr": {
+   "new": "Course Schedule I",
+   "m": "fuzzy:fuzzy"
+  },
+  "kthlrgstlmntinstrmfrnningintgrs": {
+   "new": "Kth largest element in a stream of running integers",
+   "m": "exact"
+  },
+  "mximmsmcmbintin": {
+   "new": "Combination Sum",
+   "m": "fuzzy:subset"
+  },
+  "ssignckis": {
+   "new": "Assign Cookies",
+   "m": "exact"
+  },
+  "frctinlknpsckprblm": {
+   "new": "Fractional Knapsack",
+   "m": "fuzzy:subset"
+  },
+  "grdylgrithmtfindminimmnmbrfcins": {
+   "new": "Minimum coins",
+   "m": "fuzzy:subset"
+  },
+  "lmndchng": {
+   "new": "Lemonade Change",
+   "m": "exact"
+  },
+  "vlidprnthsischckr": {
+   "new": "Valid Paranthesis Checker",
+   "m": "exact"
+  },
+  "nmtingsinnrm": {
+   "new": "N meetings in one room",
+   "m": "exact"
+  },
+  "jmpgm": {
+   "new": "Jump Game - I",
+   "m": "fuzzy:subset"
+  },
+  "jmpgm2": {
+   "new": "Jump Game - I",
+   "m": "fuzzy:fuzzy"
+  },
+  "minimmnmbrfpltfrmsrqirdfrrilwy": {
+   "new": "Minimum number of platforms required for a railway",
+   "m": "exact"
+  },
+  "jbsqncingprblm": {
+   "new": "Job sequencing Problem",
+   "m": "exact"
+  },
+  "cndy": {
+   "new": "Candy",
+   "m": "exact"
+  },
+  "prgrmfrshrtstjbfirstrsjfcpschdling": {
+   "new": "Shortest Job First",
+   "m": "fuzzy:subset"
+  },
+  "insrtintrvl": {
+   "new": "Insert Interval",
+   "m": "exact"
+  },
+  "mrgintrvls": {
+   "new": "Merge Intervals",
+   "m": "exact"
+  },
+  "nnvrlppingintrvls": {
+   "new": "Non-overlapping Intervals",
+   "m": "exact"
+  },
+  "intrdctinttrs": {
+   "new": "Introduction",
+   "m": "fuzzy:subset"
+  },
+  "binrytrtrvrslsinbinrytr": {
+   "new": "Largest BST in Binary Tree",
+   "m": "fuzzy:fuzzy"
+  },
+  "prrdrtrvrslfbinrytr": {
+   "new": "Preorder Traversal",
+   "m": "fuzzy:subset"
+  },
+  "inrdrtrvrslfbinrytr": {
+   "new": "Inorder Traversal",
+   "m": "fuzzy:subset"
+  },
+  "pstrdrtrvrslfbinrytr": {
+   "new": "Postorder Traversal",
+   "m": "fuzzy:fuzzy"
+  },
+  "lvlrdrtrvrsllvlrdrtrvrslinspirlfrm": {
+   "new": "Level Order Traversal",
+   "m": "fuzzy:subset"
+  },
+  "itrtivprrdrtrvrslfbinrytr": {
+   "new": "Preorder Traversal",
+   "m": "fuzzy:subset"
+  },
+  "itrtivinrdrtrvrslfbinrytr": {
+   "new": "Inorder Traversal",
+   "m": "fuzzy:subset"
+  },
+  "prrdrinrdrndpstrdrtrvrslinntrvrsl": {
+   "new": "Inorder Traversal",
+   "m": "fuzzy:subset"
+  },
+  "hightfbinrytr": {
+   "new": "Diameter of Binary Tree",
+   "m": "fuzzy:fuzzy"
+  },
+  "chckifthbinrytrishightblncdrnt": {
+   "new": "Check if a tree is a BST or not",
+   "m": "fuzzy:fuzzy"
+  },
+  "dimtrfbinrytr": {
+   "new": "Diameter of Binary Tree",
+   "m": "exact"
+  },
+  "mximmpthsm": {
+   "new": "Maximum path sum",
+   "m": "exact"
+  },
+  "chckiftwtrsridnticlrnt": {
+   "new": "Check if two trees are identical or not",
+   "m": "exact"
+  },
+  "zigzgtrvrslfbinrytr": {
+   "new": "Diameter of Binary Tree",
+   "m": "fuzzy:fuzzy"
+  },
+  "bndrytrvrslfbinrytr": {
+   "new": "Boundary Traversal",
+   "m": "fuzzy:subset"
+  },
+  "vrticlrdrtrvrslfbinrytr": {
+   "new": "Vertical Order Traversal",
+   "m": "fuzzy:subset"
+  },
+  "tpviwfbinrytr": {
+   "new": "Top View of BT",
+   "m": "fuzzy:fuzzy"
+  },
+  "bttmviwfbinrytr": {
+   "new": "Bottom view of BT",
+   "m": "fuzzy:fuzzy"
+  },
+  "rightlftviwfbinrytr": {
+   "new": "Right/Left View of BT",
+   "m": "fuzzy:fuzzy"
+  },
+  "symmtricbinrytr": {
+   "new": "Diameter of Binary Tree",
+   "m": "fuzzy:fuzzy"
+  },
+  "rttndpthinbinrytr": {
+   "new": "Print root to leaf path in BT",
+   "m": "fuzzy:fuzzy"
+  },
+  "lcinbinrytr": {
+   "new": "Largest BST in Binary Tree",
+   "m": "fuzzy:fuzzy"
+  },
+  "mximmwidthfbinrytr": {
+   "new": "Maximum Width of BT",
+   "m": "fuzzy:fuzzy"
+  },
+  "chckfrchildrnsmprprty": {
+   "new": "Check for Prime Number",
+   "m": "fuzzy:fuzzy"
+  },
+  "printllthndstdistncfkinbinrytr": {
+   "new": "Print all nodes at a distance of K in BT",
+   "m": "fuzzy:fuzzy"
+  },
+  "minimmtimtkntbrnthbinrytrfrmnd": {
+   "new": "Minimum time taken to burn the BT from a given Node",
+   "m": "fuzzy:fuzzy"
+  },
+  "cntttlndsincmpltbinrytr": {
+   "new": "Count total nodes in a complete BT",
+   "m": "fuzzy:fuzzy"
+  },
+  "rqirmntsnddtcnstrctniqbinrytrthry": {
+   "new": "Theory",
+   "m": "fuzzy:subset"
+  },
+  "cnstrctbinrytrfrminrdrndprrdr": {
+   "new": "Construct a BT from Preorder and Inorder",
+   "m": "fuzzy:fuzzy"
+  },
+  "cnstrctthbinrytrfrmpstrdrndinrdrtrvrsl": {
+   "new": "Inorder Traversal",
+   "m": "fuzzy:subset"
+  },
+  "sriliznddsrilizbinrytr": {
+   "new": "Serialize and De-serialize BT",
+   "m": "fuzzy:fuzzy"
+  },
+  "mrrisprrdrtrvrslfbinrytr": {
+   "new": "Preorder Traversal",
+   "m": "fuzzy:subset"
+  },
+  "mrrisinrdrtrvrslfbinrytr": {
+   "new": "Inorder Traversal",
+   "m": "fuzzy:subset"
+  },
+  "flttnbinrytrtlinkdlist": {
+   "new": "Flatten Binary Tree to Linked List",
+   "m": "fuzzy:fuzzy"
+  },
+  "intrdctintbinrysrchtr": {
+   "new": "Introduction",
+   "m": "fuzzy:subset"
+  },
+  "srchinbinrysrchtr": {
+   "new": "Largest BST in Binary Tree",
+   "m": "fuzzy:fuzzy"
+  },
+  "findminmxinbst": {
+   "new": "Find Middle of Linked List",
+   "m": "fuzzy:fuzzy"
+  },
+  "flrinbinrysrchtr": {
+   "new": "Largest BST in Binary Tree",
+   "m": "fuzzy:fuzzy"
+  },
+  "insrtgivnndinbinrysrchtr": {
+   "new": "Insert a given node in BST",
+   "m": "fuzzy:fuzzy"
+  },
+  "dltndinbinrysrchtr": {
+   "new": "Delete a node in BST",
+   "m": "fuzzy:fuzzy"
+  },
+  "findkthsmllstlrgstlmntinbst": {
+   "new": "Largest Element",
+   "m": "fuzzy:subset"
+  },
+  "chckiftrisbstrbt": {
+   "new": "Check if a tree is a BST or not",
+   "m": "fuzzy:fuzzy"
+  },
+  "lcinbinrysrchtr": {
+   "new": "Largest BST in Binary Tree",
+   "m": "fuzzy:fuzzy"
+  },
+  "cnstrctbstfrmprrdrtrvrsl": {
+   "new": "Construct a BST from a preorder traversal",
+   "m": "exact"
+  },
+  "inrdrsccssrprdcssrinbst": {
+   "new": "Inorder successor and predecessor in BST",
+   "m": "fuzzy:subset"
+  },
+  "mrg2bsts": {
+   "new": "Merge Sorting",
+   "m": "fuzzy:fuzzy"
+  },
+  "twsminbstchckifthrxistspirwithsmk": {
+   "new": "Two Sum",
+   "m": "fuzzy:subset"
+  },
+  "rcvrbstcrrctbstwithtwndsswppd": {
+   "new": "Correct BST with two nodes swapped",
+   "m": "fuzzy:subset"
+  },
+  "lrgstbstinbinrytr": {
+   "new": "Largest BST in Binary Tree",
+   "m": "exact"
+  },
+  "cnnctdcmpnntslgicxplntin": {
+   "new": "Connected Components",
+   "m": "fuzzy:subset"
+  },
+  "nmbrfprvincsltcd": {
+   "new": "Number of provinces",
+   "m": "fuzzy:subset"
+  },
+  "cnnctdcmpnntsprblminmtrix": {
+   "new": "Connected Components",
+   "m": "fuzzy:subset"
+  },
+  "rttnrngs": {
+   "new": "Rotten Oranges",
+   "m": "exact"
+  },
+  "fldfill": {
+   "new": "Flood fill algorithm",
+   "m": "fuzzy:subset"
+  },
+  "cycldtctininnirctdgrphbfs": {
+   "new": "Detect a cycle in an undirected graph",
+   "m": "fuzzy:fuzzy"
+  },
+  "cycldtctininndirctdgrphdfs": {
+   "new": "Detect a cycle in an undirected graph",
+   "m": "fuzzy:fuzzy"
+  },
+  "srrnddrginsdfs": {
+   "new": "Surrounded Regions",
+   "m": "fuzzy:subset"
+  },
+  "nmbrfnclvsfldfillimplmnttinmltisrc": {
+   "new": "Number of enclaves",
+   "m": "fuzzy:subset"
+  },
+  "wrdlddr1": {
+   "new": "Word ladder I",
+   "m": "fuzzy:fuzzy"
+  },
+  "wrdlddr2": {
+   "new": "Word ladder I",
+   "m": "fuzzy:fuzzy"
+  },
+  "nmbrfdistinctislndsdfsmltisrc": {
+   "new": "Number of islands",
+   "m": "fuzzy:subset"
+  },
+  "biprtitgrphdfs": {
+   "new": "Bipartite graph",
+   "m": "fuzzy:subset"
+  },
+  "cycldtctinindirctdgrphdfs": {
+   "new": "Detect a cycle in a directed graph",
+   "m": "fuzzy:fuzzy"
+  },
+  "tpsrt": {
+   "new": "Heap Sort",
+   "m": "fuzzy:fuzzy"
+  },
+  "khnslgrithm": {
+   "new": "Topological sort or Kahn's algorithm",
+   "m": "fuzzy:subset"
+  },
+  "cycldtctinindirctdgrphbfs": {
+   "new": "Detect a cycle in a directed graph",
+   "m": "fuzzy:fuzzy"
+  },
+  "crsschdli": {
+   "new": "Course Schedule I",
+   "m": "exact"
+  },
+  "crsschdlii": {
+   "new": "Course Schedule II",
+   "m": "exact"
+  },
+  "findvntlsfstts": {
+   "new": "Find eventual safe states",
+   "m": "exact"
+  },
+  "lindictinry": {
+   "new": "Alien Dictionary",
+   "m": "exact"
+  },
+  "shrtstpthingwithnitwights": {
+   "new": "Shortest path in undirected graph with unit weights",
+   "m": "fuzzy:fuzzy"
+  },
+  "shrtstpthindg": {
+   "new": "Shortest path in DAG",
+   "m": "exact"
+  },
+  "djisktrslgrithm": {
+   "new": "Dijkstra's algorithm",
+   "m": "fuzzy:fuzzy"
+  },
+  "shrtstpthinbinrymz": {
+   "new": "Shortest Distance in a Binary Maze",
+   "m": "fuzzy:fuzzy"
+  },
+  "pthwithminimmffrt": {
+   "new": "Path with minimum effort",
+   "m": "exact"
+  },
+  "chpstflightswithinkstps": {
+   "new": "Cheapest flight within K stops",
+   "m": "fuzzy:fuzzy"
+  },
+  "nmbrfwystrrivtdstintin": {
+   "new": "Number of ways to arrive at destination",
+   "m": "exact"
+  },
+  "bllmnfrdlgrithm": {
+   "new": "Bellman ford algorithm",
+   "m": "exact"
+  },
+  "flydwrshllgrithm": {
+   "new": "Floyd warshall algorithm",
+   "m": "fuzzy:fuzzy"
+  },
+  "findthcitywiththsmllstnmbrfnighbrsinthrshlddistnc": {
+   "new": "Find the city with the smallest number of neighbors",
+   "m": "fuzzy:subset"
+  },
+  "minimmspnningtr": {
+   "new": "Minimum Falling Path Sum",
+   "m": "fuzzy:fuzzy"
+  },
+  "primslgrithm": {
+   "new": "Heapify Algorithm",
+   "m": "fuzzy:fuzzy"
+  },
+  "disjintstninbyrnk": {
+   "new": "Disjoint Set",
+   "m": "fuzzy:subset"
+  },
+  "disjintstninbysiz": {
+   "new": "Disjoint Set",
+   "m": "fuzzy:subset"
+  },
+  "krsklslgrithm": {
+   "new": "Dijkstra's algorithm",
+   "m": "fuzzy:fuzzy"
+  },
+  "nmbrfprtinstmkntwrkcnnctd": {
+   "new": "Number of operations to make network connected",
+   "m": "exact"
+  },
+  "mststnsrmvdwithsmrwsrclmns": {
+   "new": "Most stones removed with same row or column",
+   "m": "fuzzy:fuzzy"
+  },
+  "ccntsmrg": {
+   "new": "Accounts merge",
+   "m": "exact"
+  },
+  "nmbrfislndii": {
+   "new": "Number of islands II",
+   "m": "fuzzy:fuzzy"
+  },
+  "mkinglrgislnd": {
+   "new": "Making a large island",
+   "m": "exact"
+  },
+  "bridgsingrph": {
+   "new": "Bridges in graph",
+   "m": "exact"
+  },
+  "rticltinpint": {
+   "new": "Articulation point in graph",
+   "m": "fuzzy:subset"
+  },
+  "ksrjslgrithm": {
+   "new": "Kosaraju's algorithm",
+   "m": "exact"
+  },
+  "dynmicprgrmmingintrdctin": {
+   "new": "Introduction",
+   "m": "fuzzy:subset"
+  },
+  "climbingstrs": {
+   "new": "Climbing stairs",
+   "m": "fuzzy:fuzzy"
+  },
+  "frgjmpdp3": {
+   "new": "Frog Jump",
+   "m": "fuzzy:subset"
+  },
+  "frgjmpwithkdistncsdp4": {
+   "new": "Frog Jump",
+   "m": "fuzzy:subset"
+  },
+  "mximmsmfnndjcntlmntsdp5": {
+   "new": "Maximum sum of non adjacent elements",
+   "m": "fuzzy:subset"
+  },
+  "hsrbbrdp6": {
+   "new": "House robber",
+   "m": "fuzzy:subset"
+  },
+  "ninjstriningdp7": {
+   "new": "Ninja's training",
+   "m": "fuzzy:subset"
+  },
+  "gridniqpthsdpngridsdp8": {
+   "new": "Grid unique paths",
+   "m": "fuzzy:subset"
+  },
+  "gridniqpths2dp9": {
+   "new": "Grid unique paths",
+   "m": "fuzzy:subset"
+  },
+  "minimmpthsmingriddp10": {
+   "new": "Maximum path sum",
+   "m": "fuzzy:fuzzy"
+  },
+  "minimmmximmfllingpthsmdp12": {
+   "new": "Maximum path sum",
+   "m": "fuzzy:subset"
+  },
+  "sbstsmqlttrgtdp14": {
+   "new": "Target sum",
+   "m": "fuzzy:subset"
+  },
+  "prtitinqlsbstsmdp15": {
+   "new": "Partition equal subset sum",
+   "m": "fuzzy:subset"
+  },
+  "prtitinstint2sbstswithminbsltsmdiffdp16": {
+   "new": "Partition a set into two subsets with minimum absolute sum difference",
+   "m": "fuzzy:fuzzy"
+  },
+  "cntsbstswithsmkdp17": {
+   "new": "Count subsets with sum K",
+   "m": "fuzzy:subset"
+  },
+  "cntprtitinswithgivndiffrncdp18": {
+   "new": "Count partitions with given difference",
+   "m": "fuzzy:subset"
+  },
+  "01knpsckdp19": {
+   "new": "Assign Cookies",
+   "m": "exact"
+  },
+  "minimmcinsdp20": {
+   "new": "Minimum coins",
+   "m": "fuzzy:subset"
+  },
+  "trgtsmdp21": {
+   "new": "Target sum",
+   "m": "fuzzy:subset"
+  },
+  "cinchng2dp22": {
+   "new": "Coin change II",
+   "m": "fuzzy:fuzzy"
+  },
+  "nbnddknpsckdp23": {
+   "new": "Unbounded knapsack",
+   "m": "fuzzy:subset"
+  },
+  "rdcttingprblmdp24": {
+   "new": "Rod cutting problem",
+   "m": "fuzzy:subset"
+  },
+  "lngstcmmnsbsqncdp25": {
+   "new": "Longest common subsequence",
+   "m": "fuzzy:subset"
+  },
+  "printlngstcmmnsbsqncdp26": {
+   "new": "Longest common subsequence",
+   "m": "fuzzy:subset"
+  },
+  "lngstcmmnsbstringdp27": {
+   "new": "Longest common substring",
+   "m": "fuzzy:subset"
+  },
+  "lngstplindrmicsbsqncdp28": {
+   "new": "Longest palindromic subsequence",
+   "m": "fuzzy:subset"
+  },
+  "minimminsrtinstmkstringplindrmdp29": {
+   "new": "Minimum insertions to make string palindrome",
+   "m": "fuzzy:subset"
+  },
+  "minimminsrtinsdltinstcnvrtstringdp30": {
+   "new": "Minimum insertions or deletions to convert string A to B",
+   "m": "fuzzy:fuzzy"
+  },
+  "shrtstcmmnsprsqncdp31": {
+   "new": "Shortest common supersequence",
+   "m": "fuzzy:subset"
+  },
+  "distinctsbsqncsdp32": {
+   "new": "Distinct subsequences",
+   "m": "fuzzy:subset"
+  },
+  "ditdistncdp33": {
+   "new": "Edit distance",
+   "m": "fuzzy:subset"
+  },
+  "wildcrdmtchingdp34": {
+   "new": "Wildcard matching",
+   "m": "fuzzy:subset"
+  },
+  "bsttimtbyndsllstckdp35": {
+   "new": "Best time to buy and sell stock",
+   "m": "fuzzy:subset"
+  },
+  "byndsllstckiidp36": {
+   "new": "Best time to buy and sell stock II",
+   "m": "fuzzy:fuzzy"
+  },
+  "byndsllstcksiiidp37": {
+   "new": "Best time to buy and sell stock III",
+   "m": "fuzzy:fuzzy"
+  },
+  "byndsllstckswithcldwndp39": {
+   "new": "Best time to buy and sell stock with transaction fees",
+   "m": "fuzzy:fuzzy"
+  },
+  "byndsllstckswithtrnsctinfdp40": {
+   "new": "Best time to buy and sell stock with transaction fees",
+   "m": "fuzzy:fuzzy"
+  },
+  "lngstincrsingsbsqncdp41": {
+   "new": "Longest Increasing Subsequence",
+   "m": "fuzzy:subset"
+  },
+  "printinglngstincrsingsbsqncdp42": {
+   "new": "Longest Increasing Subsequence",
+   "m": "fuzzy:subset"
+  },
+  "lngstincrsingsbsqncdp43": {
+   "new": "Longest Increasing Subsequence",
+   "m": "fuzzy:subset"
+  },
+  "lrgstdivisiblsbstdp44": {
+   "new": "Largest Divisible Subset",
+   "m": "fuzzy:subset"
+  },
+  "lngststringchindp45": {
+   "new": "Longest String Chain",
+   "m": "fuzzy:subset"
+  },
+  "lngstbitnicsbsqncdp46": {
+   "new": "Longest Bitonic Subsequence",
+   "m": "fuzzy:subset"
+  },
+  "nmbrflngstincrsingsbsqncsdp47": {
+   "new": "Number of Longest Increasing Subsequences",
+   "m": "fuzzy:subset"
+  },
+  "mtrixchinmltiplictindp48": {
+   "new": "Matrix chain multiplication",
+   "m": "fuzzy:subset"
+  },
+  "mtrixchinmltiplictinbttmpdp49": {
+   "new": "Matrix chain multiplication",
+   "m": "fuzzy:subset"
+  },
+  "brstbllnsdp51": {
+   "new": "Burst balloons",
+   "m": "fuzzy:subset"
+  },
+  "vltblnxprssinttrdp52": {
+   "new": "Different Ways to Evaluate a Boolean Expression",
+   "m": "fuzzy:fuzzy"
+  },
+  "plindrmprtitiningiidp53": {
+   "new": "Palindrome partitioning",
+   "m": "fuzzy:subset"
+  },
+  "prtitinrryfrmximmsmdp54": {
+   "new": "Partition Array for Maximum Sum",
+   "m": "fuzzy:subset"
+  },
+  "mximmrctnglrwithll1sdp55": {
+   "new": "Maximum Rectangles",
+   "m": "fuzzy:fuzzy"
+  },
+  "lngststringwithllprfixs": {
+   "new": "Longest Word with All Prefixes",
+   "m": "fuzzy:fuzzy"
+  },
+  "nmbrfdistinctsbstringsinstring": {
+   "new": "Number of distinct substrings in a string",
+   "m": "exact"
+  },
+  "mximmxrftwnmbrsinnrry": {
+   "new": "Maximum XOR of two numbers in an array",
+   "m": "exact"
+  },
+  "mximmxrwithnlmntfrmrry": {
+   "new": "Maximum Xor with an element from an array",
+   "m": "fuzzy:subset"
+  },
+  "minimmnmbrfbrcktrvrslsnddtmknxprssinblncd": {
+   "new": "Minimum number of bracket reversals to make an expression balanced",
+   "m": "fuzzy:subset"
+  },
+  "cntndsy": {
+   "new": "Count and say",
+   "m": "exact"
+  },
+  "hshinginstringsthry": {
+   "new": "Theory",
+   "m": "fuzzy:subset"
+  },
+  "rbinkrp": {
+   "new": "Rabin Karp Algorithm",
+   "m": "fuzzy:subset"
+  },
+  "zfnctin": {
+   "new": "Z function",
+   "m": "exact"
+  },
+  "kmplglpspirry": {
+   "new": "KMP Algorithm or LPS array",
+   "m": "fuzzy:fuzzy"
+  },
+  "shrtstplindrm": {
+   "new": "Shortest Palindrome",
+   "m": "exact"
+  },
+  "lngsthppyprfix": {
+   "new": "Longest happy prefix",
+   "m": "exact"
+  },
+  "cntplindrmicsbsqncingivnstring": {
+   "new": "Longest palindromic subsequence",
+   "m": "fuzzy:fuzzy"
+  }
+ },
+ "unmatched_old": [
+  "User Input / Output",
+  "Data Types",
+  "Switch Statement",
+  "What are arrays, strings?",
+  "For loops",
+  "While loops",
+  "Functions (Pass by Reference and Value)",
+  "Time Complexity [Learn Basics, and then analyse in next Steps]",
+  "GCD Or HCF",
+  "Understand recursion by print something N times",
+  "Print name N times using recursion",
+  "Print 1 to N using recursion",
+  "Print N to 1 using recursion",
+  "Find the number that appears once, and other numbers twice.",
+  "Print subarray with maximum subarray sum (extended version of above problem)",
+  "Rearrange the array in alternating positive and negative items",
+  "Find the first or last occurrence of a given number in a sorted array",
+  "Count occurrences of a number in a sorted array with duplicates",
+  "Remove outermost Paranthesis",
+  "Roman Number to Integer and vice versa",
+  "Sum of Beauty of all substring",
+  "Find the length of the linkedlist [learn traversal]",
+  "Search an element in the LL",
+  "Middle of a LinkedList [TortoiseHare Method]",
+  "Generate all binary strings",
+  "Set/Unset the rightmost unset bit",
+  "Count number of bits to be flipped to convert A to B",
+  "Find the number that appears odd number of times",
+  "Find the two numbers appearing odd number of times",
+  "Sieve of Eratosthenes",
+  "Infix to Postfix Conversion using Stack",
+  "Prefix to Infix Conversion",
+  "Prefix to Postfix Conversion",
+  "Postfix to Prefix Conversion",
+  "Postfix to Infix",
+  "Convert Infix To Prefix Notation",
+  "Number of NGEs to the right",
+  "Min Heap and Max Heap Implementation",
+  "Replace each array element by its corresponding rank",
+  "Hands of Straights",
+  "Design twitter",
+  "Connect `n` ropes with minimal cost",
+  "Find Median from Data Stream",
+  "K most frequent elements",
+  "Program for Least Recently Used (LRU) Page Replacement Algorithm",
+  "Binary Tree Representation in C++",
+  "Binary Tree Representation in Java",
+  "Post-order Traversal of Binary Tree using 2 stack",
+  "Post-order Traversal of Binary Tree using 1 stack",
+  "Ceil in a Binary Search Tree",
+  "Graph and Types",
+  "Graph Representation | C++",
+  "Graph Representation | Java",
+  "BFS",
+  "DFS",
+  "0/1 Matrix (Bfs Problem)",
+  "Why priority Queue is used in Djisktra's Algorithm",
+  "Network Delay time",
+  "Minimum steps to reach end from start by performing multiplication and mod operations with array elements",
+  "Swim in rising water",
+  "Minimum path sum in Triangular Grid (DP 11)",
+  "3-d DP : Ninja and his friends (DP-13)",
+  "Buy and Stock Sell IV |(DP-38)",
+  "Minimum Cost to Cut the Stick|(DP-50)",
+  "Count Square Submatrices with All Ones|(DP-56)",
+  "Implement TRIE | INSERT | SEARCH | STARTSWITH",
+  "Implement Trie - 2 (Prefix Tree)",
+  "Bit PreRequisites for TRIE Problems"
+ ]
+}
