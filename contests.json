@@ -1,6 +1,20 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "contests": [
+    {
+      "name": "Biweekly Contest 198",
+      "platform": "LeetCode",
+      "start": 1797690600,
+      "dur": 5400,
+      "url": "https://leetcode.com/contest/biweekly-contest-198/"
+    },
+    {
+      "name": "Weekly Contest 533",
+      "platform": "LeetCode",
+      "start": 1797733800,
+      "dur": 5400,
+      "url": "https://leetcode.com/contest/weekly-contest-533/"
+    },
     {
       "name": "2026-2027 ICPC, SWERC (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
       "platform": "Codeforces",
@@ -84,13 +98,6 @@
       "start": 1799245800,
       "dur": 0,
       "url": "https://www.codechef.com/START272"
-    },
-    {
-      "name": "Codeforces Round (Div. 2)",
-      "platform": "Codeforces",
-      "start": 1799332500,
-      "dur": 7200,
-      "url": "https://codeforces.com/contest/2307"
     }
   ]
 }
