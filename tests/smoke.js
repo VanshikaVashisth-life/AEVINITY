@@ -166,7 +166,7 @@ check('marks-calc sems closed by default (0 auto-open)', openDetails === 0);
 check('semopen toggle wired', code.includes('gpaOpenSem === sio'));
 const rcCss2 = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
 check('frosted topbar', rcCss2.includes('backdrop-filter') && rcCss2.includes('.top{'));
-check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#26344E'));
+check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#1E3A8A'));
 
 // ---- 7d. sunday ritual tick clears bell ----
 st.daily = {};
