@@ -497,6 +497,11 @@ check('career readiness card on Progress', rvX.includes('Career readiness') && r
 check('monthly review card', rvX.includes('Monthly review') && rvX.includes('Monthly reflection'));
 check('project-skill connections field', code.includes('data-semp=' + "'" + '' + "'" + '') || code.includes('Connected skills'));
 
+
+// ---- 7y. Stage 8: release documentation ----
+check('release v4 acceptance report exists', fs.existsSync(ROOT + '/docs/RELEASE-V4.md') && fs.readFileSync(ROOT + '/docs/RELEASE-V4.md', 'utf8').includes('20/20'));
+check('audit v4 exists', fs.existsSync(ROOT + '/docs/AUDIT-V4.md'));
+
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest', 'setphase', 'journeycheck', 'unitstate', 'unitev', 'unitevdel', 'addexp', 'delexp', 'gsoccheck'];
 check('all shell handlers wired', H.every(hh => code.includes('a === "' + hh + '"')));
