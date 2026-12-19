@@ -28,7 +28,7 @@
   }
 
   /* ---------- state ---------- */
-  var LI_TPL_DEFAULT = "Day {day} 🚀 — {date}\n\nAaj ka grind:\n{problems}\n\n✅ Solved today: {count} | Total: {total}\n🔥 Streak: {streak} din | 📚 Focus: {step}\n\n{hashtags}";
+  var LI_TPL_DEFAULT = "Day {day}  — {date}\n\nAaj ka grind:\n{problems}\n\n Solved today: {count} | Total: {total}\n Streak: {streak} din |  Focus: {step}\n\n{hashtags}";
   /* Semester flagship projects — distinct, progressive (spec Part 4). Editable seeds, not fabricated progress. */
   var SEM_PROJ_SEED = {
     s1: { title: "CampusFix — campus issue board", problem: "Hostel/campus complaints (mess, wifi, maintenance) ke liye koi central jagah nahi — WhatsApp groups mein kho jaate hain.", users: "Students + hostel admin", gap: "Tracking nahi, status pata nahi, accountability nahi", stack: "HTML/CSS/JS + localStorage + Vercel", features: "Complaint post + category + photo, status flow (open → in-progress → resolved), admin view", milestones: "W1 UI · W2 data + status flow · W3 deploy + README", repo: "", resume: "Built a campus issue-tracking PWA with a complaint status workflow", interview: "State management without a framework; localStorage schema design" },
@@ -111,7 +111,7 @@
       profile: { year: 2, gradYear: 2029, women: true, cgpaBand: "8" },
       doneRem: {},
       freezes: {},
-      journey: { phase: "s4", checks: {} },
+      journey: { phase: "p1", checks: {} },
       papers: [],
       subTargets: [],
       starStories: [],
@@ -148,7 +148,8 @@
   if (!state.liveRem) state.liveRem = {};
   if (!state.li) state.li = {};
   if (!state.freezes) state.freezes = {};
-  if (!state.journey) state.journey = { phase: "s4", checks: {} };
+  if (!state.journey) state.journey = { phase: "p1", checks: {} };
+  if (!DATA.journey.some(function (j) { return j.id === state.journey.phase; })) state.journey.phase = "p1";
   if (!state.journey.checks) state.journey.checks = {};
   if (!state.papers) state.papers = [];
   if (!state.subTargets) state.subTargets = [];
@@ -510,7 +511,7 @@
     out.innerHTML =
       '<div class="hero"><div class="big">ATS match: <span class="accent">' + score + "%</span></div>" +
       '<div class="sub">' + matched.length + "/" + keys.length + " keywords mile resume mein. " + (score >= 70 ? "Solid! Bas formatting check kar lo." : score >= 40 ? "Theek hai — missing keywords add karo (sirf genuinely jo aata ho)." : "Weak — keywords resume mein mirror karo.") + (roleNote ? "<br>" + roleNote : "") + "</div></div>" +
-      '<div class="tgroup">MISSING — ye add karo (agar sach mein aata hai)</div><div style="margin-top:6px">' + (missing.length ? chips(missing, "red") : "— sab match! 🎉") + "</div>" +
+      '<div class="tgroup">MISSING — ye add karo (agar sach mein aata hai)</div><div style="margin-top:6px">' + (missing.length ? chips(missing, "red") : "— sab match! ") + "</div>" +
       '<div class="tgroup" style="margin-top:10px">MATCHED</div><div style="margin-top:6px">' + (matched.length ? chips(matched, "green") : "—") + "</div>" +
       '<div class="sub" style="margin-top:8px">Tip: ATS simple text parse karta hai — fancy columns/graphics mat rakho. Keywords exact form mein daalo (JD mein "Python" hai toh "Python" likho). Missing skills pehle SEEKHO, phir resume mein daalo — warna interview mein pakde jaate.</div>';
   }
@@ -1206,7 +1207,7 @@
     var s7 = 0, p7 = 0;
     last14.slice(7).forEach(function (v) { s7 += v; });
     last14.slice(0, 7).forEach(function (v) { p7 += v; });
-    var trend = s7 > p7 + 1 ? "speeding up 🚀" : s7 + 1 < p7 ? "slowing down 🐢" : "steady 🎯";
+    var trend = s7 > p7 + 1 ? "speeding up " : s7 + 1 < p7 ? "slowing down " : "steady ";
     var tot = totalSolved(), remaining = Math.max(0, 455 - tot);
     var etaDays = avg > 0.05 ? Math.ceil(remaining / avg) : null;
     var eta = null;
@@ -1273,30 +1274,30 @@
       var x = cv.getContext("2d");
       var ps = paceStats(), mg = milestoneGoal();
       x.fillStyle = "#17252A"; x.fillRect(0, 0, 1000, 1250);
-      x.strokeStyle = "#0F766E"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
-      x.fillStyle = "#0F766E"; x.font = "bold 48px Georgia";
+      x.strokeStyle = "#2563EB"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
+      x.fillStyle = "#2563EB"; x.font = "bold 48px Georgia";
       x.fillText("∞ AEVUM", 72, 132);
       x.fillStyle = "#FFFFFF"; x.font = "22px monospace";
       x.fillText("E N D L E S S   B Y   D E S I G N", 72, 172);
       x.fillStyle = "#FFFFFF"; x.font = "bold 78px Georgia";
       x.fillText("Day " + activeDays(), 72, 310);
-      x.fillStyle = "#0F766E"; x.font = "28px monospace";
+      x.fillStyle = "#2563EB"; x.font = "28px monospace";
       x.fillText("streak " + streak() + " din  ·  " + totalSolved() + "/455 problems", 72, 362);
       x.fillStyle = "#3A4E6B"; x.fillRect(72, 400, 856, 32);
-      x.fillStyle = "#0F766E"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
+      x.fillStyle = "#2563EB"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
       var cells = [["Week", String(planWeek())], ["Posts", String(state.mad.day)], ["Revisions", String(state.revDoneCount || 0)], ["Level", "L" + (Math.floor(journeyPoints() / 30) + 1)]];
       cells.forEach(function (c2, i2) {
         var cx = 72 + i2 * 214;
         x.fillStyle = "#FFFFFF"; x.font = "bold 40px Georgia";
         x.fillText(c2[1], cx, 530);
-        x.fillStyle = "#0F766E"; x.font = "18px monospace";
+        x.fillStyle = "#2563EB"; x.font = "18px monospace";
         x.fillText(c2[0].toUpperCase(), cx, 562);
       });
       x.fillStyle = "#FFFFFF"; x.font = "26px monospace";
-      if (mg) x.fillText("🎯 " + mg.target + " problems by " + mg.when + " — aaj " + mg.perDay + " chahiye", 72, 680);
-      if (ps.eta) x.fillText("📈 Is pace pe A2Z complete: " + ps.eta, 72, 730);
-      x.fillText("🔥 Trend: " + ps.trend + "  ·  consistency " + ps.consistency + "%", 72, 780);
-      x.fillStyle = "#0F766E"; x.font = "italic 26px Georgia";
+      if (mg) x.fillText(" " + mg.target + " problems by " + mg.when + " — aaj " + mg.perDay + " chahiye", 72, 680);
+      if (ps.eta) x.fillText(" Is pace pe A2Z complete: " + ps.eta, 72, 730);
+      x.fillText(" Trend: " + ps.trend + "  ·  consistency " + ps.consistency + "%", 72, 780);
+      x.fillStyle = "#2563EB"; x.font = "italic 26px Georgia";
       x.fillText("Complete hona zaroori nahi, chalta rehna zaroori hai.", 72, 1120);
       x.fillStyle = "#FFFFFF"; x.font = "20px monospace";
       x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  aevum-eternity.vercel.app", 72, 1165);
@@ -1306,7 +1307,7 @@
         document.body.appendChild(link); link.click();
         setTimeout(function () { URL.revokeObjectURL(url); if (link.remove) link.remove(); }, 600);
       });
-      toast("Progress card download ho rhi hai 🖼️");
+      toast("Progress card download ho rhi hai ");
     } catch (e) { toast("Card fail: " + (e && e.message ? e.message : "try again")); }
   }
 
@@ -1406,7 +1407,7 @@
   function buildHow(task) {
     var HOW = {
       "GitHub repo + Vercel pe hello page deploy": "Kya karna hai: (1) github.com pe naya repo banao — naam 'a2z-tracker' (2) ek index.html file banao: sirf &lt;h1&gt;My A2Z Tracker&lt;/h1&gt; (3) Vercel.com → Add New → Project → ye repo import → Deploy (4) Live URL copy karo → repo ke About mein paste. DONE jab: browser mein URL kholo aur heading dikhe. ⏱ 30 min.",
-      "HTML/CSS skeleton: header, steps grid, footer (dark theme)": "⚠️ CONFUSION CLEAR: ye task tumhara APNA tracker banaana hai — AEVUM app ko samajhna NAHI hai! Ye alag portfolio project hai (repo: a2z-tracker). Kya karna hai: (1) index.html: header (title + 1-line tagline), beech mein 18 khali step cards ka grid, footer (2) style.css: dark background, light cards (3) phone mein kholo — teeno sections dikhne chahiye. ⏱ 45 min.",
+      "HTML/CSS skeleton: header, steps grid, footer (dark theme)": " CONFUSION CLEAR: ye task tumhara APNA tracker banaana hai — AEVUM app ko samajhna NAHI hai! Ye alag portfolio project hai (repo: a2z-tracker). Kya karna hai: (1) index.html: header (title + 1-line tagline), beech mein 18 khali step cards ka grid, footer (2) style.css: dark background, light cards (3) phone mein kholo — teeno sections dikhne chahiye. ⏱ 45 min.",
       "Data model: 18 steps + problem counts (JSON file)": "Kya karna hai: (1) data.js banao — 18 objects: {step: 1, name: 'Learn the basics', total: 31} (Striver A2Z ke steps) (2) app.js mein se console.log(data) karo (3) DevTools (F12) → Console mein 18 objects dikhne chahiye. DONE jab: console mein data dikhe. ⏱ 30 min.",
       "Step cards with progress bars (done/total per step)": "Kya karna hai: (1) app.js: data se cards RENDER karo (2) har card mein progress bar: done ÷ total (3) done count localStorage se padho. DONE jab: refresh ke baad bars dikhein. ⏱ 45 min.",
       "Add-problem form + localStorage save": "Kya karna hai: (1) input box + 'Add' button (2) click pe done count +1 aur localStorage.setItem(...) (3) page refresh karo — count wahi rehna chahiye. DONE jab: refresh ke baad count same rahe. ⏱ 30 min.",
@@ -1414,7 +1415,7 @@
       "Mobile responsive + filters (all/unsolved/solved)": "Kya karna hai: (1) CSS media query: screen &lt; 600px pe grid 1 column (2) 3 filter buttons: All / Unsolved / Solved. DONE jab: phone mein sahi dikhe + filters chalein. ⏱ 45 min.",
       "README with screenshots + live link": "Kya karna hai: (1) README.md: project kya hai, live link, 2 screenshots (2) screenshot lo (Win+Shift+S) → repo mein drag. DONE jab: repo page pe README sahi dikhe. ⏱ 20 min.",
       "'Share progress' card (copy text for LinkedIn)": "Kya karna hai: (1) ek 'Share' button — click pe summary text copy (2) text: progress % + streak + link. DONE jab: copy karke paste kar sako. ⏱ 20 min.",
-      "FORGE. post: 'I built my own DSA tracker'": "Kya karna hai: AEVUM app → Content → LinkedIn Post Studio → naya format ya ye line add karo: 'I built my own DSA tracker from scratch! 🔗 link'. Ek click mein post. DONE jab: LinkedIn pe live ho. ⏱ 15 min."
+      "FORGE. post: 'I built my own DSA tracker'": "Kya karna hai: AEVUM app → Content → LinkedIn Post Studio → naya format ya ye line add karo: 'I built my own DSA tracker from scratch!  link'. Ek click mein post. DONE jab: LinkedIn pe live ho. ⏱ 15 min."
     };
     if (HOW[task]) return HOW[task];
     return "Is task ka chhota plan: (1) 1 line mein likho ki exact output kya dikhega (2) 25 min ka timer lagao aur shuru karo (3) VISUALLY check kiye bina done mat marko (4) atak gaye toh task ke exact words YouTube pe search karo — 90% baar koi chhota tutorial mil jaata hai. ⏱ 30-45 min.";
@@ -1548,7 +1549,7 @@
     var exm = examModeInfo();
     var sk = streak();
     var mgTop = milestoneGoal();
-    h += '<div class="brand-line"><svg class="ribbon-ink" viewBox="0 0 120 66" style="width:38px;height:21px" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#99E2D9" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#134E4A" stroke-width="11" stroke-linecap="round"/></svg>';
+    h += '<div class="brand-line"><svg class="ribbon-ink" viewBox="0 0 120 66" style="width:38px;height:21px" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#DBEAFE" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#16324C" stroke-width="11" stroke-linecap="round"/></svg>';
     h += '<span class="brand-word">AEVUM<span class="lux-dot">.</span></span><span class="brand-tag">ENDLESS BY DESIGN &#8734;</span></div>';
     h += '<div class="greet-min"><span class="gm-main">' + esc(greet()) + ", " + esc((state.profile || {}).name || "Vanshika") + '</span>';
     h += '<span class="gm-stats">' + esc(today) + " &#8734; streak <b>" + sk + "</b> &#183; <b>" + totalSolved() + "</b>/455 &#183; W" + planWeek() + "</span></div>";
@@ -1661,10 +1662,10 @@
       h += '<div class="row" style="margin-top:8px">';
       h += '<button class="btn small primary" data-action="sprintstart">Timer start / pause</button>';
       h += '<button class="btn small ghost" data-action="sprintreset">Reset</button>';
-      h += '<button class="btn small primary" data-action="sprintrate" data-r="got">Got it ✓</button>';
-      h += '<button class="btn small ghost" data-action="sprintrate" data-r="miss">Missed ✗</button></div>';
+      h += '<button class="btn small primary" data-action="sprintrate" data-r="got">Got it </button>';
+      h += '<button class="btn small ghost" data-action="sprintrate" data-r="miss">Missed </button></div>';
     } else {
-      h += '<div class="row" style="margin-top:8px"><button class="btn small primary" data-action="sprintpick">🎲 Naya sprint problem</button></div>';
+      h += '<div class="row" style="margin-top:8px"><button class="btn small primary" data-action="sprintpick"> Naya sprint problem</button></div>';
     }
     h += '<div class="sub" style="margin-top:8px">Sprints: ' + (sp.n || 0) + " · Got: " + (sp.got || 0) + " · Missed: " + (sp.miss || 0) + " · Success rate: " + (sp.n ? Math.round((sp.got / sp.n) * 100) : 0) + "%</div>";
     h += "</div>";
@@ -2014,7 +2015,7 @@
     var dc = dsaCounts();
     h += '<div class="item"><div class="grow"><div class="t">&#128202; DSA counting definitions (clear hai)</div>';
     h += '<div class="d"><b>Assisted ' + dc.withHelp + "</b> &#183; <b>Independent " + dc.independentN + "</b> (kabhi independent solve hua — history preserved) &#183; <b>Revision-pending " + dc.revise + "</b> &#183; <b>Mastered " + dc.mastered + "</b> (independent + revised) &#183; Solved total " + dc.solved + " = assisted + independent + revise + mastered &#183; baaki " + dc.attempted + " attempted, " + dc.notStarted + " not started</div></div></div>";
-    h += '<div class="item"><div class="grow"><div class="t">📈 Pace projection (linear model)</div>';
+    h += '<div class="item"><div class="grow"><div class="t"> Pace projection (linear model)</div>';
     h += '<div class="d">Abhi ke pace (' + ps.avg.toFixed(1) + "/din) pe baaki <b>" + ps.remaining + " problems</b> ≈ " + (ps.etaDays ? "<b>" + ps.etaDays + " din</b>" : "—") + (ps.eta ? " → A2Z complete: <b>" + ps.eta + "</b>" : " — pace zero hai, 1 problem se shuru karo") + "</div></div></div>";
     h += '<div class="tgroup">WEEKLY TREND · problems per week (last 8)</div>';
     h += '<canvas id="weekChart" width="640" height="180" style="width:100%;max-width:640px;background:#FBF8F3;border-radius:12px;margin-top:6px"></canvas>';
@@ -2091,15 +2092,15 @@
       h += "</div></div>";
       h += '<div class="row" style="margin-top:8px">';
       if (!fs2.flipped) {
-        h += '<button class="btn primary" data-action="flashflip">Answer dikhao 👀</button>';
+        h += '<button class="btn primary" data-action="flashflip">Answer dikhao </button>';
       } else {
-        h += '<button class="btn small primary" data-action="flashrate" data-r="know">Aata hai ✓</button>';
-        h += '<button class="btn small ghost" data-action="flashrate" data-r="nope">Nahi aaya ✗</button>';
+        h += '<button class="btn small primary" data-action="flashrate" data-r="know">Aata hai </button>';
+        h += '<button class="btn small ghost" data-action="flashrate" data-r="nope">Nahi aaya </button>';
         h += '<button class="btn small ghost" data-action="flashrate" data-r="tomorrow">Kal phir</button>';
       }
       h += "</div>";
     } else {
-      h += '<div class="item" style="margin-top:10px"><div class="grow"><div class="t">Aaj ka session complete! 🎉</div>';
+      h += '<div class="item" style="margin-top:10px"><div class="grow"><div class="t">Aaj ka session complete! </div>';
       h += '<div class="d">Kal phir aana — spaced repetition isi liye hai.</div></div></div>';
     }
     var fcToday = Object.keys(state.cards).filter(function (id) { return state.cards[id].last === todayKey(); }).length;
@@ -2449,7 +2450,8 @@
       var jck = state.journey.checks || {};
       var dTotal = j.checkpoints.length, dDone = 0;
       j.checkpoints.forEach(function (c, ci) { if (jck[j.id + "-" + ci]) dDone++; });
-      h += '<div class="card' + (j.id === state.journey.phase ? " focus" : "") + '"><div class="card-title"><h2>' + esc(j.phase) + "</h2>" + (j.id === state.journey.phase ? '<span class="tag">ABHI YAHAN</span>' : '<span class="tag">' + dDone + "/" + dTotal + "</span>") + "</div>";
+      h += '<div class="card' + (j.id === state.journey.phase ? " focus" : "") + '"><div class="card-title"><h2>' + esc(j.phase) + " · " + esc(j.when || "") + "</h2>" + (j.id === state.journey.phase ? '<span class="tag">ABHI YAHAN</span>' : '<span class="tag">' + dDone + "/" + dTotal + "</span>") + "</div>";
+      h += '<div class="sub"><b>Focus:</b> ' + esc(j.focus || "") + "</div>";
       h += '<div class="sub"><b>Goal:</b> ' + esc(j.goal) + "</div>";
       h += '<div class="tgroup">PRIORITY ORDER</div>';
       j.priority.forEach(function (p, i) {
@@ -2468,7 +2470,15 @@
         h += '<div class="item' + (on ? " done" : "") + '"><div class="check' + (on ? " on" : "") + '" data-action="journeycheck" data-key="' + key + '">' + (on ? "&#10003;" : "") + "</div>";
         h += '<div class="grow"><div class="t' + (on ? " done" : "") + '">' + esc(c) + "</div></div></div>";
       });
-      h += '<div class="sub" style="margin-top:8px">&#128161; ' + esc(j.note) + "</div>";
+      if (j.projects && j.projects.length) {
+        h += '<div class="tgroup">PROJECTS</div>';
+        j.projects.forEach(function (pj) { h += '<div class="item" style="padding:7px 4px"><div class="grow"><div class="d">&#9889; ' + esc(pj) + "</div></div></div>"; });
+      }
+      if (j.opportunities && j.opportunities.length) {
+        h += '<div class="tgroup">OPPORTUNITIES</div>';
+        j.opportunities.forEach(function (oj) { h += '<div class="item" style="padding:7px 4px"><div class="grow"><div class="d">&#9656; ' + esc(oj) + "</div></div></div>"; });
+      }
+      h += '<div class="sub" style="margin-top:8px">Note: ' + esc(j.note) + "</div>";
       h += "</div>";
     });
 
@@ -2593,7 +2603,7 @@
     h += '<div class="tgroup" style="margin-top:14px">POST · <span id="liCount">' + liFill(liTpl().body).length + " / 3000</span></div>";
     h += '<textarea class="lita" id="liPost" rows="10">' + esc(liFill(liTpl().body)) + '</textarea>';
     h += '<div class="row" style="margin-top:8px">';
-    h += '<button class="btn primary" data-action="lipost">⚡ 1-click Post to LinkedIn</button>';
+    h += '<button class="btn primary" data-action="lipost"> 1-click Post to LinkedIn</button>';
     h += '<button class="btn small ghost" data-action="licopy">Copy</button>';
     h += '<button class="btn small ghost" data-action="liopen">LinkedIn kholo (paste-ready)</button></div>';
     var tdl = liTokenDaysLeft();
@@ -2756,7 +2766,7 @@
 
     /* Data health */
     h += '<div class="card"><div class="card-title"><h2>Data health</h2><span class="tag">backup + validation</span></div>';
-    h += '<div class="sub">Last backup: <b>' + esc(state.lastBackup || "kabhi nahi 😬") + "</b> &#183; har ~7 din mein backup lo (bell yaad dilati hai). Migration-safe: export kabhi bhi valid JSON hai.</div>";
+    h += '<div class="sub">Last backup: <b>' + esc(state.lastBackup || "kabhi nahi ") + "</b> &#183; har ~7 din mein backup lo (bell yaad dilati hai). Migration-safe: export kabhi bhi valid JSON hai.</div>";
     h += '<div class="row" style="margin-top:8px"><button class="btn small primary" data-action="validatedata">Validate data</button>';
     h += '<button class="btn small ghost" data-action="export">Export backup</button></div></div>';
 
@@ -2764,7 +2774,7 @@
     h += '<div class="card"><div class="card-title"><h2>Calendar export</h2><span class="tag">.ics + Google</span></div>';
     h += '<div class="sub">Saare upcoming deadlines, exams aur live contests — ek click mein phone/laptop calendar mein (30 min reminders ke saath).</div>';
     h += '<div class="row" style="margin-top:10px">';
-    h += '<button class="btn primary" data-action="icsdl">📅 Download .ics file</button>';
+    h += '<button class="btn primary" data-action="icsdl"> Download .ics file</button>';
     h += '<button class="btn ghost" data-action="gcalall">Google Calendar — next deadline</button></div>';
     h += '<div class="sub" style="margin-top:8px">.ics file: Google/Apple/Outlook sab mein import hoti hai. Phone mein: file kholo → calendar choose → done.</div>';
     h += "</div>";
@@ -3485,7 +3495,7 @@
     h += '<div class="card"><div class="card-title"><h2>Mock Interview Simulator</h2><span class="tag">45 min · timed · report</span></div>';
     if (!state.mock) {
       h += '<div class="sub">Real interview jaisa pressure: intro + 2 random DSA problems + 3 rapid-fire CS/AI questions + self-eval report. Week mein 1-2 mocks = interview fear khatam.</div>';
-      h += '<div class="row" style="margin-top:10px"><button class="btn primary" data-action="mocknew">🎙️ Mock shuru karo (45 min)</button></div>';
+      h += '<div class="row" style="margin-top:10px"><button class="btn primary" data-action="mocknew"> Mock shuru karo (45 min)</button></div>';
       if ((state.mockHistory || []).length) {
         h += '<div class="tgroup">PAST MOCKS · progress</div>';
         state.mockHistory.slice(0, 5).forEach(function (mh) {
@@ -3498,7 +3508,7 @@
       h += '<div class="tgroup">ROUND 1 · INTRO (5 min) — awaaz mein bolo!</div>';
       h += '<div class="sub">Apna intro + best project ka 60-sec story bolo (khud ke saamne aloud). Phir rate karo.</div>';
       h += '<div class="row">';
-      [["got", "Accha gaya ✓"], ["partial", "Theek-thak"], ["miss", "Rat gaya ✗"]].forEach(function (r6) {
+      [["got", "Accha gaya "], ["partial", "Theek-thak"], ["miss", "Rat gaya "]].forEach(function (r6) {
         h += '<button class="btn small ' + (mk.rated.i === r6[0] ? "primary" : "ghost") + '" data-action="mockrate" data-s="i" data-r="' + r6[0] + '">' + r6[1] + "</button>";
       });
       h += "</div>";
@@ -3507,7 +3517,7 @@
         h += '<div class="item"><div class="grow"><div class="m">PROBLEM ' + (ix + 1) + " · " + esc(p2.step) + "</div>";
         h += '<div class="t">' + esc(p2.t) + (p2.d ? ' <span class="diff diff-' + esc(p2.d) + '">' + esc(p2.d) + "</span>" : "") + "</div></div></div>";
         h += '<div class="row" style="margin-bottom:8px">';
-        [["got", "Solve ✓"], ["partial", "Approach mili"], ["miss", "Nahi hua"]].forEach(function (r7) {
+        [["got", "Solve "], ["partial", "Approach mili"], ["miss", "Nahi hua"]].forEach(function (r7) {
           h += '<button class="btn small ' + (mk.rated["d" + ix] === r7[0] ? "primary" : "ghost") + '" data-action="mockrate" data-s="d' + ix + '" data-r="' + r7[0] + '">' + r7[1] + "</button>";
         });
         h += "</div>";
@@ -3518,13 +3528,13 @@
         if (!c2) return;
         h += '<div class="item"><div class="grow"><div class="m">Q' + (ix + 1) + " · " + esc(c2.d) + "</div><div class=\"t\">" + esc(c2.q) + "</div></div></div>";
         h += '<div class="row" style="margin-bottom:8px">';
-        [["got", "Aata ✓"], ["partial", "Adhoora"], ["miss", "Nahi aata"]].forEach(function (r8) {
+        [["got", "Aata "], ["partial", "Adhoora"], ["miss", "Nahi aata"]].forEach(function (r8) {
           h += '<button class="btn small ' + (mk.rated["q" + ix] === r8[0] ? "primary" : "ghost") + '" data-action="mockrate" data-s="q' + ix + '" data-r="' + r8[0] + '">' + r8[1] + "</button>";
         });
         h += "</div>";
       });
       h += '<div class="row" style="margin-top:10px">';
-      h += '<button class="btn primary" data-action="mockend">Finish → report 📊</button>';
+      h += '<button class="btn primary" data-action="mockend">Finish → report </button>';
       h += '<button class="btn ghost" data-action="mockreset">Cancel</button></div>';
     }
     h += "</div>";
@@ -3731,7 +3741,7 @@
       h += '<span class="badge ' + (p[1] >= 70 ? "green" : p[1] >= 40 ? "amber" : "red") + '">' + p[1] + "%</span></div>";
     });
     h += '<div class="sub" style="margin-top:8px">Formula: DSA 30% · AI Path 15% · CS Core 15% · Projects 15% · Resume 15% · Applications 10%.</div>';
-    h += '<div class="row" style="margin-top:8px"><button class="btn small primary" data-action="progcard">🖼️ Progress card banao (PNG download)</button></div>';
+    h += '<div class="row" style="margin-top:8px"><button class="btn small primary" data-action="progcard"> Progress card banao (PNG download)</button></div>';
     h += "</div>";
     h += '<div class="vgrid">';
     (DATA.badges || []).forEach(function (b) {
@@ -3889,18 +3899,25 @@
     checklists: renderChecklists, settings: renderSettings, profile: renderProfile, research: renderResearch, copilot: renderCopilot, journey: renderJourney
   };
   var NAV_TREE = [
-    { icon: "&#9679;", label: "Home", href: "#/home", key: "home" },
-    { icon: "&#9678;", label: "My Journey", href: "#/journey", key: "journey" },
-    { icon: "&#10022;", label: "Copilot", href: "#/copilot", key: "copilot" },
-    { group: "LEARN &#8734;" },
-    { icon: "&#9783;", label: "DSA", href: "#/sheet", key: "sheet" },
-    { icon: "&#8734;", label: "Learn", href: "#/aipath", key: "aipath" },
-    { group: "BUILD &#8734;" },
-    { icon: "&#9889;", label: "Projects", href: "#/projects", key: "projects" },
-    { group: "GET HIRED &#8734;" },
-    { icon: "&#9656;", label: "Get Hired", href: "#/apply", key: "apply" },
-    { group: "GROW &#8734;" },
-    { icon: "&#8635;", label: "Progress", href: "#/review", key: "review" },
+    { group: "OVERVIEW" },
+    { icon: "&#9679;", label: "Command Center", href: "#/home", key: "home" },
+    { icon: "&#9678;", label: "Career Timeline", href: "#/journey", key: "journey" },
+    { icon: "&#9670;", label: "Milestones", href: "#/apex", key: "apex" },
+    { group: "LEARNING" },
+    { icon: "&#8734;", label: "Learning Studio", href: "#/aipath", key: "aipath" },
+    { icon: "&#9783;", label: "DSA Lab", href: "#/sheet", key: "sheet" },
+    { icon: "&#9638;", label: "CS Fundamentals", href: "#/cscore", key: "cscore" },
+    { group: "BUILD" },
+    { icon: "&#9889;", label: "Project Studio", href: "#/projects", key: "projects" },
+    { icon: "&#9878;", label: "Research Lab", href: "#/research", key: "research" },
+    { group: "OPPORTUNITIES" },
+    { icon: "&#9733;", label: "Open Source & GSoC", href: "#/opensource", key: "opensource" },
+    { icon: "&#9656;", label: "Opportunities", href: "#/apply", key: "apply" },
+    { icon: "&#9635;", label: "Applications", href: "#/tracker", key: "tracker" },
+    { icon: "&#9998;", label: "Interviews", href: "#/interviewkit", key: "interviewkit" },
+    { group: "INTELLIGENCE" },
+    { icon: "&#8635;", label: "Career Readiness", href: "#/review", key: "review" },
+    { icon: "&#10022;", label: "AI Mentor", href: "#/copilot", key: "copilot" },
     { icon: "&#9881;", label: "Settings", href: "#/settings", key: "settings" }
   ];
   var navOpen = {};
@@ -3910,13 +3927,13 @@
     var alerts = navAlerts();
     var dot = function (key) { return alerts[key] ? '<span class="nav-dot" title="' + esc(alerts[key]) + '"></span>' : ""; };
     var ICO = {
-      "Home": ["#0F766E", "#E3EBF6"], "Learn": ["#0F766E", "#E3EBF6"],
-      "Build": ["#059669", "#E9F1EC"], "Career": ["#0F766E", "#F6EAE0"],
-      "Events": ["#0B5F58", "#DCE6F3"], "Plan": ["#6B7280", "#EDF5F3"],
+      "Home": ["#2563EB", "#E3EBF6"], "Learn": ["#2563EB", "#E3EBF6"],
+      "Build": ["#059669", "#E9F1EC"], "Career": ["#2563EB", "#F6EAE0"],
+      "Events": ["#1D4ED8", "#DCE6F3"], "Plan": ["#6B7280", "#EFF4FF"],
       "Me": ["#DC2626", "#F6E4E4"]
     };
     function ico(label, glyph) {
-      var c = ICO[label] || ["#6B7280", "#EDF5F3"];
+      var c = ICO[label] || ["#6B7280", "#EFF4FF"];
       return '<i class="side-ico" style="background:' + c[1] + ";color:" + c[0] + '">' + glyph + "</i>";
     }
     var h = "";
@@ -4029,7 +4046,7 @@
         act: ((document.getElementById("stAct") || {}).value || "").trim(),
         res: ((document.getElementById("stRes") || {}).value || "").trim()
       });
-      save(); renderInterviewKit(); toast("STAR story added ✓");
+      save(); renderInterviewKit(); toast("STAR story added ");
     } else if (a === "delstar") {
       state.starStories.splice(+t.getAttribute("data-i"), 1); save(); renderInterviewKit();
     } else if (a === "addresume") {
@@ -4041,12 +4058,12 @@
         notes: ((document.getElementById("rsNotes") || {}).value || "").trim(),
         date: todayKey()
       });
-      save(); renderPrep(); toast("Resume version added ✓");
+      save(); renderPrep(); toast("Resume version added ");
     } else if (a === "delresume") {
       state.resumes.splice(+t.getAttribute("data-i"), 1); save(); renderPrep();
     } else if (a === "setphase") {
       state.journey.phase = t.getAttribute("data-p");
-      save(); renderJourney(); toast("Phase set: " + t.getAttribute("data-p") + " ✓");
+      save(); renderJourney(); toast("Phase set: " + t.getAttribute("data-p") + " ");
     } else if (a === "journeycheck") {
       var jk = t.getAttribute("data-key");
       if (!state.journey.checks) state.journey.checks = {};
@@ -4068,7 +4085,7 @@
         notes: ((document.getElementById("ppNotes") || {}).value || "").trim(),
         status: "To Read"
       });
-      save(); renderResearch(); toast("Paper added ✓ — notes zaroor likhna");
+      save(); renderResearch(); toast("Paper added  — notes zaroor likhna");
     } else if (a === "delpaper") {
       state.papers.splice(+t.getAttribute("data-i"), 1); save(); renderResearch();
     } else if (a === "paperstatus") {
@@ -4099,7 +4116,7 @@
         status: "To Connect",
         followup: ((document.getElementById("ctFollow") || {}).value || "").trim()
       });
-      save(); renderPpo(); toast("Contact added ✓");
+      save(); renderPpo(); toast("Contact added ");
     } else if (a === "delcontact") {
       state.contacts.splice(+t.getAttribute("data-i"), 1); save(); renderPpo();
     } else if (a === "contactcycle") {
@@ -4142,17 +4159,17 @@
       for (var ps9 = 0; ps9 < 5; ps9++) {
         if (!state.appPrep[pcv]["s" + ps9]) { state.appPrep[pcv]["s" + ps9] = true; break; }
       }
-      save(); renderPrep(); toast("Prep step done ✓");
+      save(); renderPrep(); toast("Prep step done ");
     } else if (a === "validatedata") {
       var nP = Object.keys((state.dsa || {}).probs || {}).length, nR = Object.keys(state.rev || {}).length;
       var okAll = !!state.daily && Array.isArray(state.apps) && !!state.gpa && !!state.semProj && !!state.dsa;
-      toast(okAll ? "Data valid ✓ — " + nP + " problems · " + nR + " revisions · " + (state.contacts || []).length + " contacts" : "Data shape issue — backup se restore karo!");
+      toast(okAll ? "Data valid  — " + nP + " problems · " + nR + " revisions · " + (state.contacts || []).length + " contacts" : "Data shape issue — backup se restore karo!");
     } else if (a === "approveproj") {
       var psk = t.getAttribute("data-s");
       if (state.semProj && state.semProj[psk]) {
         state.semProj[psk].approved = !state.semProj[psk].approved;
         save(); renderRoadmap();
-        toast(state.semProj[psk].approved ? "Flagship approved ✅" : "Wapas proposal");
+        toast(state.semProj[psk].approved ? "Flagship approved " : "Wapas proposal");
       }
     } else if (a === "saveailayer") {
       state.aiLayer = {
@@ -4160,7 +4177,7 @@
         base: ((document.getElementById("aiBase") || {}).value || "").trim(),
         model: ((document.getElementById("aiModel") || {}).value || "").trim()
       };
-      save(); renderSettings(); toast("AI layer saved ✓");
+      save(); renderSettings(); toast("AI layer saved ");
     } else if (a === "askai") {
       var aq = ((document.getElementById("aiQ") || {}).value || "").trim();
       if (!aq) { toast("Kuch toh poocho"); return; }
@@ -4191,15 +4208,15 @@
         state.aiLayer.base = P.base;
         state.aiLayer.model = P.model;
         save(); renderSettings();
-        toast(pp + " preset set ✓ — apni key paste karo → Save → Test");
+        toast(pp + " preset set  — apni key paste karo → Save → Test");
       }
     } else if (a === "aitest") {
       if (!state.aiLayer || !state.aiLayer.key) { toast("Pehle key paste + Save karo"); return; }
       askAI("ping — sirf 'ok' likho", function (ans) {
         var good = ans && ans.indexOf("API:") !== 0 && ans.indexOf("Network") !== 0;
-        state.aiLast = (good ? "✅ Key SAHI hai — test response: " : "❌ Problem: ") + ans;
+        state.aiLast = (good ? " Key SAHI hai — test response: " : " Problem: ") + ans;
         save(); renderSettings();
-        toast(good ? "Key working ✓" : "Key issue — reason neeche dikha");
+        toast(good ? "Key working " : "Key issue — reason neeche dikha");
       });
     } else if (a === "dsaexport") {
       try {
@@ -4215,7 +4232,7 @@
         link.href = url; link.download = "aevum-dsa-progress-" + todayKey() + ".json";
         document.body.appendChild(link); link.click();
         setTimeout(function () { URL.revokeObjectURL(url); if (link.remove) link.remove(); }, 500);
-        toast("DSA progress exported ✓ — safe backup");
+        toast("DSA progress exported  — safe backup");
       } catch (e) { toast("Export fail: " + (e && e.message ? e.message : "try again")); }
     } else if (a === "dsax") {
       var dx = t.getAttribute("data-id");
@@ -4251,7 +4268,7 @@
       ntk = ntk.trim();
       if (!ntk) { toast("Pehle task likho"); return; }
       rec = dayRec(k); rec.custom.push({ text: ntk, done: false });
-      save(); renderHome(); toast("Task added ✓");
+      save(); renderHome(); toast("Task added ");
     } else if (a === "ctask") {
       rec = dayRec(k);
       var cix = +t.getAttribute("data-i");
@@ -4281,7 +4298,7 @@
       var picks2 = nextProblems(2).map(function (x) { return { id: x.id, t: x.p.t, step: x.sname, d: x.p.d }; });
       var cards2 = flashIds("all").slice(0, 3);
       state.mock = { at: todayKey(), picks: picks2, cards: cards2, rated: {} };
-      save(); renderPrep(); toast("Mock shuru! 45 min — all the best 🎙️");
+      save(); renderPrep(); toast("Mock shuru! 45 min — all the best ");
     } else if (a === "mockrate") {
       if (state.mock) { state.mock.rated[t.getAttribute("data-s")] = t.getAttribute("data-r"); save(); renderPrep(); }
     } else if (a === "mockend") {
@@ -4299,7 +4316,7 @@
       if (!state.mockHistory) state.mockHistory = [];
       state.mockHistory.unshift({ date: todayKey(), score: score6, weak: weak6.map(function (w) { return nm6[w] || w; }).join(", ") });
       state.mock = null; save(); renderPrep();
-      toast("Mock done! Score: " + score6 + "% — report upar hai 📊");
+      toast("Mock done! Score: " + score6 + "% — report upar hai ");
     } else if (a === "mockreset") {
       state.mock = null; save(); renderPrep();
     } else if (a === "progcard") {
@@ -4524,7 +4541,7 @@
       }
     } else if (a === "lisave") {
       var stp = document.getElementById("liTpl");
-      if (stp) { liTpl().body = stp.value; save(); toast("Format saved ✓"); }
+      if (stp) { liTpl().body = stp.value; save(); toast("Format saved "); }
     } else if (a === "ligen") {
       var stp2 = document.getElementById("liTpl"), lpo = document.getElementById("liPost");
       if (stp2 && lpo) {
@@ -4556,7 +4573,7 @@
       if (lk) {
         state.li.key = (lk.value || "").trim();
         state.li.setup.key = !!state.li.key;
-        save(); renderContent(); toast("Key saved ✓");
+        save(); renderContent(); toast("Key saved ");
       }
     } else if (a === "litest") {
       if (!state.li.key) { toast("Pehle key save karo"); return; }
@@ -4566,7 +4583,7 @@
       }).then(function (res) {
         if (res.j.ok) {
           state.li.setup.env = true; save(); renderContent();
-          toast("Connection OK ✓ " + (res.j.tokenOk ? "— token bhi set hai, ab post ready!" : "— par LINKEDIN_TOKEN env missing"));
+          toast("Connection OK  " + (res.j.tokenOk ? "— token bhi set hai, ab post ready!" : "— par LINKEDIN_TOKEN env missing"));
         } else {
           toast("Fail: " + (res.j.error || res.s) + " — setup steps check karo");
         }
@@ -4576,10 +4593,10 @@
       if (state.freezes[fk]) delete state.freezes[fk];
       else state.freezes[fk] = true;
       save(); renderHome();
-      toast(state.freezes[fk] ? "Rest day ON — streak safe 😴 (healthy breaks research-backed hain)" : "Freeze hataya");
+      toast(state.freezes[fk] ? "Rest day ON — streak safe  (healthy breaks research-backed hain)" : "Freeze hataya");
     } else if (a === "sprintpick") {
       var pick = sprintPick();
-      if (!pick) { toast("Saare problems solve ho gaye — kya baat hai! 🎉"); return; }
+      if (!pick) { toast("Saare problems solve ho gaye — kya baat hai! "); return; }
       state.sprint.cur = pick.id;
       sprintSecs = 15 * 60;
       if (sprintTick) { clearInterval(sprintTick); sprintTick = null; }
@@ -4615,7 +4632,7 @@
           var spInf = sprintProblem(cid);
           scheduleRev("p:" + cid, "Problem: " + ((spInf && spInf.p) ? spInf.p.t : cid));
         }
-        toast("Shabaash! Sheet mein tick + revision scheduled ✓");
+        toast("Shabaash! Sheet mein tick + revision scheduled ");
       } else {
         state.sprint.miss = (state.sprint.miss || 0) + 1;
         toast("Koi nahi — kal phir try karna. Pattern dobara dekho.");
@@ -4682,7 +4699,7 @@
         link.href = url; link.download = "aevum-calendar.ics";
         document.body.appendChild(link); link.click();
         setTimeout(function () { URL.revokeObjectURL(url); if (link.remove) link.remove(); }, 500);
-        toast("Calendar file ready — phone/calendar app mein import karo 📅");
+        toast("Calendar file ready — phone/calendar app mein import karo ");
       } catch (e) { toast("Download fail: " + (e && e.message ? e.message : "try again")); }
     } else if (a === "gcalall") {
       var dl3 = nextDeadline();
@@ -4706,7 +4723,7 @@
       var srec = dayRec(todayKey());
       srec.auto.sunday = true;
       save(); route();
-      toast("Sunday ritual done ✓ — bell se alert hat gaya!");
+      toast("Sunday ritual done  — bell se alert hat gaya!");
     } else if (a === "switchacct") {
       switchAccount(t.getAttribute("data-id"));
     } else if (a === "newacct") {
@@ -4721,7 +4738,7 @@
       if (!state.appearance) state.appearance = {};
       state.appearance.theme = state.appearance.theme === "dark" ? "light" : "dark";
       applyAppearance(); closeMenus(); save(); route();
-      toast(state.appearance.theme === "dark" ? "Dark mode on 🌙" : "Light mode on ☀️");
+      toast(state.appearance.theme === "dark" ? "Dark mode on " : "Light mode on ");
     } else if (a === "settheme") {
       if (!state.appearance) state.appearance = {};
       state.appearance.theme = t.getAttribute("data-t");
@@ -4752,7 +4769,7 @@
       p2.linkedin = ((document.getElementById("pfLi") || {}).value || "").trim();
       p2.bio = ((document.getElementById("pfBio") || {}).value || "").trim();
       state.profile = p2;
-      save(); renderChrome(); renderProfile(); toast("Profile saved ✓");
+      save(); renderChrome(); renderProfile(); toast("Profile saved ");
     } else if (a === "export") {
       state.lastBackup = todayKey();
       save();
@@ -4832,7 +4849,7 @@
     }
     if (t && t.getAttribute && t.getAttribute("data-intervals") === "1") {
       var pints = t.value.split(",").map(function (x) { return parseInt(x, 10); }).filter(function (x) { return x > 0 && x < 365; });
-      if (pints.length >= 3) { state.dsa.revIntervals = pints; REV_GAPS = pints; save(); toast("Revision intervals: " + pints.join(" / ") + " din ✓"); }
+      if (pints.length >= 3) { state.dsa.revIntervals = pints; REV_GAPS = pints; save(); toast("Revision intervals: " + pints.join(" / ") + " din "); }
       return;
     }
     if (t && t.getAttribute && t.getAttribute("data-path")) {
@@ -4861,7 +4878,7 @@
               if (!state.contacts) state.contacts = [];
               save();
               var nP2 = Object.keys(state.dsa.probs || {}).length;
-              toast("Backup restored ✓ — " + nP2 + " problems · " + Object.keys(state.daily || {}).length + " days · " + (state.contacts.length) + " contacts");
+              toast("Backup restored  — " + nP2 + " problems · " + Object.keys(state.daily || {}).length + " days · " + (state.contacts.length) + " contacts");
               route();
             } else toast("File sahi nahi");
           } catch (e) { toast("File sahi nahi"); }

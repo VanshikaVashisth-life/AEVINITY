@@ -1411,71 +1411,98 @@ const DATA = {
     { name: "Devfolio", url: "https://devfolio.co" }
   ]
 };
-/* ===== AEVUM v3 spine — HER real roadmap (4th sem -> 8th sem). Editable journey data. ===== */
+/* ===== AEVUM v4 — the career roadmap: 1 Jan 2027 -> 31 May 2029 (spec Stage 4) ===== */
 DATA.journey = [
   {
-    id: "s4", phase: "4th semester", now: true,
-    goal: "DSA aur development ki strong foundation",
-    priority: ["DSA (Striver — arrays se shuru)", "C++ aur STL", "HTML, CSS, JavaScript", "Git/GitHub", "Hackathon exposure", "CGPA 8+ maintain"],
-    dsa: ["Arrays: traversal, min/max, reversal, prefix sums, two pointers intro", "Binary search + lower/upper bound", "Strings: frequency, palindrome, substrings", "Linked lists: insert/delete, reversal, slow-fast pointers", "Recursion basics: base case, call stack", "Stacks & queues", "Sliding window / two pointers (jitna comfortable ho)"],
-    dev: ["HTML: structure, forms, semantic tags", "CSS: box model, flexbox, grid, responsive", "JS: DOM, events, fetch/APIs intro", "Git: clone, commit, push, branch, PR, README"],
-    extras: ["Ek beginner hackathon — jeetna nahi, process samajhna", "OSS preparation: repo/issue/branch/PR samajhna"],
-    checkpoints: ["Arrays + foundational DSA covered", "C++ STL mein comfort", "HTML/CSS/JS basics", "GitHub profile setup", "Ek mini project (expense/habit/study tracker)", "Hackathon exposure", "CGPA maintained"],
-    note: "Sheet switch mat karna — ek resource enough hai. 1-2 questions/day."
+    id: "p1", phase: "Semester 4", when: "Jan – May 2027",
+    focus: "Engineering foundations · DSA · GSoC · ML foundations",
+    goal: "Strong engineering base: DSA sequence shuru, Python/C++ depth, web+backend basics, ML foundations, GSoC track",
+    priority: ["Python (OOP, testing, SOLID)", "C++ STL", "DSA — Striver A2Z sequence", "CS foundations", "Mathematics for ML", "ML foundations", "Web + FastAPI + PostgreSQL", "GSoC 2027 track (Vacanza Holidays)"],
+    dsa: ["A2Z sequence: arrays → sorting → binary search → strings → hashing → two pointers → sliding window → recursion → backtracking → linked lists → stacks/queues → trees → BST → heaps → greedy → graphs → DP → tries → advanced patterns", "Har problem pe: attempt date, independent/hint/editorial, complexity, mistakes, pattern, revision, reattempt"],
+    dev: ["Python: OOP, file handling, exceptions, iterators/generators, decorators, type hints, logging, pytest, packaging", "C++: STL (vector, map, set, stack, queue, priority_queue), comparators, pointers, memory basics", "Git workflows, Linux, debugging, clean code, docs, basic APIs", "HTML/CSS/JS + React fundamentals, REST, FastAPI, PostgreSQL, auth basics"],
+    extras: ["CS: OOP, DBMS+SQL, normalization, indexing, transactions, ACID, OS, processes/threads, scheduling, sync, deadlocks, memory, CN (OSI/TCP-IP, HTTP/S, DNS, TCP/UDP)", "Math for ML: linear algebra, matrices, eigen/SVD, calculus, gradients, probability, Bayes, statistics, hypothesis testing, optimization", "ML: numpy, pandas, viz, cleaning, EDA, feature engineering, regression, classification, trees, forests, SVM, KNN, NB, k-means, DBSCAN, PCA, ensembles, CV, tuning, evaluation", "GSoC: process samjho, org discovery/evaluation, contribution guidelines, docs/testing/bugfix PRs, proposal writing"],
+    projects: ["Mini project (web) — foundations apply karo"],
+    opportunities: ["GSoC 2027 — organization discovery (Vacanza Holidays explore)", "College hackathon exposure"],
+    checkpoints: ["DSA: 100+ problems with independent-solve evidence", "Python OOP: bina tutorial ke ek OO application", "Ek deployed web mini project", "GitHub profile + quality README", "CS fundamentals ke short notes (OOP/DBMS/OS/CN)", "ML: ek EDA notebook + baseline models", "GSoC: pehla genuine contribution attempt"],
+    note: "January 2027 se shuru. Abhi (Dec 2026) — pehle 3rd sem exams do. Ye direction hai, deadline nahi."
   },
   {
-    id: "s4b", phase: "4th sem break", goal: "React + pehla frontend project + first OSS attempt",
-    priority: ["React basics (components, props, state, forms, routing)", "Frontend project (React)", "DSA continue 1.5-2 hrs/day", "First open-source attempt"],
-    dsa: ["Puraane arrays/binary search revise", "Linked list, stack/queue, recursion continue"],
-    dev: ["React: components, props, state, events, forms, basic routing, API data", "Apne mini project ko React mein upgrade"],
-    extras: ["OSS: beginner-friendly project dhundo, README/CONTRIBUTING padho, small fix ya docs PR try karo"],
-    checkpoints: ["React basics aate hain", "Ek React project working", "Pehla PR attempt (merge hona zaroori nahi)"],
-    note: "Break ~6 hrs/day — focused progress. PR fail ho toh bhi learning waste nahi."
+    id: "p2", phase: "Summer", when: "Jun – Jul 2027",
+    focus: "Open source · internships · backend · practical ML",
+    goal: "Deployable engineering product + open-source consistency + internship applications",
+    priority: ["GSoC (agar select) / OSS continue", "Practical ML implementation", "FastAPI + PostgreSQL + deployment", "Internship applications", "Portfolio"],
+    dsa: ["Consistent practice + revision of weak topics"],
+    dev: ["Backend architecture, FastAPI, PostgreSQL, auth, deployment", "Testing + documentation discipline"],
+    extras: ["PeerPrep build — collaborative learning platform: validated problem statement, users, requirements, architecture, DB, backend, frontend, testing, deployment, documentation", "Internship applications — SDE + ML roles"],
+    projects: ["PeerPrep (full-stack, deployable, engineering product — college submission nahi)"],
+    opportunities: ["Summer internships", "OSS programs continue"],
+    checkpoints: ["PeerPrep deployed with docs", "OSS: merged/meaningful PRs tracked", "Internship applications active"],
+    note: "Project ko engineering product ki tarah treat karo — evidence matters."
   },
   {
-    id: "s5", phase: "5th semester", goal: "Intermediate DSA + full-stack + CS fundamentals + early applications",
-    priority: ["DSA", "Full-stack development", "Core CS", "Internship/program applications", "Hackathons + open source"],
-    dsa: ["Trees: binary trees, BST, traversals", "Heaps", "Backtracking", "Greedy", "Graph basics", "Revision of old topics (weekly)"],
-    dev: ["Frontend: HTML/CSS/JS/React", "Backend: Python + FastAPI (ya Flask/Django — ek stack)", "Database: PostgreSQL ya MySQL — ek choose", "REST APIs, JSON, auth basics, deployment basics"],
-    extras: ["Flagship project: Placement Prep Tracker (login, DSA tracker, application tracker, notes, dashboard, DB, deploy)", "Core CS: OOP, DBMS, SQL, OS, CN — interview-oriented", "1-2 hackathons (relevant hi)", "OSS: good first issues, PR workflow", "Applications start karo — 'perfect ho jaungi' wali thinking mat rakho"],
-    checkpoints: ["Intermediate DSA topics covered", "React + Python backend working knowledge", "Full-stack project complete/in-progress", "OOP/DBMS/SQL foundation", "Hackathon participation", "OSS attempt", "Applications start"],
-    note: "Project stages mein banao: frontend → API → DB → auth → testing → README/deploy."
+    id: "p3", phase: "Semester 5", when: "Aug – Dec 2027",
+    focus: "Classical ML depth · software engineering · CS fundamentals · research start",
+    goal: "Applied ML + maintainable software + defensible research question",
+    priority: ["ML depth (regression/classification/ensembles)", "SWE (SOLID, patterns, API architecture, DB optimization)", "CS interview prep (DBMS/OS/CN/SQL)", "Data engineering basics", "Research: literature → gap → experiments"],
+    dsa: ["Trees, graphs, DP patterns + mixed practice"],
+    dev: ["Advanced OOP, SOLID, design patterns, API architecture, DB optimization, testing, maintainable architecture", "Data pipelines, ingestion, validation, ETL, storage, workflow automation"],
+    extras: ["CS: advanced DBMS, OS interview prep, CN, SQL problem-solving, basic LLD", "Research: literature review, defensible gap, experimental design, baselines reproduce, controlled experiments"],
+    projects: ["PlagScan-Lite — document similarity & analysis (real evaluation; similarity ≠ plagiarism detection)"],
+    opportunities: ["Winter internships / research internships", "OSS programs (LFX etc.)"],
+    checkpoints: ["ML pipeline project with honest evaluation", "SWE: design patterns applied in code", "Research: gap documented + baseline reproduced", "CS notes interview-ready (first pass)"],
+    note: "Research mein kabhi results/dataset/novelty fabricate nahi."
   },
   {
-    id: "s5b", phase: "5th sem break", goal: "Project polish + OSS consistency + applications",
-    priority: ["Full-stack project complete (bugs, README, screenshots, deploy)", "DSA revision (weak topics)", "OSS consistency", "Applications continue"],
-    dsa: ["Arrays, binary search, linked list, trees, stack/queue, weak topics revise"],
-    dev: ["Project polish + documentation"],
-    extras: ["Internships/mentorship programs ke deadlines check karo", "Agar internship milti hai — priority dena reasonable"],
-    checkpoints: ["Project deployed + documented", "Revision first pass done", "Applications active"],
-    note: "Internship na mile toh bhi break waste nahi — project + skills stronger."
+    id: "p4", phase: "Semester 6", when: "Jan – May 2028",
+    focus: "Deep Learning · PyTorch · Computer Vision · research implementation",
+    goal: "DL+CV specialization with real research work (cattle facial recognition / lightweight ViT direction)",
+    priority: ["Deep learning (CNNs, RNNs, attention, transformers)", "PyTorch (tensors, dataloaders, training loops, checkpoints, GPU)", "Computer Vision (classification, detection, segmentation, transfer learning, ViT/MobileViT, compression, edge)", "Research implementation", "EcoRoute project"],
+    dsa: ["Graphs/DP advanced + timed practice"],
+    dev: ["Experiment tracking, reproducibility, model evaluation"],
+    extras: ["Research: literature, dataset, preparation, baselines, methodology, experiments, evaluation, ablation, limitations, reproducibility, paper writing"],
+    projects: ["EcoRoute — routing & optimization", "Research implementation (cattle facial recognition)"],
+    opportunities: ["Research internships", "Summer internship applications (early)"],
+    checkpoints: ["PyTorch: ek trained model with tracked experiments", "CV: transfer-learning project with metrics", "Research: experiments run + documented (honest numbers)", "EcoRoute working + evaluated"],
+    note: "Evidence-based: 'course dekh liya' ≠ 'aata hai'."
   },
   {
-    id: "s6", phase: "6th semester", goal: "AI/ML foundation + DSA depth + internship & placement prep",
-    priority: ["DSA + revision", "AI/ML fundamentals", "Internship applications", "Core CS", "Projects"],
-    dsa: ["Graphs: BFS/DFS, common patterns", "DP basics: recursion → memoization → tabulation", "Backtracking + greedy revision", "Mixed timed practice (2-3 questions)"],
-    dev: ["ML Step 1: NumPy, Pandas, Matplotlib — data cleaning, EDA", "ML Step 2: maths intuition (vectors, stats, probability, derivatives)", "ML Step 3: ML fundamentals (train/test, overfitting, metrics)", "ML Step 4: scikit-learn (train, evaluate, tune)", "ML Step 5: project (spam classifier / churn / recommendation / student performance)"],
-    extras: ["Applications regular process: SDE + Python/backend + data/ML roles", "OSS programs: GSoC, Outreachy — official timelines verify karo", "Hackathons selectively — relevant only", "Resume ka solid draft"],
-    checkpoints: ["DSA major topics first pass", "Graphs + DP foundation", "Full-stack project ready", "Ek ML project complete", "Core CS first pass", "Internship applications active", "Resume draft ready"],
-    note: "ML genuinely pasand aaye toh depth; nahi toh SDE path — dono sahi hain."
+    id: "p5", phase: "Summer", when: "Jun – Jul 2028",
+    focus: "Industry & research experience",
+    goal: "Internship ya research implementation + production engineering skills",
+    priority: ["SWE / AI-ML / research internship", "Research implementation continue", "Docker, CI/CD, cloud, monitoring, logging, testing, performance"],
+    dsa: ["Interview-level revision shuru"],
+    dev: ["Deployment & observability discipline"],
+    extras: ["Agar internship milti hai — schedule ko actual work ke around adapt karo, impossible parallel workload mat banao"],
+    projects: ["Internship project / research deployment"],
+    opportunities: ["Internships (SWE, AI/ML, research)", "OSS contributions continue"],
+    checkpoints: ["Internship/research experience documented", "Production-grade practices applied", "Resume updated with real evidence"],
+    note: "Real experience > certificate collection."
   },
   {
-    id: "s7", phase: "7th semester", goal: "PLACEMENTS — interviews + applications",
-    priority: ["DSA revision mode (1-2 mixed/day, timed)", "Interview prep (tech + HR + projects)", "On-campus + off-campus applications", "Resume iterations"],
-    dsa: ["Mixed revision: arrays, strings, binary search, LL, stack/queue, trees, graphs, DP, greedy, heaps", "Previously failed questions dobara", "Timed practice"],
-    dev: ["Project explanation practice (kyun banaya, contribution, stack choice, challenges, limitations)", "OA practice: timed coding + aptitude + SQL"],
-    extras: ["HR/behavioral: intro, conflict, failure, teamwork — genuine answers", "On-campus: placement cell rules samjho (offer policy!)", "Off-campus: career pages, LinkedIn, alumni referrals", "Selective hackathons/OSS — ab selection matters"],
-    checkpoints: ["Multiple applications", "OA/interview experience", "Stronger resume (feedback se)", "Offer — ya process continues"],
-    note: "Offer na milna capability proof nahi — market/timing bhi matter karta hai."
+    id: "p6", phase: "Semester 7", when: "Aug – Dec 2028",
+    focus: "GenAI · LLMs · Agentic AI · system design · placements",
+    goal: "GenAI/Agentic depth + system design + placement season shuru",
+    priority: ["GenAI (NLP, embeddings, transformers, LLMs, RAG, fine-tuning, evaluation, guardrails)", "Agentic AI (tools, planning, memory, orchestration, multi-agent, MCP, HITL)", "System design (HLD + LLD)", "Placement preparation"],
+    dsa: ["Revision mode + timed assessments"],
+    dev: ["InfraWatch — intelligent infrastructure monitoring (real engineering + evaluation + deployment — LLM wrapper nahi)"],
+    extras: ["Placement: DSA revision, CS, SQL, OOP, LLD/HLD, coding interviews, tech communication, resume, mocks"],
+    projects: ["InfraWatch (engineering depth + deployment + evaluation)"],
+    opportunities: ["On-campus placements begin", "Off-campus SDE + AI/ML roles"],
+    checkpoints: ["RAG/LLM app built with evaluation", "Agent workflow with guardrails (approval-gated)", "System design: 5+ designs explained", "Resume + mocks started"],
+    note: "AI feature sirf label ke liye mat lagao — technical justification chahiye."
   },
   {
-    id: "s8", phase: "8th semester", goal: "Offer joining prep YA continued search + final year project",
-    priority: ["Offer letter samjho (fixed/variable/benefits/bond)", "Joining documents", "Final-year project", "Role-relevant skill revision"],
-    dsa: ["Weak topics + role-relevant revision"],
-    dev: ["Professional communication + collaboration"],
-    extras: ["Agar offer nahi: resume review, rejection patterns, mocks, off-campus continue, seniors se guidance"],
-    checkpoints: ["Offer decision clear", "Final-year project done", "Joining ready ya next plan ready"],
-    note: "Sirf CTC mat dekho — role, location, learning, clauses sab dekho."
+    id: "p7", phase: "Semester 8", when: "Jan – May 2029",
+    focus: "Placement readiness · interviews · portfolio · graduation",
+    goal: "Offer + graduation portfolio",
+    priority: ["Placements + interviews", "Timed assessments + advanced DSA", "AI/ML interviews", "Adaptive Learning Engine (final project)", "Portfolio completion"],
+    dsa: ["Advanced problem solving + weak-topic elimination"],
+    dev: ["Adaptive Learning Engine — recommendations + evaluation + evidence of competence"],
+    extras: ["Behavioural interviews, resume refinement (SDE + AI/ML versions), research explanation, project explanation"],
+    projects: ["Adaptive Learning Engine (capstone)"],
+    opportunities: ["Full-time roles", "PPO conversions", "Research opportunities"],
+    checkpoints: ["SDE resume + AI/ML resume ready", "Portfolio website live", "GitHub profile quality-checked", "Research documentation complete", "OSS contributions verified", "Interview-ready across tracks"],
+    note: "Final deliverables: resume ×2, portfolio, quality repos, projects, research docs, verified OSS, interview readiness."
   }
 ];
 DATA.weekSchedule = {

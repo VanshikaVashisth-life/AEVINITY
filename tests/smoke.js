@@ -150,7 +150,7 @@ check('today gold ring marker', revHtml.includes('calcell') && code.includes('c2
 check('scale labels for levels', revHtml.includes('8+ pts/day'));
 check('premium copy (blue ramp)', revHtml.includes('Contribution journey') && revHtml.includes('gold ring'));
 const rcCss = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
-check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#99E2D9') && rcCss.includes('.calcell.l4{background:#134E4A'));
+check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#DBEAFE') && rcCss.includes('.calcell.l4{background:#16324C'));
 check('empty cells distinct', rcCss.includes('.calcell.l0{background:#EEF2F9'));
 check('hover pop on cells', rcCss.includes('.calcell:hover'));
 
@@ -166,7 +166,7 @@ check('marks-calc sems closed by default (0 auto-open)', openDetails === 0);
 check('semopen toggle wired', code.includes('gpaOpenSem === sio'));
 const rcCss2 = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
 check('frosted topbar', rcCss2.includes('backdrop-filter') && rcCss2.includes('.top{'));
-check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#134E4A'));
+check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#16324C'));
 
 // ---- 7d. sunday ritual tick clears bell ----
 st.daily = {};
@@ -425,8 +425,8 @@ check('no forced key anymore', !code.includes('Pehle Settings → Copilot AI lay
 // ---- 7t. simplified flat nav + quick links (discoverability) ----
 t.renderSideNav('home');
 const navHtml = els['sideNav'].innerHTML;
-check('nav is FLAT + only 8 items', !navHtml.includes('navtoggle') && (navHtml.match(/side-item/g) || []).length <= 9);
-check('nav clusters (Learn/Get Hired/Grow)', navHtml.includes('Get Hired') && navHtml.includes('Learn') && navHtml.includes('Progress'));
+check('nav follows spec groups (flat)', !navHtml.includes('navtoggle') && navHtml.includes('OVERVIEW') && navHtml.includes('INTELLIGENCE'));
+check('nav covers all spec sections', navHtml.includes('Learning Studio') && navHtml.includes('Project Studio') && navHtml.includes('Research Lab') && navHtml.includes('Career Readiness'));
 t.renderHome();
 check('home is minimal (no big hero/cards)', !els['page-home'].innerHTML.includes('lux-hero') && !els['page-home'].innerHTML.includes('scard') && els['page-home'].innerHTML.includes('focus-card'));
 
@@ -443,14 +443,14 @@ check('tabs cover all clusters', t.navChips('loop', 'sheet').includes('ctab') &&
 // ---- 7v. JOURNEY — the roadmap spine (from her real plan) ----
 t.renderJourney();
 const jh = els['page-journey'].innerHTML;
-check('journey page: phases 4th->8th', jh.includes('4th semester') && jh.includes('8th semester') && jh.includes('5th sem break'));
+check('journey: Jan2027->May2029 phases', jh.includes('Semester 4') && jh.includes('Semester 8') && jh.includes('Jan – May 2027') && jh.includes('Aug – Dec 2028'));
 check('phase selector + current goal', jh.includes('setphase') && jh.includes('goal'));
 check('checkpoints tickable', jh.includes('journeycheck') && jh.includes('CHECKPOINTS'));
 check('weekly schedule tables', jh.includes('Weekly schedule') && jh.includes('Sunday'));
 check('what-not-to-do guidance', jh.includes('Kya NAHI karna') && jh.includes('burnout'));
-st.journey.phase = 's6';
+st.journey.phase = 'p4'; // spec: Phase 4 = Semester 6 (Jan-May 2028)
 t.renderHome();
-check('home shows current phase', els['page-home'].innerHTML.includes('6th semester'));
+check('home shows current phase (Sem 6 = p4 per spec)', els['page-home'].innerHTML.includes('Semester 6'));
 check('home links to roadmap', els['page-home'].innerHTML.includes('#/journey'));
 
 // ---- 8. handlers wired ----
