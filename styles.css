@@ -750,11 +750,11 @@ html[data-theme="dark"] .gh-sub,html[data-theme="dark"] .fc-sub{color:#7F92AC}
 .side-nav a:hover .side-ico,.side-parent:hover .side-ico{transform:scale(1.12) rotate(-4deg)}
 .drop-item.on{background:#EDF2FB}
 .check.on{background:#8AB4E8;border-color:#8AB4E8;color:#14243B}
-.calcell.l0{background:#EEF2F9;border:1px solid #E2E9F3}
-.calcell.l1{background:#22405F}
-.calcell.l2{background:#2A4160}
-.calcell.l3{background:#6FA0DA}
-.calcell.l4{background:#1C3B63}
+.calcell.l0{background:#1B2E48;border:1px solid #243954}
+.calcell.l1{background:#2A4160}
+.calcell.l2{background:#35598A}
+.calcell.l3{background:#4A79B8}
+.calcell.l4{background:#7EB0EE}
 .calcell.today{outline:2px solid #6FA0DA;outline-offset:1.5px}
 .calcell:hover{transform:scale(1.4);box-shadow:0 4px 12px rgba(16,32,58,.22);position:relative;z-index:2}
 .calcell{transition:transform .14s var(--spring),box-shadow .14s}
