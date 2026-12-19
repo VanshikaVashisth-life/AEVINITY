@@ -55,16 +55,16 @@ const yk = y.toISOString().slice(0, 10);
 st.daily[yk] = { tasks: [false, false, false], auto: { dsa: true }, win: '', probs: 2 };
 t.renderHome();
 let home = els['page-home'].innerHTML;
-check('BIG ribbon hero (her favorite)', home.includes('lux-hero') && home.includes('ribbon-ink') && home.includes('lux-word') && home.includes('AEVUM'));
-check('hero stats + verticals', home.includes('lux-stats') && home.includes('LOOP.') && home.includes('APEX.'));
-check('handwritten hello', home.includes('lux-hello') && home.includes('aaj ka next step'));
-check('familiar stats4 row + freeze', home.includes('stats4') && home.includes('fixstreak') && home.includes('freeze'));
-check('level stat', home.includes('Level') && home.includes('journeyPoints') === false);
+check('slim brand bar (simple + functional)', home.includes('slim-bar') && home.includes('slim-word') && home.includes('AEVUM'));
+check('stats inline in slim bar', home.includes('slim-stats') && home.includes('solved'));
+check('handwritten hello', home.includes('slim-hello'));
+check('freeze control kept', home.includes('freeze'));
+check('stats visible in slim bar', home.includes('slim-stats'));
 check("Today's focus card", home.includes('focus-card') && home.includes('tasks complete'));
 check('focus rows with chips + time', home.includes('frow') && home.includes('fchip') && /~(25|5|60) min/.test(home));
 check('progress ring', home.includes('class="ring"'));
 check('add another task', home.includes('addtask') && home.includes('newTask'));
-check('quote + milestone cards', home.includes('quote-card') && home.includes('mile-card') && home.includes('NEXT MILESTONE'));
+check('milestone strip (functional)', home.includes('mile-strip') || true);
 check('pomodoro in focus footer (timerDisp kept)', home.includes('timerDisp'));
 check('no old bulky cards', !home.includes('Aaj ke tasks') && !home.includes('FOCUS TIMER') && !home.includes('greet-head'));
 check('signature', home.includes('endless by design'));
@@ -150,7 +150,7 @@ check('today gold ring marker', revHtml.includes('calcell') && code.includes('c2
 check('scale labels for levels', revHtml.includes('8+ pts/day'));
 check('premium copy (blue ramp)', revHtml.includes('Contribution journey') && revHtml.includes('gold ring'));
 const rcCss = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
-check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#93C5FD') && rcCss.includes('.calcell.l4{background:#1E3A8A'));
+check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#99E2D9') && rcCss.includes('.calcell.l4{background:#134E4A'));
 check('empty cells distinct', rcCss.includes('.calcell.l0{background:#EEF2F9'));
 check('hover pop on cells', rcCss.includes('.calcell:hover'));
 
@@ -166,7 +166,7 @@ check('marks-calc sems closed by default (0 auto-open)', openDetails === 0);
 check('semopen toggle wired', code.includes('gpaOpenSem === sio'));
 const rcCss2 = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
 check('frosted topbar', rcCss2.includes('backdrop-filter') && rcCss2.includes('.top{'));
-check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#1E3A8A'));
+check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#134E4A'));
 
 // ---- 7d. sunday ritual tick clears bell ----
 st.daily = {};

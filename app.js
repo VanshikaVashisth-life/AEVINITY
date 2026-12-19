@@ -1239,11 +1239,11 @@
     data.forEach(function (b, i) {
       var h2 = Math.round((H - pad * 2) * (b.n / max));
       var x = pad + i * bw + bw * 0.18, y = H - pad - h2;
-      ctx.fillStyle = i === data.length - 1 ? "#DC2626" : "#0F172A";
+      ctx.fillStyle = i === data.length - 1 ? "#DC2626" : "#1F2937";
       ctx.fillRect(x, y, bw * 0.64, Math.max(2, h2));
-      ctx.fillStyle = "#0F172A"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+      ctx.fillStyle = "#1F2937"; ctx.font = "10px monospace"; ctx.textAlign = "center";
       ctx.fillText(String(b.n), x + bw * 0.32, y - 4);
-      ctx.fillStyle = "#64748B";
+      ctx.fillStyle = "#6B7280";
       ctx.fillText(b.label, x + bw * 0.32, H - 10);
     });
   }
@@ -1269,31 +1269,31 @@
       cv.width = 1000; cv.height = 1250;
       var x = cv.getContext("2d");
       var ps = paceStats(), mg = milestoneGoal();
-      x.fillStyle = "#0B1220"; x.fillRect(0, 0, 1000, 1250);
-      x.strokeStyle = "#2563EB"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
-      x.fillStyle = "#2563EB"; x.font = "bold 48px Georgia";
+      x.fillStyle = "#17252A"; x.fillRect(0, 0, 1000, 1250);
+      x.strokeStyle = "#0F766E"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
+      x.fillStyle = "#0F766E"; x.font = "bold 48px Georgia";
       x.fillText("∞ AEVUM", 72, 132);
       x.fillStyle = "#FFFFFF"; x.font = "22px monospace";
       x.fillText("E N D L E S S   B Y   D E S I G N", 72, 172);
       x.fillStyle = "#FFFFFF"; x.font = "bold 78px Georgia";
       x.fillText("Day " + activeDays(), 72, 310);
-      x.fillStyle = "#2563EB"; x.font = "28px monospace";
+      x.fillStyle = "#0F766E"; x.font = "28px monospace";
       x.fillText("streak " + streak() + " din  ·  " + totalSolved() + "/455 problems", 72, 362);
       x.fillStyle = "#3A4E6B"; x.fillRect(72, 400, 856, 32);
-      x.fillStyle = "#2563EB"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
+      x.fillStyle = "#0F766E"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
       var cells = [["Week", String(planWeek())], ["Posts", String(state.mad.day)], ["Revisions", String(state.revDoneCount || 0)], ["Level", "L" + (Math.floor(journeyPoints() / 30) + 1)]];
       cells.forEach(function (c2, i2) {
         var cx = 72 + i2 * 214;
         x.fillStyle = "#FFFFFF"; x.font = "bold 40px Georgia";
         x.fillText(c2[1], cx, 530);
-        x.fillStyle = "#2563EB"; x.font = "18px monospace";
+        x.fillStyle = "#0F766E"; x.font = "18px monospace";
         x.fillText(c2[0].toUpperCase(), cx, 562);
       });
       x.fillStyle = "#FFFFFF"; x.font = "26px monospace";
       if (mg) x.fillText("🎯 " + mg.target + " problems by " + mg.when + " — aaj " + mg.perDay + " chahiye", 72, 680);
       if (ps.eta) x.fillText("📈 Is pace pe A2Z complete: " + ps.eta, 72, 730);
       x.fillText("🔥 Trend: " + ps.trend + "  ·  consistency " + ps.consistency + "%", 72, 780);
-      x.fillStyle = "#2563EB"; x.font = "italic 26px Georgia";
+      x.fillStyle = "#0F766E"; x.font = "italic 26px Georgia";
       x.fillText("Complete hona zaroori nahi, chalta rehna zaroori hai.", 72, 1120);
       x.fillStyle = "#FFFFFF"; x.font = "20px monospace";
       x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  aevum-eternity.vercel.app", 72, 1165);
@@ -1539,29 +1539,13 @@
     var isSunday = new Date().getDay() === 0;
     var revs = dueRevisions();
 
-    /* ---------- HERO — the big ribbon moment (her favorite) ---------- */
+    /* ---------- slim brand bar (simple + functional) ---------- */
     var h = "";
-    h += '<div class="lux-hero">';
-    h += '<svg class="lahrs" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">';
-    h += '<path d="M0,110 C230,45 400,155 580,100 C780,40 960,125 1200,75 L1200,300 L0,300 Z" fill="#BFDBFE"/>';
-    h += '<path d="M0,160 C250,88 430,192 630,138 C830,84 1010,158 1200,112 L1200,300 L0,300 Z" fill="#93C5FD"/>';
-    h += '<path d="M0,212 C270,148 470,238 690,188 C890,143 1040,202 1200,168 L1200,300 L0,300 Z" fill="#1E3A8A"/>';
-    h += "</svg>";
-    h += '<div class="lux-brand">';
-    h += '<svg class="ribbon-ink" viewBox="0 0 120 66" aria-hidden="true">';
-    h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#93C5FD" stroke-width="11" stroke-linecap="round" transform="translate(4,4)"/>';
-    h += '<path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#1E3A8A" stroke-width="11" stroke-linecap="round"/>';
-    h += "</svg>";
-    h += '<div class="lux-word">AEVUM<span class="lux-dot">.</span></div>';
-    h += '<div class="lux-tag">E N D L E S S &#160;&#160;B Y&#160;&#160; D E S I G N</div>';
-    h += '<div class="lux-verts">LOOP. &#183; ORBIT. &#183; FORGE. &#183; BEYOND. &#183; QUEST. &#183; DRIFT. &#183; APEX.</div>';
-    h += "</div>";
-    h += '<div class="lux-stats">';
-    [["DAY", String(activeDays())], ["STREAK", streak() + " din"], ["SOLVED", totalSolved() + "/455"], ["WEEK", String(planWeek())]].forEach(function (c) {
-      h += '<div class="lux-cell"><span class="lux-n">' + c[1] + '</span><span class="lux-l">' + c[0] + "</span></div>";
-    });
-    h += "</div>";
-    h += '<div class="lux-hello">' + esc(today) + " &#183; " + esc(greet()) + ", aaj ka next step &#8595;</div>";
+    h += '<div class="slim-bar">';
+    h += '<svg class="ribbon-ink slim-logo" viewBox="0 0 120 66" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#99E2D9" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#134E4A" stroke-width="11" stroke-linecap="round"/></svg>';
+    h += '<div class="slim-word">AEVUM<span class="lux-dot">.</span></div>';
+    h += '<div class="slim-stats"><b>' + activeDays() + "</b> day &#183; <b>" + totalSolved() + "</b>/455 solved &#183; streak <b>" + streak() + "</b> &#183; Week " + planWeek() + "</div>";
+    h += '<div class="slim-hello">' + esc(today) + " &#183; " + esc(greet()) + "!</div>";
     h += "</div>";
 
     /* ---------- quick links — kahan kya hai, ek tap ---------- */
@@ -1571,22 +1555,16 @@
     });
     h += "</div>";
 
-    /* ---------- stat cards (familiar row) ---------- */
     var sk = streak();
-    h += '<div class="stats4">';
-    h += '<div class="stat" data-action="fixstreak" style="cursor:pointer"><div class="n">' + (sk > 2 ? "&#128293; " : "") + sk + '</div><div class="l">Streak · tap=fix</div></div>';
-    h += '<div class="stat"><div class="n">' + totalSolved() + '</div><div class="l">Solved</div></div>';
-    h += '<div class="stat" data-action="fixposts" style="cursor:pointer"><div class="n">' + state.mad.day + '</div><div class="l">Posts · tap=fix</div></div>';
-    h += '<div class="stat"><div class="n">L' + (Math.floor(journeyPoints() / 30) + 1) + '</div><div class="l">Level</div></div>';
-    h += "</div>";
     if (!dsaDone(rec) && (sk > 0 || dayFrozen(k))) {
-      h += '<div class="row" style="margin:10px 0 4px">';
-      h += '<button class="btn small ' + (dayFrozen(k) ? "primary" : "ghost") + '" data-action="freeze">' + (dayFrozen(k) ? "😴 Rest day ON — hatane ke liye tap" : "😴 Aaj rest day? Streak freeze lagao") + "</button>";
+      h += '<div class="row" style="margin:2px 0 10px">';
+      h += '<button class="btn small ' + (dayFrozen(k) ? "primary" : "ghost") + '" data-action="freeze">' + (dayFrozen(k) ? "Rest day ON — hatane ke liye tap" : "Rest day? Streak freeze lagao") + "</button>";
       h += '<span class="sub">Freezes used: ' + Object.keys(state.freezes).length + "</span></div>";
     }
-
-    /* ---------- exam alerts ---------- */
     var exAlerts = (state.exams || []).filter(function (ex) { return !ex.done && examDays(ex.date) >= 0 && examDays(ex.date) <= 3; });
+    var mgTop = milestoneGoal();
+    if (mgTop) h += '<div class="mile-strip">&#127919; <b>' + mgTop.target + " problems by " + esc(mgTop.when) + "</b> — " + mgTop.remaining + " bache &#183; " + mgTop.daysLeft + " din &#183; <b>aaj " + mgTop.perDay + " chahiye</b></div>";
+
     if (isSunday) {
       h += '<div class="exam-banner sun"><div class="grow"><b>&#9728;&#65039; SUNDAY = REVISION + BACKLOG DAY</b> &#183; sirf due revisions + starred (tricky) problems + week review. AI PATH, FORGE, CAREER &#8212; sab kal (Monday) se fresh.</div>';
       h += '<a class="btn small ghost" href="#/review">Flashcards</a></div>';
@@ -1673,27 +1651,6 @@
       });
       h += "</div></details>";
     }
-    h += "</div>";
-
-    /* ---------- quote + milestone ---------- */
-    var HAND_NOTES = [
-      "Chhota kaam, roz karo &#8212; magic compound hota hai.",
-      "Aaj ka 1% hi kal ka 100% banta hai.",
-      "Consistency beats intensity. Keep showing up.",
-      "Jo tick ho gaya, wo tumhara hai.",
-      "Rest lena weakness nahi &#8212; strategy hai.",
-      "Slow chalna theek hai, ruk jaana nahi.",
-      "Problems solve karo, marks khud aayenge.",
-      "Interview mein tum apni story bologi."
-    ];
-    h += '<div class="two-col">';
-    h += '<div class="quote-card"><div class="q-mark">&#8220;</div>';
-    h += '<div class="q-text">' + HAND_NOTES[new Date().getDate() % HAND_NOTES.length] + "</div>";
-    h += '<div class="q-by">&#8212; your daily reminder</div></div>';
-    h += '<div class="mile-card"><div class="m-lab">NEXT MILESTONE</div>';
-    h += '<div class="m-big">' + (mg ? mg.target + " problems" : "A2Z journey") + "</div>";
-    h += '<div class="m-sub">' + (mg ? mg.daysLeft + " days left &#183; " + mg.remaining + " bache &#183; aaj " + mg.perDay + " chahiye" : "chalte raho") + "</div>";
-    h += '<a class="btn small ghost" href="#/roadmap">View roadmap</a></div>';
     h += "</div>";
 
     h += '<div class="sig">&#8734; endless by design</div>';
@@ -2076,7 +2033,7 @@
     h += '<div class="item"><div class="grow"><div class="t">📈 Pace projection (linear model)</div>';
     h += '<div class="d">Abhi ke pace (' + ps.avg.toFixed(1) + "/din) pe baaki <b>" + ps.remaining + " problems</b> ≈ " + (ps.etaDays ? "<b>" + ps.etaDays + " din</b>" : "—") + (ps.eta ? " → A2Z complete: <b>" + ps.eta + "</b>" : " — pace zero hai, 1 problem se shuru karo") + "</div></div></div>";
     h += '<div class="tgroup">WEEKLY TREND · problems per week (last 8)</div>';
-    h += '<canvas id="weekChart" width="640" height="180" style="width:100%;max-width:640px;background:#F4F8FD;border-radius:12px;margin-top:6px"></canvas>';
+    h += '<canvas id="weekChart" width="640" height="180" style="width:100%;max-width:640px;background:#FBF8F3;border-radius:12px;margin-top:6px"></canvas>';
     h += '<div class="tgroup">WEAK RADAR · yahan atak rahi ho (star density + pending)</div>';
     struggleRadar().forEach(function (rw) {
       h += '<div class="item"><div class="grow"><div class="t">' + esc(rw.name) + " — " + rw.pct + "% done</div>";
@@ -3917,13 +3874,13 @@
     var alerts = navAlerts();
     var dot = function (key) { return alerts[key] ? '<span class="nav-dot" title="' + esc(alerts[key]) + '"></span>' : ""; };
     var ICO = {
-      "Home": ["#2563EB", "#E3EBF6"], "Learn": ["#2563EB", "#E3EBF6"],
-      "Build": ["#059669", "#E9F1EC"], "Career": ["#2563EB", "#F6EAE0"],
-      "Events": ["#1D4ED8", "#DCE6F3"], "Plan": ["#64748B", "#EFF4FF"],
+      "Home": ["#0F766E", "#E3EBF6"], "Learn": ["#0F766E", "#E3EBF6"],
+      "Build": ["#059669", "#E9F1EC"], "Career": ["#0F766E", "#F6EAE0"],
+      "Events": ["#0B5F58", "#DCE6F3"], "Plan": ["#6B7280", "#EDF5F3"],
       "Me": ["#DC2626", "#F6E4E4"]
     };
     function ico(label, glyph) {
-      var c = ICO[label] || ["#64748B", "#EFF4FF"];
+      var c = ICO[label] || ["#6B7280", "#EDF5F3"];
       return '<i class="side-ico" style="background:' + c[1] + ";color:" + c[0] + '">' + glyph + "</i>";
     }
     var h = "";
