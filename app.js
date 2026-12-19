@@ -630,7 +630,7 @@
       '<div class="item"><div class="grow"><div class="d">− Income tax (new regime · on taxable ' + r2(taxable) + ")</div></div><div class=\"t\">" + r2(tax) + "</div></div>" +
       '<div class="item"><div class="grow"><div class="d">− Professional tax (approx)</div></div><div class="t">' + r2(pt) + "</div></div>" +
       '<div class="item"><div class="grow"><div class="t">Annual take-home</div></div><div class="t">' + r2(annual) + "</div></div>" +
-      '<div class="item"><div class="grow"><div class="t">Monthly in-hand ≈</div></div><div class="t" style="color:#34D399;font-size:16px">' + r2(monthly) + "</div></div>" +
+      '<div class="item"><div class="grow"><div class="t">Monthly in-hand ≈</div></div><div class="t" style="color:#A8C6A1;font-size:16px">' + r2(monthly) + "</div></div>" +
       '<div class="sub" style="margin-top:8px">FY 2026-27 new regime: slabs 0-4L nil · 4-8L 5% · 8-12L 10% · 12-16L 15% · 16-20L 20% · 20-24L 25% · 24L+ 30% · std deduction &#8377;75k · &#8377;12L tak zero tax. Assumptions: basic = ' + Math.round(basicPct * 100) + "% of CTC, employer PF 12%, gratuity 4.81%. Bonus/RSU alag se add karo.</div>";
   }
 
@@ -784,7 +784,7 @@
     var tb = TYPE_BADGE[d.type] || "";
     var h = '<div class="item"><div class="grow">';
     h += '<div class="m">' + esc(d.type || "PLAN") + " · by " + esc(d.to) + " · " + (days < 0 ? "window passed" : days === 0 ? "ABHI" : "in " + days + " days") + "</div>";
-    h += '<div class="t"' + (urgent ? ' style="color:#F87171"' : "") + ">" + esc(d.title) + "</div>";
+    h += '<div class="t"' + (urgent ? ' style="color:#D98A8A"' : "") + ">" + esc(d.title) + "</div>";
     h += '<div class="d">' + provBadge(d.key) + (isEligible(d.key) ? " &#183; &#9989; 2029 batch eligible" : " &#183; &#9888;&#65039; batch/year check karo") + "</div></div>";
     if (d.link) h += '<span class="btn small ' + (urgent ? "primary" : "ghost") + '" data-action="openlink" data-url="' + esc(d.link) + '">Open &#8599;</span>';
     return h + "</div>";
@@ -1254,11 +1254,11 @@
     data.forEach(function (b, i) {
       var h2 = Math.round((H - pad * 2) * (b.n / max));
       var x = pad + i * bw + bw * 0.18, y = H - pad - h2;
-      ctx.fillStyle = i === data.length - 1 ? "#F87171" : "#E8EEF7";
+      ctx.fillStyle = i === data.length - 1 ? "#D98A8A" : "#F2E7E2";
       ctx.fillRect(x, y, bw * 0.64, Math.max(2, h2));
-      ctx.fillStyle = "#E8EEF7"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+      ctx.fillStyle = "#F2E7E2"; ctx.font = "10px monospace"; ctx.textAlign = "center";
       ctx.fillText(String(b.n), x + bw * 0.32, y - 4);
-      ctx.fillStyle = "#93A4BC";
+      ctx.fillStyle = "#B9A8AE";
       ctx.fillText(b.label, x + bw * 0.32, H - 10);
     });
   }
@@ -1285,32 +1285,32 @@
       var x = cv.getContext("2d");
       var ps = paceStats(), mg = milestoneGoal();
       x.fillStyle = "#17252A"; x.fillRect(0, 0, 1000, 1250);
-      x.strokeStyle = "#6FA0DA"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
-      x.fillStyle = "#6FA0DA"; x.font = "bold 48px Georgia";
+      x.strokeStyle = "#C48793"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
+      x.fillStyle = "#C48793"; x.font = "bold 48px Georgia";
       x.fillText("∞ AEVUM", 72, 132);
-      x.fillStyle = "#14243B"; x.font = "22px monospace";
+      x.fillStyle = "#3A4468"; x.font = "22px monospace";
       x.fillText("E N D L E S S   B Y   D E S I G N", 72, 172);
-      x.fillStyle = "#14243B"; x.font = "bold 78px Georgia";
+      x.fillStyle = "#3A4468"; x.font = "bold 78px Georgia";
       x.fillText("Day " + activeDays(), 72, 310);
-      x.fillStyle = "#6FA0DA"; x.font = "28px monospace";
+      x.fillStyle = "#C48793"; x.font = "28px monospace";
       x.fillText("streak " + streak() + " din  ·  " + totalSolved() + "/455 problems", 72, 362);
       x.fillStyle = "#3A4E6B"; x.fillRect(72, 400, 856, 32);
-      x.fillStyle = "#6FA0DA"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
+      x.fillStyle = "#C48793"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
       var cells = [["Week", String(planWeek())], ["Posts", String(state.mad.day)], ["Revisions", String(state.revDoneCount || 0)], ["Level", "L" + (Math.floor(journeyPoints() / 30) + 1)]];
       cells.forEach(function (c2, i2) {
         var cx = 72 + i2 * 214;
-        x.fillStyle = "#14243B"; x.font = "bold 40px Georgia";
+        x.fillStyle = "#3A4468"; x.font = "bold 40px Georgia";
         x.fillText(c2[1], cx, 530);
-        x.fillStyle = "#6FA0DA"; x.font = "18px monospace";
+        x.fillStyle = "#C48793"; x.font = "18px monospace";
         x.fillText(c2[0].toUpperCase(), cx, 562);
       });
-      x.fillStyle = "#14243B"; x.font = "26px monospace";
+      x.fillStyle = "#3A4468"; x.font = "26px monospace";
       if (mg) x.fillText(" " + mg.target + " problems by " + mg.when + " — aaj " + mg.perDay + " chahiye", 72, 680);
       if (ps.eta) x.fillText(" Is pace pe A2Z complete: " + ps.eta, 72, 730);
       x.fillText(" Trend: " + ps.trend + "  ·  consistency " + ps.consistency + "%", 72, 780);
-      x.fillStyle = "#6FA0DA"; x.font = "italic 26px Georgia";
+      x.fillStyle = "#C48793"; x.font = "italic 26px Georgia";
       x.fillText("Complete hona zaroori nahi, chalta rehna zaroori hai.", 72, 1120);
-      x.fillStyle = "#14243B"; x.font = "20px monospace";
+      x.fillStyle = "#3A4468"; x.font = "20px monospace";
       x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  aevum-eternity.vercel.app", 72, 1165);
       cv.toBlob(function (blob) {
         var url = URL.createObjectURL(blob), link = document.createElement("a");
@@ -1560,7 +1560,7 @@
     var exm = examModeInfo();
     var sk = streak();
     var mgTop = milestoneGoal();
-    h += '<div class="brand-line"><svg class="ribbon-ink" viewBox="0 0 120 66" style="width:38px;height:21px" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#22405F" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#8AB4E8" stroke-width="11" stroke-linecap="round"/></svg>';
+    h += '<div class="brand-line"><svg class="ribbon-ink" viewBox="0 0 120 66" style="width:38px;height:21px" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#3A4468" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#D9A5AD" stroke-width="11" stroke-linecap="round"/></svg>';
     h += '<span class="brand-word">AEVUM<span class="lux-dot">.</span></span><span class="brand-tag">ENDLESS BY DESIGN &#8734;</span></div>';
     h += '<div class="greet-min"><span class="gm-main">' + esc(greet()) + ", " + esc((state.profile || {}).name || "Vanshika") + '</span>';
     h += '<span class="gm-stats">' + esc(today) + " &#8734; streak <b>" + sk + "</b> &#183; <b>" + totalSolved() + "</b>/455 &#183; W" + planWeek() + "</span></div>";
@@ -2033,7 +2033,7 @@
     h += '<div class="item"><div class="grow"><div class="t"> Pace projection (linear model)</div>';
     h += '<div class="d">Abhi ke pace (' + ps.avg.toFixed(1) + "/din) pe baaki <b>" + ps.remaining + " problems</b> ≈ " + (ps.etaDays ? "<b>" + ps.etaDays + " din</b>" : "—") + (ps.eta ? " → A2Z complete: <b>" + ps.eta + "</b>" : " — pace zero hai, 1 problem se shuru karo") + "</div></div></div>";
     h += '<div class="tgroup">WEEKLY TREND · problems per week (last 8)</div>';
-    h += '<canvas id="weekChart" width="640" height="180" style="width:100%;max-width:640px;background:#0E1E33;border-radius:12px;margin-top:6px"></canvas>';
+    h += '<canvas id="weekChart" width="640" height="180" style="width:100%;max-width:640px;background:#2A3350;border-radius:12px;margin-top:6px"></canvas>';
     h += '<div class="tgroup">WEAK RADAR · yahan atak rahi ho (star density + pending)</div>';
     struggleRadar().forEach(function (rw) {
       h += '<div class="item"><div class="grow"><div class="t">' + esc(rw.name) + " — " + rw.pct + "% done</div>";
@@ -3552,7 +3552,7 @@
   function setGhToken(t) { try { localStorage.setItem("mad-gh-token", t); } catch (e) {} }
   function syncStatus(msg, good) {
     var el = document.getElementById("syncStatus");
-    if (el) { el.textContent = msg; el.style.color = good ? "#34D399" : ""; }
+    if (el) { el.textContent = msg; el.style.color = good ? "#A8C6A1" : ""; }
   }
   function ghHeaders(token) {
     return { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
@@ -4100,13 +4100,13 @@
     var alerts = navAlerts();
     var dot = function (key) { return alerts[key] ? '<span class="nav-dot" title="' + esc(alerts[key]) + '"></span>' : ""; };
     var ICO = {
-      "Home": ["#6FA0DA", "#E3EBF6"], "Learn": ["#6FA0DA", "#E3EBF6"],
-      "Build": ["#34D399", "#E9F1EC"], "Career": ["#6FA0DA", "#F6EAE0"],
-      "Events": ["#7EB0EE", "#DCE6F3"], "Plan": ["#93A4BC", "#16283F"],
-      "Me": ["#F87171", "#F6E4E4"]
+      "Home": ["#C48793", "#E3EBF6"], "Learn": ["#C48793", "#E3EBF6"],
+      "Build": ["#A8C6A1", "#E9F1EC"], "Career": ["#C48793", "#F6EAE0"],
+      "Events": ["#D9A5AD", "#DCE6F3"], "Plan": ["#B9A8AE", "#303A5A"],
+      "Me": ["#D98A8A", "#F6E4E4"]
     };
     function ico(label, glyph) {
-      var c = ICO[label] || ["#93A4BC", "#16283F"];
+      var c = ICO[label] || ["#B9A8AE", "#303A5A"];
       return '<i class="side-ico" style="background:' + c[1] + ";color:" + c[0] + '">' + glyph + "</i>";
     }
     var h = "";
@@ -4754,7 +4754,7 @@
       if (stp2 && lpo) {
         lpo.value = liFill(stp2.value);
         var lc = document.getElementById("liCount");
-        if (lc) { lc.textContent = lpo.value.length + " / 3000"; lc.style.color = lpo.value.length > 3000 ? "#F87171" : ""; }
+        if (lc) { lc.textContent = lpo.value.length + " / 3000"; lc.style.color = lpo.value.length > 3000 ? "#D98A8A" : ""; }
         toast("Post generate ho gayi — edit karke post karo");
       }
     } else if (a === "licopy") {
