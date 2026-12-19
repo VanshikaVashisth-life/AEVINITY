@@ -140,7 +140,7 @@ check('colored icon tiles', els['sideNav'].innerHTML.includes('side-ico') && els
 // pastel sweep — no tan in styles
 const css2 = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
 check('no tan/beige left in CSS', !/#B8860B|#B8A477|#F2E2B8|#F2E6CB|#E9DCBB|#EDE1C0|#D6C49A|#A9946B|#E2D0A4/i.test(css2));
-check('navy heatmap ramp', css2.includes('.calcell.l4{background:#F2E7E2'));
+check('pink heatmap ramp', css2.includes('.calcell.l4{background:#F2E7E2'));
 
 // ---- 7b. premium contribution graph ----
 t.renderReview();
@@ -150,8 +150,8 @@ check('today gold ring marker', revHtml.includes('calcell') && code.includes('c2
 check('scale labels for levels', revHtml.includes('8+ pts/day'));
 check('premium copy (blue ramp)', revHtml.includes('Contribution journey') && revHtml.includes('gold ring'));
 const rcCss = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
-check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#7A5468') && rcCss.includes('.calcell.l4{background:#F2E7E2'));
-check('empty cells distinct', rcCss.includes('.calcell.l0{background:#2F3957'));
+check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#A85565') && rcCss.includes('.calcell.l4{background:#F2E7E2'));
+check('empty cells distinct', rcCss.includes('.calcell.l0{background:#8A4352'));
 check('hover pop on cells', rcCss.includes('.calcell:hover'));
 
 // ---- 7c. accordion behavior (sem cards closed by default) ----
@@ -166,7 +166,7 @@ check('marks-calc sems closed by default (0 auto-open)', openDetails === 0);
 check('semopen toggle wired', code.includes('gpaOpenSem === sio'));
 const rcCss2 = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
 check('frosted topbar', rcCss2.includes('backdrop-filter') && rcCss2.includes('.top{'));
-check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#D9A5AD'));
+check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#D8A3AE'));
 
 // ---- 7d. sunday ritual tick clears bell ----
 st.daily = {};
