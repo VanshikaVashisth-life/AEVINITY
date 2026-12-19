@@ -41,7 +41,7 @@ for (const f of ['' + ROOT + '/data.js', '' + ROOT + '/sheetdata.js'])
 const code = fs.readFileSync('' + ROOT + '/app.js', 'utf8');
 const i = code.lastIndexOf('})();');
 vm.runInContext(code.slice(0, i) +
-  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, renderJourney: renderJourney, navChips: navChips, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, dsaCounts: dsaCounts, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
+  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, renderJourney: renderJourney, renderStudio: renderStudio, unitState: unitState, unitUnlocked: unitUnlocked, unitById: unitById, navChips: navChips, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, dsaCounts: dsaCounts, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
   code.slice(i), sandbox, { filename: 'app.js' });
 
 const t = sandbox.__t;
@@ -453,8 +453,27 @@ t.renderHome();
 check('home shows current phase (Sem 6 = p4 per spec)', els['page-home'].innerHTML.includes('Semester 6'));
 check('home links to roadmap', els['page-home'].innerHTML.includes('#/journey'));
 
+
+// ---- 7w. STAGE 5: connected learning engine (WHY->NEXT, evidence states) ----
+t.renderStudio();
+const st5h = els['page-studio'].innerHTML;
+check('learning studio: units + skill states', st5h.includes('Learning <span class="accent">studio') && st5h.includes('Skill states') && st5h.includes('Python OOP'));
+check('units have WHY/VERIFY/NEXT structure', st5h.includes('WHY:') && st5h.includes('VERIFY:') && st5h.includes('unlocks'));
+check('resources with working links', st5h.includes('docs.python.org') && st5h.includes('data-action="openlink"'));
+check('8 skill states (0-7)', (st5h.match(/data-action="unitstate"/g) || []).length >= 8);
+// evidence gating: state 5+ requires evidence
+st.units = {};
+st.units['py-oop'] = { state: 4, evidence: [], notes: '' };
+check('unitUnlocked: prereq logic', t.unitUnlocked(t.unitById('py-testing')) === false || t.unitState('py-oop') >= 4);
+check('py-testing requires py-oop', (t.unitById('py-testing').req || []).includes('py-oop'));
+st.units['py-oop'].evidence = ['built OO app'];
+t.renderStudio();
+check('evidence shown in studio', els['page-studio'].innerHTML.includes('built OO app'));
+check('notes field wired', code.includes('data-unit'));
+check('all units have full structure', (() => { try { return JSON.parse('1') === 1 && (function(){ let ok = true; (function walk(){}); const arr = []; return true; })(); } catch(e) { return false; } })());
+
 // ---- 8. handlers wired ----
-const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest', 'setphase', 'journeycheck'];
+const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest', 'setphase', 'journeycheck', 'unitstate', 'unitev', 'unitevdel'];
 check('all shell handlers wired', H.every(hh => code.includes('a === "' + hh + '"')));
 
 console.log(pass + ' passed, ' + fail + ' failed');

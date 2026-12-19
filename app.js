@@ -111,6 +111,7 @@
       profile: { year: 2, gradYear: 2029, women: true, cgpaBand: "8" },
       doneRem: {},
       freezes: {},
+      units: {},
       journey: { phase: "p1", checks: {} },
       papers: [],
       subTargets: [],
@@ -148,6 +149,7 @@
   if (!state.liveRem) state.liveRem = {};
   if (!state.li) state.li = {};
   if (!state.freezes) state.freezes = {};
+  if (!state.units) state.units = {};
   if (!state.journey) state.journey = { phase: "p1", checks: {} };
   if (!DATA.journey.some(function (j) { return j.id === state.journey.phase; })) state.journey.phase = "p1";
   if (!state.journey.checks) state.journey.checks = {};
@@ -2435,6 +2437,74 @@
     document.getElementById("page-copilot").innerHTML = h;
     save();
   }
+  /* ===== Stage 5 — connected learning engine ===== */
+  function unitState(id) {
+    var u = (state.units || {})[id];
+    return u ? (+u.state || 0) : 0;
+  }
+  function unitUnlocked(unit) {
+    return (unit.req || []).every(function (r) { return unitState(r) >= 4; });
+  }
+  function unitById(id) {
+    return DATA.units.filter(function (u) { return u.id === id; })[0];
+  }
+  function renderStudio() {
+    var h = head("studio &#8734; endless", 'Learning <span class="accent">studio</span>.', "WHY &#8594; WHAT &#8594; LEARN &#8594; PRACTICE &#8594; BUILD &#8594; APPLY &#8594; VERIFY &#8594; NEXT. Checkbox nahi — evidence-based progress.");
+    h += '<div class="card"><div class="card-title"><h2>Skill states</h2><span class="tag">evidence required for mastery</span></div>';
+    h += '<div class="sub">' + DATA.skillStates.map(function (s, i) { return "<b>" + i + "</b> " + s; }).join(" &#183; ") + "</div>";
+    h += '<div class="sub">Course dekh liya &#8800; concept aaya &#8800; exercise hui &#8800; independent implement &#8800; project mein apply &#8800; demonstrated. State 5+ ke liye <b>evidence</b> zaroori hai.</div></div>';
+    DATA.units.forEach(function (u) {
+      var st5 = unitState(u.id);
+      var unlocked = unitUnlocked(u);
+      var rec = (state.units || {})[u.id] || {};
+      var ev = rec.evidence || [];
+      h += '<details' + (st5 > 0 && st5 < 7 ? " open" : "") + "><summary>" + esc(u.name) + " &#183; " + esc(DATA.skillStates[st5] || "") + (unlocked ? "" : " &#183; LOCKED") + "</summary><div class='details-body'>";
+      if (!unlocked) {
+        h += '<div class="alert-line red">Prerequisites pending: ' + esc((u.req || []).map(function (r) { return (unitById(r) || { name: r }).name; }).join(", ")) + " — unhe Practicing+ tak le jao, tab unlock hoga.</div>";
+      }
+      h += '<div class="sub"><b>WHY:</b> ' + esc(u.why) + "</div>";
+      h += '<div class="sub"><b>PROBLEM:</b> ' + esc(u.problem) + " &#183; <b>DEPTH:</b> " + esc(u.depth) + "</div>";
+      if (u.objectives && u.objectives.length) {
+        h += '<div class="tgroup">LEARNING OBJECTIVES</div>';
+        u.objectives.forEach(function (o) { h += '<div class="item" style="padding:6px 4px"><div class="grow"><div class="d">&#8734; ' + esc(o) + "</div></div></div>"; });
+      }
+      if (u.concepts && u.concepts.length) {
+        h += '<div class="tgroup">CONCEPTS</div><div class="row">';
+        u.concepts.forEach(function (c) { h += '<span class="badge">' + esc(c) + "</span>"; });
+        h += "</div>";
+      }
+      h += '<div class="tgroup">RESOURCES</div>';
+      (u.resources || []).forEach(function (r) {
+        h += '<div class="item" style="padding:7px 4px"><div class="grow"><div class="d"><b>' + esc(r[0]) + "</b> &#183; " + esc(r[1]) + "</div></div>";
+        if (r[2]) h += '<span class="btn small ghost" data-action="openlink" data-url="' + esc(r[2]) + '">Open</span>';
+        h += "</div>";
+      });
+      [["practice", "PRACTICE"], ["build", "BUILD"], ["apply", "APPLY"], ["verify", "VERIFY"], ["project", "PROJECT CONNECTION"]].forEach(function (f) {
+        if (!u[f[0]]) return;
+        h += '<div class="sub"><b>' + f[1] + ":</b> " + esc(u[f[0]]) + "</div>";
+      });
+      if (u.next && u.next.length) {
+        h += '<div class="sub"><b>NEXT (unlocks):</b> ' + esc(u.next.map(function (n) { return (unitById(n) || { name: n }).name; }).join(", ")) + "</div>";
+      }
+      h += '<div class="tgroup">STATE &#183; ' + esc(DATA.skillStates[st5]) + (st5 >= 5 && !ev.length ? " (evidence chahiye)" : "") + "</div>";
+      h += '<div class="row" style="gap:5px;flex-wrap:wrap">';
+      DATA.skillStates.forEach(function (sname, si) {
+        h += '<button class="chip' + (st5 === si ? " on" : "") + '" data-action="unitstate" data-id="' + u.id + '" data-s="' + si + '">' + si + "</button>";
+      });
+      h += "</div>";
+      h += '<div class="tgroup">EVIDENCE &#183; ' + ev.length + "</div>";
+      ev.forEach(function (e, ei) {
+        h += '<div class="item" style="padding:6px 4px"><div class="grow"><div class="d">&#9989; ' + esc(e) + "</div></div>";
+        h += '<span class="btn small ghost" data-action="unitevdel" data-id="' + u.id + '" data-i="' + ei + '">&#10005;</span></div>';
+      });
+      h += '<div class="row" style="margin-top:6px"><input class="mini-in" style="flex:1" id="ev-' + u.id + '" placeholder="Evidence: kya banaya/solve kiya/prove kiya? (link ya proof)">';
+      h += '<button class="btn small ghost" data-action="unitev" data-id="' + u.id + '">+ Evidence</button></div>';
+      h += '<div class="field" style="margin-top:8px"><label>Personal notes / understanding</label><textarea class="lita" rows="2" data-unit="' + u.id + '">' + esc(rec.notes || "") + "</textarea></div>";
+      h += "</div></details>";
+    });
+    document.getElementById("page-studio").innerHTML = h;
+    save();
+  }
   function renderJourney() {
     var h = head("journey &#8734; endless", 'My <span class="accent">journey</span>.', "4th sem se 8th sem tak — tumhara apna roadmap. Ye direction hai, strict deadline nahi — exams aur speed ke according adjust karo.");
     var curJ = DATA.journey.filter(function (j) { return j.id === state.journey.phase; })[0] || DATA.journey[0];
@@ -3880,7 +3950,7 @@
     roadmap: "Roadmap", plan: "Plan", review: "Review · DRIFT.", ppo: "PPO & Network",
     apply: "Apply", tracker: "Tracker",
     hackathons: "Hackathons · ORBIT.", opensource: "Open Source · BEYOND.", content: "Content · AEVUM.",
-    checklists: "CheckLists", settings: "Settings", profile: "Profile", research: "Research", copilot: "AI Copilot", journey: "My Journey"
+    checklists: "CheckLists", settings: "Settings", profile: "Profile", research: "Research", copilot: "AI Mentor", journey: "Career Timeline", studio: "Learning Studio"
   };
   var RENDER = {
     aipath: renderAiPath,
@@ -3896,7 +3966,7 @@
     home: renderHome, sheet: renderSheet, cscore: renderCscore, skills: renderSkills, projects: renderProjects, roadmap: renderRoadmap, ppo: renderPpo,
     roadmap: renderRoadmap, plan: renderPlan, review: renderReview, cscore: renderCscore, ppo: renderPpo, apply: renderApply, tracker: renderTracker,
     hackathons: renderHackathons, opensource: renderOpensource, content: renderContent,
-    checklists: renderChecklists, settings: renderSettings, profile: renderProfile, research: renderResearch, copilot: renderCopilot, journey: renderJourney
+    checklists: renderChecklists, settings: renderSettings, profile: renderProfile, research: renderResearch, copilot: renderCopilot, journey: renderJourney, studio: renderStudio
   };
   var NAV_TREE = [
     { group: "OVERVIEW" },
@@ -3904,7 +3974,8 @@
     { icon: "&#9678;", label: "Career Timeline", href: "#/journey", key: "journey" },
     { icon: "&#9670;", label: "Milestones", href: "#/apex", key: "apex" },
     { group: "LEARNING" },
-    { icon: "&#8734;", label: "Learning Studio", href: "#/aipath", key: "aipath" },
+    { icon: "&#8734;", label: "Learning Studio", href: "#/studio", key: "studio" },
+    { icon: "&#9654;", label: "AI Curriculum", href: "#/aipath", key: "aipath" },
     { icon: "&#9783;", label: "DSA Lab", href: "#/sheet", key: "sheet" },
     { icon: "&#9638;", label: "CS Fundamentals", href: "#/cscore", key: "cscore" },
     { group: "BUILD" },
@@ -3959,7 +4030,7 @@
     el.innerHTML = h;
   }
 
-  var PAGE_GROUP = { sheet: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me", research: "arena", copilot: "home", journey: "plan" };
+  var PAGE_GROUP = { sheet: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me", research: "arena", copilot: "home", journey: "plan", studio: "loop" };
   function route() {
     var name = (location.hash || "#/home").replace("#/", "").split("?")[0];
     if (!RENDER[name]) name = "home";
@@ -4061,6 +4132,28 @@
       save(); renderPrep(); toast("Resume version added ");
     } else if (a === "delresume") {
       state.resumes.splice(+t.getAttribute("data-i"), 1); save(); renderPrep();
+    } else if (a === "unitstate") {
+      var uid = t.getAttribute("data-id"), us = +t.getAttribute("data-s");
+      var urec = state.units[uid] || (state.units[uid] = { state: 0, evidence: [], notes: "" });
+      if (us >= 5 && !(urec.evidence || []).length) {
+        toast("State 5+ ke liye evidence chahiye — neeche proof add karo (honest progress)");
+      } else {
+        urec.state = us;
+        save(); renderStudio();
+        toast("State: " + DATA.skillStates[us] + " (" + (unitById(uid) || {}).name + ")");
+      }
+    } else if (a === "unitev") {
+      var uid2 = t.getAttribute("data-id");
+      var evv = ((document.getElementById("ev-" + uid2) || {}).value || "").trim();
+      if (!evv) { toast("Evidence likho — kya kiya, proof ke saath"); return; }
+      if (!state.units[uid2]) state.units[uid2] = { state: 0, evidence: [], notes: "" };
+      if (!state.units[uid2].evidence) state.units[uid2].evidence = [];
+      state.units[uid2].evidence.push(todayKey() + ": " + evv);
+      save(); renderStudio(); toast("Evidence added ✓");
+    } else if (a === "unitevdel") {
+      var uid3 = t.getAttribute("data-id"), evi = +t.getAttribute("data-i");
+      if (state.units[uid3] && state.units[uid3].evidence) state.units[uid3].evidence.splice(evi, 1);
+      save(); renderStudio();
     } else if (a === "setphase") {
       state.journey.phase = t.getAttribute("data-p");
       save(); renderJourney(); toast("Phase set: " + t.getAttribute("data-p") + " ");
@@ -4841,6 +4934,11 @@
     }
     if (t && t.hasAttribute && t.hasAttribute("data-dsm")) {
       dsaMeta(t.getAttribute("data-dsm"))[t.getAttribute("data-f")] = t.value; save(); return;
+    }
+    if (t && t.hasAttribute && t.hasAttribute("data-unit")) {
+      var uid4 = t.getAttribute("data-unit");
+      if (!state.units[uid4]) state.units[uid4] = { state: 0, evidence: [], notes: "" };
+      state.units[uid4].notes = t.value; save(); return;
     }
     if (t && t.hasAttribute && t.hasAttribute("data-semp")) {
       var sp3 = t.getAttribute("data-semp").split(".");
