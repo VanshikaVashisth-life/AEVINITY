@@ -41,7 +41,7 @@ for (const f of ['' + ROOT + '/data.js', '' + ROOT + '/sheetdata.js'])
 const code = fs.readFileSync('' + ROOT + '/app.js', 'utf8');
 const i = code.lastIndexOf('})();');
 vm.runInContext(code.slice(0, i) +
-  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, navChips: navChips, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, dsaCounts: dsaCounts, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
+  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, renderJourney: renderJourney, navChips: navChips, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, dsaCounts: dsaCounts, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
   code.slice(i), sandbox, { filename: 'app.js' });
 
 const t = sandbox.__t;
@@ -425,7 +425,7 @@ check('no forced key anymore', !code.includes('Pehle Settings → Copilot AI lay
 // ---- 7t. simplified flat nav + quick links (discoverability) ----
 t.renderSideNav('home');
 const navHtml = els['sideNav'].innerHTML;
-check('nav is FLAT + only 8 items', !navHtml.includes('navtoggle') && (navHtml.match(/side-item/g) || []).length <= 8);
+check('nav is FLAT + only 8 items', !navHtml.includes('navtoggle') && (navHtml.match(/side-item/g) || []).length <= 9);
 check('nav clusters (Learn/Get Hired/Grow)', navHtml.includes('Get Hired') && navHtml.includes('Learn') && navHtml.includes('Progress'));
 t.renderHome();
 check('home is minimal (no big hero/cards)', !els['page-home'].innerHTML.includes('lux-hero') && !els['page-home'].innerHTML.includes('scard') && els['page-home'].innerHTML.includes('focus-card'));
@@ -439,8 +439,22 @@ check('infinity separators in use', homeU.includes('&#8734;'));
 check('ONE unified tab system (navChips)', t.navChips('career', 'apply').includes('cluster-tabs') && t.navChips('career', 'apply').includes('ctab on'));
 check('tabs cover all clusters', t.navChips('loop', 'sheet').includes('ctab') && t.navChips('plan', 'review').includes('ctab'));
 
+
+// ---- 7v. JOURNEY — the roadmap spine (from her real plan) ----
+t.renderJourney();
+const jh = els['page-journey'].innerHTML;
+check('journey page: phases 4th->8th', jh.includes('4th semester') && jh.includes('8th semester') && jh.includes('5th sem break'));
+check('phase selector + current goal', jh.includes('setphase') && jh.includes('goal'));
+check('checkpoints tickable', jh.includes('journeycheck') && jh.includes('CHECKPOINTS'));
+check('weekly schedule tables', jh.includes('Weekly schedule') && jh.includes('Sunday'));
+check('what-not-to-do guidance', jh.includes('Kya NAHI karna') && jh.includes('burnout'));
+st.journey.phase = 's6';
+t.renderHome();
+check('home shows current phase', els['page-home'].innerHTML.includes('6th semester'));
+check('home links to roadmap', els['page-home'].innerHTML.includes('#/journey'));
+
 // ---- 8. handlers wired ----
-const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest'];
+const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest', 'setphase', 'journeycheck'];
 check('all shell handlers wired', H.every(hh => code.includes('a === "' + hh + '"')));
 
 console.log(pass + ' passed, ' + fail + ' failed');

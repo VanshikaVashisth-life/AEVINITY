@@ -1411,3 +1411,76 @@ const DATA = {
     { name: "Devfolio", url: "https://devfolio.co" }
   ]
 };
+/* ===== AEVUM v3 spine — HER real roadmap (4th sem -> 8th sem). Editable journey data. ===== */
+DATA.journey = [
+  {
+    id: "s4", phase: "4th semester", now: true,
+    goal: "DSA aur development ki strong foundation",
+    priority: ["DSA (Striver — arrays se shuru)", "C++ aur STL", "HTML, CSS, JavaScript", "Git/GitHub", "Hackathon exposure", "CGPA 8+ maintain"],
+    dsa: ["Arrays: traversal, min/max, reversal, prefix sums, two pointers intro", "Binary search + lower/upper bound", "Strings: frequency, palindrome, substrings", "Linked lists: insert/delete, reversal, slow-fast pointers", "Recursion basics: base case, call stack", "Stacks & queues", "Sliding window / two pointers (jitna comfortable ho)"],
+    dev: ["HTML: structure, forms, semantic tags", "CSS: box model, flexbox, grid, responsive", "JS: DOM, events, fetch/APIs intro", "Git: clone, commit, push, branch, PR, README"],
+    extras: ["Ek beginner hackathon — jeetna nahi, process samajhna", "OSS preparation: repo/issue/branch/PR samajhna"],
+    checkpoints: ["Arrays + foundational DSA covered", "C++ STL mein comfort", "HTML/CSS/JS basics", "GitHub profile setup", "Ek mini project (expense/habit/study tracker)", "Hackathon exposure", "CGPA maintained"],
+    note: "Sheet switch mat karna — ek resource enough hai. 1-2 questions/day."
+  },
+  {
+    id: "s4b", phase: "4th sem break", goal: "React + pehla frontend project + first OSS attempt",
+    priority: ["React basics (components, props, state, forms, routing)", "Frontend project (React)", "DSA continue 1.5-2 hrs/day", "First open-source attempt"],
+    dsa: ["Puraane arrays/binary search revise", "Linked list, stack/queue, recursion continue"],
+    dev: ["React: components, props, state, events, forms, basic routing, API data", "Apne mini project ko React mein upgrade"],
+    extras: ["OSS: beginner-friendly project dhundo, README/CONTRIBUTING padho, small fix ya docs PR try karo"],
+    checkpoints: ["React basics aate hain", "Ek React project working", "Pehla PR attempt (merge hona zaroori nahi)"],
+    note: "Break ~6 hrs/day — focused progress. PR fail ho toh bhi learning waste nahi."
+  },
+  {
+    id: "s5", phase: "5th semester", goal: "Intermediate DSA + full-stack + CS fundamentals + early applications",
+    priority: ["DSA", "Full-stack development", "Core CS", "Internship/program applications", "Hackathons + open source"],
+    dsa: ["Trees: binary trees, BST, traversals", "Heaps", "Backtracking", "Greedy", "Graph basics", "Revision of old topics (weekly)"],
+    dev: ["Frontend: HTML/CSS/JS/React", "Backend: Python + FastAPI (ya Flask/Django — ek stack)", "Database: PostgreSQL ya MySQL — ek choose", "REST APIs, JSON, auth basics, deployment basics"],
+    extras: ["Flagship project: Placement Prep Tracker (login, DSA tracker, application tracker, notes, dashboard, DB, deploy)", "Core CS: OOP, DBMS, SQL, OS, CN — interview-oriented", "1-2 hackathons (relevant hi)", "OSS: good first issues, PR workflow", "Applications start karo — 'perfect ho jaungi' wali thinking mat rakho"],
+    checkpoints: ["Intermediate DSA topics covered", "React + Python backend working knowledge", "Full-stack project complete/in-progress", "OOP/DBMS/SQL foundation", "Hackathon participation", "OSS attempt", "Applications start"],
+    note: "Project stages mein banao: frontend → API → DB → auth → testing → README/deploy."
+  },
+  {
+    id: "s5b", phase: "5th sem break", goal: "Project polish + OSS consistency + applications",
+    priority: ["Full-stack project complete (bugs, README, screenshots, deploy)", "DSA revision (weak topics)", "OSS consistency", "Applications continue"],
+    dsa: ["Arrays, binary search, linked list, trees, stack/queue, weak topics revise"],
+    dev: ["Project polish + documentation"],
+    extras: ["Internships/mentorship programs ke deadlines check karo", "Agar internship milti hai — priority dena reasonable"],
+    checkpoints: ["Project deployed + documented", "Revision first pass done", "Applications active"],
+    note: "Internship na mile toh bhi break waste nahi — project + skills stronger."
+  },
+  {
+    id: "s6", phase: "6th semester", goal: "AI/ML foundation + DSA depth + internship & placement prep",
+    priority: ["DSA + revision", "AI/ML fundamentals", "Internship applications", "Core CS", "Projects"],
+    dsa: ["Graphs: BFS/DFS, common patterns", "DP basics: recursion → memoization → tabulation", "Backtracking + greedy revision", "Mixed timed practice (2-3 questions)"],
+    dev: ["ML Step 1: NumPy, Pandas, Matplotlib — data cleaning, EDA", "ML Step 2: maths intuition (vectors, stats, probability, derivatives)", "ML Step 3: ML fundamentals (train/test, overfitting, metrics)", "ML Step 4: scikit-learn (train, evaluate, tune)", "ML Step 5: project (spam classifier / churn / recommendation / student performance)"],
+    extras: ["Applications regular process: SDE + Python/backend + data/ML roles", "OSS programs: GSoC, Outreachy — official timelines verify karo", "Hackathons selectively — relevant only", "Resume ka solid draft"],
+    checkpoints: ["DSA major topics first pass", "Graphs + DP foundation", "Full-stack project ready", "Ek ML project complete", "Core CS first pass", "Internship applications active", "Resume draft ready"],
+    note: "ML genuinely pasand aaye toh depth; nahi toh SDE path — dono sahi hain."
+  },
+  {
+    id: "s7", phase: "7th semester", goal: "PLACEMENTS — interviews + applications",
+    priority: ["DSA revision mode (1-2 mixed/day, timed)", "Interview prep (tech + HR + projects)", "On-campus + off-campus applications", "Resume iterations"],
+    dsa: ["Mixed revision: arrays, strings, binary search, LL, stack/queue, trees, graphs, DP, greedy, heaps", "Previously failed questions dobara", "Timed practice"],
+    dev: ["Project explanation practice (kyun banaya, contribution, stack choice, challenges, limitations)", "OA practice: timed coding + aptitude + SQL"],
+    extras: ["HR/behavioral: intro, conflict, failure, teamwork — genuine answers", "On-campus: placement cell rules samjho (offer policy!)", "Off-campus: career pages, LinkedIn, alumni referrals", "Selective hackathons/OSS — ab selection matters"],
+    checkpoints: ["Multiple applications", "OA/interview experience", "Stronger resume (feedback se)", "Offer — ya process continues"],
+    note: "Offer na milna capability proof nahi — market/timing bhi matter karta hai."
+  },
+  {
+    id: "s8", phase: "8th semester", goal: "Offer joining prep YA continued search + final year project",
+    priority: ["Offer letter samjho (fixed/variable/benefits/bond)", "Joining documents", "Final-year project", "Role-relevant skill revision"],
+    dsa: ["Weak topics + role-relevant revision"],
+    dev: ["Professional communication + collaboration"],
+    extras: ["Agar offer nahi: resume review, rejection patterns, mocks, off-campus continue, seniors se guidance"],
+    checkpoints: ["Offer decision clear", "Final-year project done", "Joining ready ya next plan ready"],
+    note: "Sirf CTC mat dekho — role, location, learning, clauses sab dekho."
+  }
+];
+DATA.weekSchedule = {
+  college: [["Monday", "DSA + development"], ["Tuesday", "DSA + development + core CS"], ["Wednesday", "DSA + project"], ["Thursday", "DSA + development + core CS"], ["Friday", "DSA revision + project"], ["Saturday", "Project + open source/hackathon"], ["Sunday", "DSA revision + applications + rest"]],
+  daily: [["DSA", "1.5 hrs"], ["Development / ML", "1-1.5 hrs"], ["Core CS", "30-45 min"], ["Revision / opportunities", "15-30 min"]],
+  holiday: [["DSA + revision", "2 hrs"], ["Development / project", "2-2.5 hrs"], ["Core CS / ML", "1-1.5 hrs"], ["Applications / planning", "30 min"]],
+  nots: ["Sirf question count chase mat karo", "Roz nayi language mat start karo", "Ek saath sab kuch mat seekho (React+ML+cloud+blockchain)", "Certificates collect karna goal nahi", "Copy projects resume mein mat daalo", "Meaningless PR count mat chase karo", "Har weekend hackathon = burnout", "Applications final year tak postpone mat karo", "CGPA ignore mat karo", "Dusron ke packages se panic mat karo"]
+};

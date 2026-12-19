@@ -111,6 +111,7 @@
       profile: { year: 2, gradYear: 2029, women: true, cgpaBand: "8" },
       doneRem: {},
       freezes: {},
+      journey: { phase: "s4", checks: {} },
       papers: [],
       subTargets: [],
       starStories: [],
@@ -147,6 +148,8 @@
   if (!state.liveRem) state.liveRem = {};
   if (!state.li) state.li = {};
   if (!state.freezes) state.freezes = {};
+  if (!state.journey) state.journey = { phase: "s4", checks: {} };
+  if (!state.journey.checks) state.journey.checks = {};
   if (!state.papers) state.papers = [];
   if (!state.subTargets) state.subTargets = [];
   if (!state.contacts) state.contacts = [];
@@ -1549,6 +1552,8 @@
     h += '<span class="brand-word">AEVUM<span class="lux-dot">.</span></span><span class="brand-tag">ENDLESS BY DESIGN &#8734;</span></div>';
     h += '<div class="greet-min"><span class="gm-main">' + esc(greet()) + ", " + esc((state.profile || {}).name || "Vanshika") + '</span>';
     h += '<span class="gm-stats">' + esc(today) + " &#8734; streak <b>" + sk + "</b> &#183; <b>" + totalSolved() + "</b>/455 &#183; W" + planWeek() + "</span></div>";
+    var curPhase = DATA.journey.filter(function (j) { return j.id === state.journey.phase; })[0] || DATA.journey[0];
+    h += '<div class="alert-line">&#128205; <b>' + esc(curPhase.phase) + '</b> — ' + esc(curPhase.goal) + ' <a href="#/journey" style="float:right">poora roadmap &#8594;</a></div>';
     h += '<div class="mini-links"><a href="#/sheet">DSA</a> &#183; <a href="#/interviewkit">Interviews</a> &#183; <a href="#/apply">Opportunities</a> &#8734; <a href="#/tracker">Applications</a> &#8734; <a href="#/copilot">Copilot</a></div>';
     if (exm.on) h += '<div class="alert-line">&#128218; Exam mode — ' + esc((exm.exams[0] || {}).name || "papers") + " paas hai, halka load</div>";
     exAlerts.forEach(function (ex) {
@@ -2427,6 +2432,62 @@
     });
     h += "</div>";
     document.getElementById("page-copilot").innerHTML = h;
+    save();
+  }
+  function renderJourney() {
+    var h = head("journey &#8734; endless", 'My <span class="accent">journey</span>.', "4th sem se 8th sem tak — tumhara apna roadmap. Ye direction hai, strict deadline nahi — exams aur speed ke according adjust karo.");
+    var curJ = DATA.journey.filter(function (j) { return j.id === state.journey.phase; })[0] || DATA.journey[0];
+    h += '<div class="card"><div class="card-title"><h2>Abhi kis phase mein ho?</h2><span class="tag">' + esc(curJ.phase) + "</span></div>";
+    h += '<div class="row" style="margin-top:8px">';
+    DATA.journey.forEach(function (j) {
+      h += '<button class="chip' + (state.journey.phase === j.id ? " on" : "") + '" data-action="setphase" data-p="' + j.id + '">' + esc(j.phase) + "</button>";
+    });
+    h += "</div>";
+    h += '<div class="sub" style="margin-top:8px"><b>Is phase ka goal:</b> ' + esc(curJ.goal) + " &#183; top priorities: " + esc(curJ.priority.slice(0, 3).join(" &#8594; ")) + "</div></div>";
+
+    DATA.journey.forEach(function (j) {
+      var jck = state.journey.checks || {};
+      var dTotal = j.checkpoints.length, dDone = 0;
+      j.checkpoints.forEach(function (c, ci) { if (jck[j.id + "-" + ci]) dDone++; });
+      h += '<div class="card' + (j.id === state.journey.phase ? " focus" : "") + '"><div class="card-title"><h2>' + esc(j.phase) + "</h2>" + (j.id === state.journey.phase ? '<span class="tag">ABHI YAHAN</span>' : '<span class="tag">' + dDone + "/" + dTotal + "</span>") + "</div>";
+      h += '<div class="sub"><b>Goal:</b> ' + esc(j.goal) + "</div>";
+      h += '<div class="tgroup">PRIORITY ORDER</div>';
+      j.priority.forEach(function (p, i) {
+        h += '<div class="item" style="padding:8px 4px"><div class="grow"><div class="d">' + (i + 1) + ". " + esc(p) + "</div></div></div>";
+      });
+      [["dsa", "DSA topics"], ["dev", "Development / ML"], ["extras", "Extras (hackathons, OSS, applications)"]].forEach(function (sec) {
+        if (!j[sec[0]] || !j[sec[0]].length) return;
+        h += '<div class="tgroup">' + sec[1] + "</div>";
+        j[sec[0]].forEach(function (line) {
+          h += '<div class="item" style="padding:7px 4px"><div class="grow"><div class="d">&#8734; ' + esc(line) + "</div></div></div>";
+        });
+      });
+      h += '<div class="tgroup">CHECKPOINTS &#183; ' + dDone + "/" + dTotal + " done</div>";
+      j.checkpoints.forEach(function (c, ci) {
+        var key = j.id + "-" + ci, on = !!jck[key];
+        h += '<div class="item' + (on ? " done" : "") + '"><div class="check' + (on ? " on" : "") + '" data-action="journeycheck" data-key="' + key + '">' + (on ? "&#10003;" : "") + "</div>";
+        h += '<div class="grow"><div class="t' + (on ? " done" : "") + '">' + esc(c) + "</div></div></div>";
+      });
+      h += '<div class="sub" style="margin-top:8px">&#128161; ' + esc(j.note) + "</div>";
+      h += "</div>";
+    });
+
+    var ws = DATA.weekSchedule;
+    h += '<div class="card"><div class="card-title"><h2>Weekly schedule</h2><span class="tag">college days 3-4 hrs</span></div>';
+    h += '<div class="tgroup">DAILY SPLIT</div>';
+    ws.daily.forEach(function (d) { h += '<div class="item" style="padding:7px 4px"><div class="grow"><div class="d">' + esc(d[0]) + '</div></div><span class="badge">' + esc(d[1]) + "</span></div>"; });
+    h += '<div class="tgroup">COLLEGE WEEK</div>';
+    ws.college.forEach(function (d) { h += '<div class="item" style="padding:7px 4px"><div class="grow"><div class="d"><b>' + esc(d[0]) + "</b> &#183; " + esc(d[1]) + "</div></div></div>"; });
+    h += '<div class="tgroup">HOLIDAYS (~6 hrs)</div>';
+    ws.holiday.forEach(function (d) { h += '<div class="item" style="padding:7px 4px"><div class="grow"><div class="d">' + esc(d[0]) + '</div></div><span class="badge">' + esc(d[1]) + "</span></div>"; });
+    h += "</div>";
+    h += '<div class="card"><div class="card-title"><h2>Kya NAHI karna</h2><span class="tag">burnout se bacho</span></div>';
+    ws.nots.forEach(function (n) {
+      h += '<div class="item" style="padding:7px 4px"><div class="grow"><div class="d">&#10060; ' + esc(n) + "</div></div></div>";
+    });
+    h += '<div class="sub" style="margin-top:8px"><b>Final priority map:</b> 4th = foundation &#8594; 5th = full-stack + CS &#8594; 6th = ML + prep &#8594; 7th = placements &#8594; 8th = offer/joining. Ek semester, ek week, ek step. &#8734;</div>';
+    h += "</div>";
+    document.getElementById("page-journey").innerHTML = h;
     save();
   }
   function renderResearch() {
@@ -3809,7 +3870,7 @@
     roadmap: "Roadmap", plan: "Plan", review: "Review · DRIFT.", ppo: "PPO & Network",
     apply: "Apply", tracker: "Tracker",
     hackathons: "Hackathons · ORBIT.", opensource: "Open Source · BEYOND.", content: "Content · AEVUM.",
-    checklists: "Checklists", settings: "Settings", profile: "Profile", research: "Research", copilot: "AI Copilot"
+    checklists: "CheckLists", settings: "Settings", profile: "Profile", research: "Research", copilot: "AI Copilot", journey: "My Journey"
   };
   var RENDER = {
     aipath: renderAiPath,
@@ -3825,10 +3886,11 @@
     home: renderHome, sheet: renderSheet, cscore: renderCscore, skills: renderSkills, projects: renderProjects, roadmap: renderRoadmap, ppo: renderPpo,
     roadmap: renderRoadmap, plan: renderPlan, review: renderReview, cscore: renderCscore, ppo: renderPpo, apply: renderApply, tracker: renderTracker,
     hackathons: renderHackathons, opensource: renderOpensource, content: renderContent,
-    checklists: renderChecklists, settings: renderSettings, profile: renderProfile, research: renderResearch, copilot: renderCopilot
+    checklists: renderChecklists, settings: renderSettings, profile: renderProfile, research: renderResearch, copilot: renderCopilot, journey: renderJourney
   };
   var NAV_TREE = [
     { icon: "&#9679;", label: "Home", href: "#/home", key: "home" },
+    { icon: "&#9678;", label: "My Journey", href: "#/journey", key: "journey" },
     { icon: "&#10022;", label: "Copilot", href: "#/copilot", key: "copilot" },
     { group: "LEARN &#8734;" },
     { icon: "&#9783;", label: "DSA", href: "#/sheet", key: "sheet" },
@@ -3880,7 +3942,7 @@
     el.innerHTML = h;
   }
 
-  var PAGE_GROUP = { sheet: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me", research: "arena", copilot: "home" };
+  var PAGE_GROUP = { sheet: "loop", cscore: "loop", aiml: "loop", genai: "loop", agents: "loop", rag: "loop", sysd: "loop", hrprep: "loop", projects: "forge", skills: "forge", apply: "career", prep: "career", interviewkit: "career", tracker: "career", ppo: "career", roadmap: "plan", plan: "plan", review: "plan",     apex: "me", content: "me", checklists: "me", settings: "me", profile: "me", research: "arena", copilot: "home", journey: "plan" };
   function route() {
     var name = (location.hash || "#/home").replace("#/", "").split("?")[0];
     if (!RENDER[name]) name = "home";
@@ -3982,6 +4044,14 @@
       save(); renderPrep(); toast("Resume version added ✓");
     } else if (a === "delresume") {
       state.resumes.splice(+t.getAttribute("data-i"), 1); save(); renderPrep();
+    } else if (a === "setphase") {
+      state.journey.phase = t.getAttribute("data-p");
+      save(); renderJourney(); toast("Phase set: " + t.getAttribute("data-p") + " ✓");
+    } else if (a === "journeycheck") {
+      var jk = t.getAttribute("data-key");
+      if (!state.journey.checks) state.journey.checks = {};
+      state.journey.checks[jk] = !state.journey.checks[jk];
+      save(); renderJourney();
     } else if (a === "rescheck") {
       var rkey = t.getAttribute("data-key");
       state.checks.research[rkey] = !state.checks.research[rkey];
