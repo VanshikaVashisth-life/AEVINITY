@@ -843,3 +843,14 @@ canvas,img{max-width:100%;border-radius:12px}
 .alert-line.red{border-left-color:#DC2626}
 .sig{opacity:.65;font-size:17px;padding:18px 0 6px}
 .quicklinks{display:none}
+
+/* ================= INFINITY IDENTITY + CLUSTER TABS ================= */
+.brand-line{display:flex;align-items:center;gap:10px;margin:2px 2px 8px}
+.brand-word{font-family:var(--display);font-size:19px;font-weight:700;color:#134E4A;letter-spacing:-.01em}
+.brand-tag{font-family:var(--mono);font-size:9px;letter-spacing:.32em;color:#9CA3AF}
+.cluster-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.ctab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  padding:8px 14px;border-radius:99px;border:1px solid #E7E0D6;color:#6B7280;background:#fff;
+  transition:all .16s var(--ease)}
+.ctab:hover{border-color:#0F766E;color:#0F766E;transform:translateY(-1px)}
+.ctab.on{background:#134E4A;color:#F7F2EA;border-color:#134E4A}

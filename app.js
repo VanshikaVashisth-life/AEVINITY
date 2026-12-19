@@ -512,6 +512,22 @@
       '<div class="sub" style="margin-top:8px">Tip: ATS simple text parse karta hai — fancy columns/graphics mat rakho. Keywords exact form mein daalo (JD mein "Python" hai toh "Python" likho). Missing skills pehle SEEKHO, phir resume mein daalo — warna interview mein pakde jaate.</div>';
   }
 
+  /* ---------- cluster tabs (one nav item, tabs inside) ---------- */
+  function clusterTabs(active) {
+    var sets = {
+      learn: [["aipath", "AI Path"], ["cscore", "CS Core"]],
+      hired: [["apply", "Opportunities"], ["tracker", "Applications"], ["prep", "Prep & Resume"], ["interviewkit", "Interviews"], ["ppo", "Network"]],
+      grow: [["review", "Review & Analytics"], ["roadmap", "Roadmap & Marks"]]
+    };
+    var group = { aipath: "learn", cscore: "learn", apply: "hired", tracker: "hired", prep: "hired", interviewkit: "hired", ppo: "hired", review: "grow", roadmap: "grow" }[active];
+    if (!group) return "";
+    var h = '<div class="cluster-tabs">';
+    sets[group].forEach(function (it) {
+      h += '<a class="ctab' + (it[0] === active ? " on" : "") + '" href="#/' + it[0] + '">' + it[1] + "</a>";
+    });
+    return h + "</div>";
+  }
+
   /* ---------- optional generative layer for Copilot (approval-gated) ---------- */
   function askAI(q, cb) {
     var L = state.aiLayer || {};
@@ -1545,9 +1561,11 @@
     var exm = examModeInfo();
     var sk = streak();
     var mgTop = milestoneGoal();
+    h += '<div class="brand-line"><svg class="ribbon-ink" viewBox="0 0 120 66" style="width:38px;height:21px" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#99E2D9" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#134E4A" stroke-width="11" stroke-linecap="round"/></svg>';
+    h += '<span class="brand-word">AEVUM<span class="lux-dot">.</span></span><span class="brand-tag">ENDLESS BY DESIGN &#8734;</span></div>';
     h += '<div class="greet-min"><span class="gm-main">' + esc(greet()) + ", " + esc((state.profile || {}).name || "Vanshika") + '</span>';
-    h += '<span class="gm-stats">' + esc(today) + " &#183; streak <b>" + sk + "</b> &#183; <b>" + totalSolved() + "</b>/455 &#183; W" + planWeek() + "</span></div>";
-    h += '<div class="mini-links"><a href="#/sheet">DSA</a> &#183; <a href="#/interviewkit">Interviews</a> &#183; <a href="#/apply">Opportunities</a> &#183; <a href="#/tracker">Applications</a> &#183; <a href="#/copilot">Copilot</a></div>';
+    h += '<span class="gm-stats">' + esc(today) + " &#8734; streak <b>" + sk + "</b> &#183; <b>" + totalSolved() + "</b>/455 &#183; W" + planWeek() + "</span></div>";
+    h += '<div class="mini-links"><a href="#/sheet">DSA</a> &#183; <a href="#/interviewkit">Interviews</a> &#183; <a href="#/apply">Opportunities</a> &#8734; <a href="#/tracker">Applications</a> &#8734; <a href="#/copilot">Copilot</a></div>';
     if (exm.on) h += '<div class="alert-line">&#128218; Exam mode — ' + esc((exm.exams[0] || {}).name || "papers") + " paas hai, halka load</div>";
     exAlerts.forEach(function (ex) {
       var ddx = examDays(ex.date);
@@ -1985,6 +2003,7 @@
     var grade = score >= 80 ? "A — on fire!" : score >= 60 ? "B — solid week" : score >= 40 ? "C — thoda push karo" : "D — fresh start karo";
 
     var h = head("drift. · sunday ritual", "Week <span class='accent'>review</span>.", "3 hisse: (1) numbers khud aa jayenge (2) app bataayegi kahan ho (3) tum 2 min mein apni baat likho. Bas.");
+    h += clusterTabs("review");
 
     /* Sunday ritual — explicit tick, bell auto-clears */
     var sunDone = !!((dayRec(todayKey()).auto || {}).sunday);
@@ -2172,6 +2191,7 @@
   /* ================================================================ APPLY */
   function renderApply() {
     var h = head("career · apply", "Apply <span class='accent'>calendar</span>.", "Kahan, kab, kaise — programs + poora career calendar ek jagah.");
+    h += clusterTabs("apply");
 
     var dl = nextDeadline();
     if (dl) {
@@ -2259,6 +2279,7 @@
   }
   function renderTracker() {
     var h = head("career · tracker", "Application <span class='accent'>tracker</span>.", "Har application yahan daalo. Status tap = aage badhta hai.");
+    h += clusterTabs("tracker");
 
     var counts = { pipeline: 0, applied: 0, interview: 0, offer: 0 };
     state.apps.forEach(function (a) {
@@ -2817,6 +2838,7 @@
     var c = curYM();
     var h = head("plan · sem overview", "Sem-wise <span class='accent'>overview</span>.",
       "Har semester ka POORA snapshot — targets + deadlines + projects + hackathons + women-only opportunities + skills. Sab data se auto-judta hai.");
+    h += clusterTabs("roadmap");
 
     /* Exam tracker */
     var exams = (state.exams || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
@@ -3144,6 +3166,7 @@
     });
     var h = head("loop. · ai path", 'AI <span class="accent">path</span>.',
       "Poora Agentic AI curriculum — 9 stages ka SEQUENCE. Har topic tickable. Jab stage ka window aaye, tab us stage ko kholo.");
+    h += clusterTabs("aipath");
     h += navChips("loop", "aipath");
     h += '<div class="hero"><div class="big">Progress: <span class="accent">' + done + "/" + tot + "</span></div>";
     h += '<div class="bar" style="margin-top:12px"><i style="width:' + Math.round((done / Math.max(1, tot)) * 100) + '%"></i></div>';
@@ -3196,6 +3219,7 @@
   /* ================================================================ CS CORE */
   function renderCscore() {
     var h = head("learn · cs core", "CS <span class='accent'>core</span>.", "Interviews ka ~30% yahin se aata hai. Har subject ke topics tick karo + interview questions practice karo.");
+    h += clusterTabs("cscore");
     var totalDone = 0, totalItems = 0;
 
     DATA.cs.forEach(function (s, si) {
@@ -3232,6 +3256,7 @@
   /* ================================================================ PPO + NETWORK */
   function renderPpo() {
     var h = head("career · ppo & network", "PPO + <span class='accent'>networking</span>.", "Internship se job banane wala playbook + cold DM templates + referral math.");
+    h += clusterTabs("ppo");
 
     h += '<div class="hero"><div class="big">PPO <span class="accent">playbook</span></div>';
     h += '<div class="sub">PPO = performance (40%) + visibility (30%) + relationships (30%). Sirf code accha kaafi nahi.</div></div>';
@@ -3415,6 +3440,7 @@
   function renderPrep() {
     var h = head("career · prep", "Apply <span class='accent'>prep</span>.",
       "Har opportunity ka poora sach: kaise hota hai, kya padhna hai, kya tips. Dashboard saaf — sab kuch yahan hai.");
+    h += clusterTabs("prep");
     h += navChips("career", "prep");
 
     /* Mock interview simulator */
@@ -3553,6 +3579,7 @@
   function renderInterviewKit() {
     var h = head("career · interview kit", 'Interview <span class="accent">kit</span>.',
       "Interview se 1 din pehle aur us din — sab kuch ek jagah. 10 min mein ready.");
+    h += clusterTabs("interviewkit");
     h += navChips("career", "interviewkit");
 
     h += '<div class="card"><div class="card-title"><h2>Interview day checklist</h2></div>';
@@ -3827,20 +3854,14 @@
   var NAV_TREE = [
     { icon: "&#9679;", label: "Home", href: "#/home", key: "home" },
     { icon: "&#10022;", label: "Copilot", href: "#/copilot", key: "copilot" },
-    { group: "LEARN" },
+    { group: "LEARN &#8734;" },
     { icon: "&#9783;", label: "DSA", href: "#/sheet", key: "sheet" },
-    { icon: "&#8734;", label: "AI Path", href: "#/aipath", key: "aipath" },
-    { icon: "&#9638;", label: "CS Core", href: "#/cscore", key: "cscore" },
-    { group: "BUILD" },
+    { icon: "&#8734;", label: "Learn", href: "#/aipath", key: "aipath" },
+    { group: "BUILD &#8734;" },
     { icon: "&#9889;", label: "Projects", href: "#/projects", key: "projects" },
-    { group: "GET HIRED" },
-    { icon: "&#9656;", label: "Opportunities", href: "#/apply", key: "apply" },
-    { icon: "&#9635;", label: "Applications", href: "#/tracker", key: "tracker" },
-    { icon: "&#9998;", label: "Interviews", href: "#/interviewkit", key: "interviewkit" },
-    { icon: "&#128221;", label: "Prep & Resume", href: "#/prep", key: "prep" },
-    { icon: "&#9733;", label: "Network", href: "#/ppo", key: "ppo" },
-    { group: "PLAN" },
-    { icon: "&#9636;", label: "Roadmap & Marks", href: "#/roadmap", key: "roadmap" },
+    { group: "GET HIRED &#8734;" },
+    { icon: "&#9656;", label: "Get Hired", href: "#/apply", key: "apply" },
+    { group: "GROW &#8734;" },
     { icon: "&#8635;", label: "Progress", href: "#/review", key: "review" },
     { icon: "&#9881;", label: "Settings", href: "#/settings", key: "settings" }
   ];

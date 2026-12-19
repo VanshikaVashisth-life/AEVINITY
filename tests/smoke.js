@@ -425,10 +425,21 @@ check('no forced key anymore', !code.includes('Pehle Settings → Copilot AI lay
 // ---- 7t. simplified flat nav + quick links (discoverability) ----
 t.renderSideNav('home');
 const navHtml = els['sideNav'].innerHTML;
-check('nav is FLAT (one level, no nested toggles)', !navHtml.includes('navtoggle') && !navHtml.includes('side-parent'));
-check('nav has clear job-focused items', navHtml.includes('Opportunities') && navHtml.includes('Applications') && navHtml.includes('Interviews') && navHtml.includes('Prep &amp; Resume'));
+check('nav is FLAT + only 8 items', !navHtml.includes('navtoggle') && (navHtml.match(/side-item/g) || []).length <= 8);
+check('nav clusters (Learn/Get Hired/Grow)', navHtml.includes('Get Hired') && navHtml.includes('Learn') && navHtml.includes('Progress'));
 t.renderHome();
 check('home is minimal (no big hero/cards)', !els['page-home'].innerHTML.includes('lux-hero') && !els['page-home'].innerHTML.includes('scard') && els['page-home'].innerHTML.includes('focus-card'));
+
+
+// ---- 7u. infinity identity + cluster tabs ----
+t.renderHome();
+const homeU = els['page-home'].innerHTML;
+check('AEVUM brand back on home (infinity identity)', homeU.includes('brand-line') && homeU.includes('AEVUM') && homeU.includes('ENDLESS BY DESIGN'));
+check('infinity separators in use', homeU.includes('&#8734;'));
+t.renderApply();
+check('cluster tabs on Get Hired pages', els['page-apply'].innerHTML.includes('cluster-tabs') && els['page-apply'].innerHTML.includes('ctab'));
+t.renderReview();
+check('cluster tabs on Progress pages', els['page-review'].innerHTML.includes('cluster-tabs'));
 
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest'];
