@@ -55,11 +55,11 @@ const yk = y.toISOString().slice(0, 10);
 st.daily[yk] = { tasks: [false, false, false], auto: { dsa: true }, win: '', probs: 2 };
 t.renderHome();
 let home = els['page-home'].innerHTML;
-check('slim brand bar (simple + functional)', home.includes('slim-bar') && home.includes('slim-word') && home.includes('AEVUM'));
-check('stats inline in slim bar', home.includes('slim-stats') && home.includes('solved'));
-check('handwritten hello', home.includes('slim-hello'));
-check('freeze control kept', home.includes('freeze'));
-check('stats visible in slim bar', home.includes('slim-stats'));
+check('minimal greeting header', home.includes('greet-min') && home.includes('gm-stats'));
+check('mini text links', home.includes('mini-links'));
+check('one-line alerts (code-ready)', code.includes('alert-line'));
+check('freeze in focus footer', home.includes('freeze'));
+check('stats in greeting line', home.includes('gm-stats'));
 check("Today's focus card", home.includes('focus-card') && home.includes('tasks complete'));
 check('focus rows with chips + time', home.includes('frow') && home.includes('fchip') && /~(25|5|60) min/.test(home));
 check('progress ring', home.includes('class="ring"'));
@@ -213,7 +213,7 @@ const cssB = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
 check('title is AEVUM', idxB.includes('AEVUM') && !/INFINYX(?!\.git)/.test(idxB.replace(/life\/INFINYX/g, '')));
 check('manifest renamed', fs.readFileSync('' + ROOT + '/manifest.webmanifest', 'utf8').includes('AEVUM'));
 check('sw cache renamed (busts old cache)', fs.readFileSync('' + ROOT + '/sw.js', 'utf8').includes('aevum-shell'));
-check('home wordmark AEVUM', home.includes('AEVUM') && !home.includes('INFINYX'));
+check('home clean of old wordmark clutter', !home.includes('INFINYX') && !home.includes('quote-card'));
 
 // ---- 7g. Phase 2+3: DSA strict status + semester workspaces ----
 const allIds = [];
@@ -428,7 +428,7 @@ const navHtml = els['sideNav'].innerHTML;
 check('nav is FLAT (one level, no nested toggles)', !navHtml.includes('navtoggle') && !navHtml.includes('side-parent'));
 check('nav has clear job-focused items', navHtml.includes('Opportunities') && navHtml.includes('Applications') && navHtml.includes('Interviews') && navHtml.includes('Prep &amp; Resume'));
 t.renderHome();
-check('home quick-links for discoverability', els['page-home'].innerHTML.includes('quicklinks') && els['page-home'].innerHTML.includes('DSA solve karo'));
+check('home is minimal (no big hero/cards)', !els['page-home'].innerHTML.includes('lux-hero') && !els['page-home'].innerHTML.includes('scard') && els['page-home'].innerHTML.includes('focus-card'));
 
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest'];

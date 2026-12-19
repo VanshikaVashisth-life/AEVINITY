@@ -1539,45 +1539,21 @@
     var isSunday = new Date().getDay() === 0;
     var revs = dueRevisions();
 
-    /* ---------- slim brand bar (simple + functional) ---------- */
+    /* ---------- minimal header: greeting + links + one alert line ---------- */
     var h = "";
-    h += '<div class="slim-bar">';
-    h += '<svg class="ribbon-ink slim-logo" viewBox="0 0 120 66" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#99E2D9" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#134E4A" stroke-width="11" stroke-linecap="round"/></svg>';
-    h += '<div class="slim-word">AEVUM<span class="lux-dot">.</span></div>';
-    h += '<div class="slim-stats"><b>' + activeDays() + "</b> day &#183; <b>" + totalSolved() + "</b>/455 solved &#183; streak <b>" + streak() + "</b> &#183; Week " + planWeek() + "</div>";
-    h += '<div class="slim-hello">' + esc(today) + " &#183; " + esc(greet()) + "!</div>";
-    h += "</div>";
-
-    /* ---------- quick links — kahan kya hai, ek tap ---------- */
-    h += '<div class="quicklinks">';
-    [["#/sheet", "&#128218; DSA solve karo"], ["#/interviewkit", "&#127908; Interview practice"], ["#/apply", "&#128188; Opportunities"], ["#/tracker", "&#128203; Applications"]].forEach(function (ql2) {
-      h += '<a class="ql" href="' + ql2[0] + '">' + ql2[1] + "</a>";
-    });
-    h += "</div>";
-
-    var sk = streak();
-    if (!dsaDone(rec) && (sk > 0 || dayFrozen(k))) {
-      h += '<div class="row" style="margin:2px 0 10px">';
-      h += '<button class="btn small ' + (dayFrozen(k) ? "primary" : "ghost") + '" data-action="freeze">' + (dayFrozen(k) ? "Rest day ON — hatane ke liye tap" : "Rest day? Streak freeze lagao") + "</button>";
-      h += '<span class="sub">Freezes used: ' + Object.keys(state.freezes).length + "</span></div>";
-    }
     var exAlerts = (state.exams || []).filter(function (ex) { return !ex.done && examDays(ex.date) >= 0 && examDays(ex.date) <= 3; });
+    var exm = examModeInfo();
+    var sk = streak();
     var mgTop = milestoneGoal();
-    if (mgTop) h += '<div class="mile-strip">&#127919; <b>' + mgTop.target + " problems by " + esc(mgTop.when) + "</b> — " + mgTop.remaining + " bache &#183; " + mgTop.daysLeft + " din &#183; <b>aaj " + mgTop.perDay + " chahiye</b></div>";
-
-    if (isSunday) {
-      h += '<div class="exam-banner sun"><div class="grow"><b>&#9728;&#65039; SUNDAY = REVISION + BACKLOG DAY</b> &#183; sirf due revisions + starred (tricky) problems + week review. AI PATH, FORGE, CAREER &#8212; sab kal (Monday) se fresh.</div>';
-      h += '<a class="btn small ghost" href="#/review">Flashcards</a></div>';
-    }
-    if (exm.on) {
-      h += '<div class="exam-banner"><div class="grow"><b>&#128218; EXAM MODE ON</b> &#183; ' + esc((exm.exams[0] || {}).name || "Papers") + " paas hai &#183; halka load, revision zyada</div>";
-      h += '<a class="btn small ghost" href="#/review">Flashcards</a></div>';
-    }
+    h += '<div class="greet-min"><span class="gm-main">' + esc(greet()) + ", " + esc((state.profile || {}).name || "Vanshika") + '</span>';
+    h += '<span class="gm-stats">' + esc(today) + " &#183; streak <b>" + sk + "</b> &#183; <b>" + totalSolved() + "</b>/455 &#183; W" + planWeek() + "</span></div>";
+    h += '<div class="mini-links"><a href="#/sheet">DSA</a> &#183; <a href="#/interviewkit">Interviews</a> &#183; <a href="#/apply">Opportunities</a> &#183; <a href="#/tracker">Applications</a> &#183; <a href="#/copilot">Copilot</a></div>';
+    if (exm.on) h += '<div class="alert-line">&#128218; Exam mode — ' + esc((exm.exams[0] || {}).name || "papers") + " paas hai, halka load</div>";
     exAlerts.forEach(function (ex) {
       var ddx = examDays(ex.date);
-      h += '<div class="exam-banner red"><div class="grow"><b>EXAM ALERT' + (ddx === 0 ? " &#183; AAJ!" : " &#183; " + ddx + " DIN BAAKI") + "</b> &#183; " + esc(ex.name) + (ex.syl ? " &#183; " + esc(ex.syl) : "") + "</div>";
-      h += '<a class="btn small ghost" href="#/roadmap">Plan</a></div>';
+      h += '<div class="alert-line red">&#9888;&#65039; ' + esc(ex.name) + (ddx === 0 ? " — AAJ!" : " — " + ddx + " din") + (ex.syl ? " &#183; " + esc(ex.syl) : "") + "</div>";
     });
+    if (isSunday) h += '<div class="alert-line">&#9728;&#65039; Sunday = revision + backlog day</div>';
 
     /* ---------- TODAY'S FOCUS ---------- */
     function frow(o) {
@@ -1629,7 +1605,7 @@
     var pct = rows.length ? Math.round(doneN / rows.length * 100) : 0;
     h += '<div class="card focus-card"><div class="fc-head"><div class="grow">';
     h += '<div class="fc-title">Today&#8217;s focus</div>';
-    h += '<div class="fc-sub">' + doneN + " of " + rows.length + " tasks complete</div></div>";
+    h += '<div class="fc-sub">' + doneN + " of " + rows.length + " tasks complete" + (mgTop ? " &#183; &#127919; aaj " + mgTop.perDay + " problems chahiye (" + mgTop.target + " by " + esc(mgTop.when) + ")" : "") + "</div></div>";
     h += '<div class="ring" style="--p:' + pct + '"><span>' + doneN + "/" + rows.length + "</span></div></div>";
     rows.forEach(function (o) {
       if (o.htmlOnly) return;
@@ -1639,6 +1615,7 @@
     h += '<div class="fc-foot">';
     h += '<button class="btn small primary" data-action="timertoggle"><span id="timerDisp">' + fmtTime(timerSec) + "</span> &#183; " + (timerRunning ? "Pause" : "Focus") + "</button>";
     h += '<button class="btn small ghost" data-action="timerreset">Reset</button>';
+    h += '<button class="btn small ' + (dayFrozen(k) ? "primary" : "ghost") + '" data-action="freeze">' + (dayFrozen(k) ? "Rest day ON" : "Rest day?") + "</button>";
     h += '<input class="win-input mini" data-path="daily.' + k + '.win" value="' + esc(rec.win) + '" placeholder="Aaj ka 1% win...">';
     h += '<input class="mini-in" data-path="daily.' + k + '.hours" value="' + esc(rec.hours || "") + '" placeholder="hours">';
     h += "</div>";

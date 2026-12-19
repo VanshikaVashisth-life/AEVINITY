@@ -827,3 +827,19 @@ canvas,img{max-width:100%;border-radius:12px}
 .slim-stats b{color:#0F766E}
 .slim-hello{margin-left:auto;font-family:'Caveat',cursive;font-size:18px;color:#0B5F58}
 .mile-strip{background:#EDF5F3;border:1px solid #D5EDE9;border-radius:12px;padding:10px 14px;font-size:12.5px;color:#1F2937;margin-bottom:14px}
+
+/* ================= EXTREME MINIMAL (v3) ================= */
+.card{box-shadow:none;border-radius:12px;border-color:#E7E0D6}
+.greet-min{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:2px 2px 6px}
+.gm-main{font-family:var(--display);font-size:20px;font-weight:700;color:#1F2937}
+.gm-stats{font-family:var(--mono);font-size:11px;color:#6B7280}
+.gm-stats b{color:#0F766E}
+.mini-links{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:#9CA3AF;margin:0 2px 14px}
+.mini-links a{color:#0F766E;font-weight:700}
+.mini-links a:hover{color:#0B5F58;text-decoration:underline}
+.alert-line{background:#fff;border:1px solid #E7E0D6;border-left:3px solid #0F766E;border-radius:10px;
+  padding:9px 13px;font-size:12.5px;color:#1F2937;margin-bottom:10px}
+.alert-line.red{border-left-color:#DC2626}
+.sig{opacity:.65;font-size:17px;padding:18px 0 6px}
+.quicklinks{display:none}
