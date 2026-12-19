@@ -864,3 +864,16 @@ canvas,img{max-width:100%;border-radius:12px}
 .scards .scard, .slim-bar, .greet-min .gm-main{color:#E8EEF7}
 .taskexp{background:#16283F;border-color:#243954}
 html{background:#0C1A2D}
+
+
+/* ================= VISIBILITY POLISH (dark theme legibility) ================= */
+.fcheck, .box, .check{border:2px solid #6E90BC !important;background:transparent}
+.frow.done .fcheck, .task.done .box, .check.on{background:#7EB0EE !important;border-color:#7EB0EE !important;color:#0C1A2D !important}
+.side-ico{background:#223753 !important;color:#BFDBFE !important;width:24px;height:24px;border-radius:7px}
+.side-nav a{padding:8px 12px}
+.side-group{margin-top:12px}
+.fchip{background:#223753;border-color:#2A4160;color:#BFDBFE}
+.badge{background:#223753;border-color:#2A4160;color:#BFDBFE}
+.badge.amber{background:#8A6D2F;border-color:#8A6D2F;color:#FBF7EE}
+.badge.green{background:#1E4D45;border-color:#1E4D45;color:#A7E8CF}
+.badge.red{background:#5A2B2B;border-color:#5A2B2B;color:#F5B5B5}

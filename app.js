@@ -1588,7 +1588,8 @@
     var rows = [], doneN = 0;
     function push(o) { rows.push(o); if (o.done) doneN++; }
 
-    var showQ = isSunday ? dsaQ.filter(function (tp) { return (state.dsa.stars || {})[tp.id]; }) : dsaQ;
+    var showQ = isSunday ? dsaQ.filter(function (tp) { return (state.dsa.stars || {})[tp.id]; }) : dsaQ.slice(0, 3);
+    var hiddenQ = isSunday ? 0 : Math.max(0, dsaQ.length - 3);
     showQ.forEach(function (tp) {
       push({ done: !!state.dsa.probs[tp.id], act: "probcheck", k: 'data-id="' + esc(tp.id) + '"', title: esc(tp.p.t), chip: isSunday ? "REVISION · STARRED" : "PROBLEM", time: "~25 min", link: "#/sheet" });
     });
