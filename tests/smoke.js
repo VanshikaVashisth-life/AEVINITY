@@ -150,7 +150,7 @@ check('today gold ring marker', revHtml.includes('calcell') && code.includes('c2
 check('scale labels for levels', revHtml.includes('8+ pts/day'));
 check('premium copy (blue ramp)', revHtml.includes('Contribution journey') && revHtml.includes('gold ring'));
 const rcCss = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
-check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#AFC6E0}') && rcCss.includes('.calcell.l4{background:#1C3B63}'));
+check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#93C5FD') && rcCss.includes('.calcell.l4{background:#1E3A8A'));
 check('empty cells distinct', rcCss.includes('.calcell.l0{background:#EEF2F9'));
 check('hover pop on cells', rcCss.includes('.calcell:hover'));
 
@@ -420,6 +420,15 @@ check('smart error mapping (401/404/429)', code.includes('Rate limit') && code.i
 check('keyless AI default (pollinations)', code.includes('text.pollinations.ai/openai') && code.includes('isPoll'));
 check('rule-based fallback on AI failure', code.includes('AI offline — rule-based jawab'));
 check('no forced key anymore', !code.includes('Pehle Settings → Copilot AI layer mein key daalo'));
+
+
+// ---- 7t. simplified flat nav + quick links (discoverability) ----
+t.renderSideNav('home');
+const navHtml = els['sideNav'].innerHTML;
+check('nav is FLAT (one level, no nested toggles)', !navHtml.includes('navtoggle') && !navHtml.includes('side-parent'));
+check('nav has clear job-focused items', navHtml.includes('Opportunities') && navHtml.includes('Applications') && navHtml.includes('Interviews') && navHtml.includes('Prep &amp; Resume'));
+t.renderHome();
+check('home quick-links for discoverability', els['page-home'].innerHTML.includes('quicklinks') && els['page-home'].innerHTML.includes('DSA solve karo'));
 
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest'];
