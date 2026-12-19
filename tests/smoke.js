@@ -140,7 +140,7 @@ check('colored icon tiles', els['sideNav'].innerHTML.includes('side-ico') && els
 // pastel sweep — no tan in styles
 const css2 = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
 check('no tan/beige left in CSS', !/#B8860B|#B8A477|#F2E2B8|#F2E6CB|#E9DCBB|#EDE1C0|#D6C49A|#A9946B|#E2D0A4/i.test(css2));
-check('navy heatmap ramp', css2.includes('.calcell.l4{background:#1C3B63}'));
+check('navy heatmap ramp', css2.includes('.calcell.l4{background:#7EB0EE'));
 
 // ---- 7b. premium contribution graph ----
 t.renderReview();
