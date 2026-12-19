@@ -151,7 +151,7 @@ check('scale labels for levels', revHtml.includes('8+ pts/day'));
 check('premium copy (blue ramp)', revHtml.includes('Contribution journey') && revHtml.includes('gold ring'));
 const rcCss = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
 check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#2A4160') && rcCss.includes('.calcell.l4{background:#7EB0EE'));
-check('empty cells distinct', rcCss.includes('.calcell.l0{background:#EEF2F9'));
+check('empty cells distinct', rcCss.includes('.calcell.l0{background:#1B2E48'));
 check('hover pop on cells', rcCss.includes('.calcell:hover'));
 
 // ---- 7c. accordion behavior (sem cards closed by default) ----
