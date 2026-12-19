@@ -510,6 +510,13 @@ check('daily target input RESTORED', hw.includes('data-path="dsa.dailyTarget"'))
 check('problems capped at 3 visible', (hw.match(/PROBLEM · STEP|REVISION · STARRED/g) || []).length <= 3 || (hw.match(/data-action="probcheck"/g) || []).length <= 3);
 check('hidden queue note', hw.includes('queue mein hain') || (t.dsaDaily().length <= 3));
 
+
+// ---- 8a. layout integrity (regression: sidebar must stay fixed) ----
+const cssL = fs.readFileSync(ROOT + '/styles.css', 'utf8');
+const sideRule = (cssL.match(/\.sidebar\{[^}]*\}/) || [''])[0];
+check('sidebar is position:fixed (not flowing to top)', sideRule.includes('position:fixed') && sideRule.includes('width:264px'));
+check('main-wrap offset for sidebar', cssL.includes('.main-wrap{margin-left:264px'));
+
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest', 'setphase', 'journeycheck', 'unitstate', 'unitev', 'unitevdel', 'addexp', 'delexp', 'gsoccheck'];
 check('all shell handlers wired', H.every(hh => code.includes('a === "' + hh + '"')));

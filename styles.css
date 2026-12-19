@@ -23,8 +23,10 @@ a{color:var(--gold);text-decoration:none}
 ::-webkit-scrollbar-thumb{background:#3B5479;border-radius:8px}
 
 /* ================= SIDEBAR — beige paper ================= */
-.sidebar{background:linear-gradient(180deg,#303A5A,#2A3350);
-  border-right:1px solid var(--line);display:flex;flex-direction:column;
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:264px;z-index:90;
+  background:#2A3350;
+  border-right:1px solid #4A5578;display:flex;flex-direction:column;
 }
 .side-brand{display:flex;align-items:center;gap:12px;padding:22px 18px 16px}
 .logo{background:var(--ink2);color:var(--paper);font-weight:900;font-size:15px;
