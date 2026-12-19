@@ -150,7 +150,7 @@ check('today gold ring marker', revHtml.includes('calcell') && code.includes('c2
 check('scale labels for levels', revHtml.includes('8+ pts/day'));
 check('premium copy (blue ramp)', revHtml.includes('Contribution journey') && revHtml.includes('gold ring'));
 const rcCss = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
-check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#DBEAFE') && rcCss.includes('.calcell.l4{background:#16324C'));
+check('high-contrast ramp', rcCss.includes('.calcell.l1{background:#2A4160') && rcCss.includes('.calcell.l4{background:#4A79B8'));
 check('empty cells distinct', rcCss.includes('.calcell.l0{background:#EEF2F9'));
 check('hover pop on cells', rcCss.includes('.calcell:hover'));
 
@@ -166,7 +166,7 @@ check('marks-calc sems closed by default (0 auto-open)', openDetails === 0);
 check('semopen toggle wired', code.includes('gpaOpenSem === sio'));
 const rcCss2 = fs.readFileSync('' + ROOT + '/styles.css', 'utf8');
 check('frosted topbar', rcCss2.includes('backdrop-filter') && rcCss2.includes('.top{'));
-check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#16324C'));
+check('premium rhythm + tables + chips', rcCss2.includes('.card+.card{margin-top:16px}') && rcCss2.includes('th{font-family:var(--mono)') && rcCss2.includes('.chip.on{background:#8AB4E8'));
 
 // ---- 7d. sunday ritual tick clears bell ----
 st.daily = {};

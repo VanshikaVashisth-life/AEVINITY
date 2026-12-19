@@ -630,7 +630,7 @@
       '<div class="item"><div class="grow"><div class="d">− Income tax (new regime · on taxable ' + r2(taxable) + ")</div></div><div class=\"t\">" + r2(tax) + "</div></div>" +
       '<div class="item"><div class="grow"><div class="d">− Professional tax (approx)</div></div><div class="t">' + r2(pt) + "</div></div>" +
       '<div class="item"><div class="grow"><div class="t">Annual take-home</div></div><div class="t">' + r2(annual) + "</div></div>" +
-      '<div class="item"><div class="grow"><div class="t">Monthly in-hand ≈</div></div><div class="t" style="color:#059669;font-size:16px">' + r2(monthly) + "</div></div>" +
+      '<div class="item"><div class="grow"><div class="t">Monthly in-hand ≈</div></div><div class="t" style="color:#34D399;font-size:16px">' + r2(monthly) + "</div></div>" +
       '<div class="sub" style="margin-top:8px">FY 2026-27 new regime: slabs 0-4L nil · 4-8L 5% · 8-12L 10% · 12-16L 15% · 16-20L 20% · 20-24L 25% · 24L+ 30% · std deduction &#8377;75k · &#8377;12L tak zero tax. Assumptions: basic = ' + Math.round(basicPct * 100) + "% of CTC, employer PF 12%, gratuity 4.81%. Bonus/RSU alag se add karo.</div>";
   }
 
@@ -784,7 +784,7 @@
     var tb = TYPE_BADGE[d.type] || "";
     var h = '<div class="item"><div class="grow">';
     h += '<div class="m">' + esc(d.type || "PLAN") + " · by " + esc(d.to) + " · " + (days < 0 ? "window passed" : days === 0 ? "ABHI" : "in " + days + " days") + "</div>";
-    h += '<div class="t"' + (urgent ? ' style="color:#DC2626"' : "") + ">" + esc(d.title) + "</div>";
+    h += '<div class="t"' + (urgent ? ' style="color:#F87171"' : "") + ">" + esc(d.title) + "</div>";
     h += '<div class="d">' + provBadge(d.key) + (isEligible(d.key) ? " &#183; &#9989; 2029 batch eligible" : " &#183; &#9888;&#65039; batch/year check karo") + "</div></div>";
     if (d.link) h += '<span class="btn small ' + (urgent ? "primary" : "ghost") + '" data-action="openlink" data-url="' + esc(d.link) + '">Open &#8599;</span>';
     return h + "</div>";
@@ -1254,11 +1254,11 @@
     data.forEach(function (b, i) {
       var h2 = Math.round((H - pad * 2) * (b.n / max));
       var x = pad + i * bw + bw * 0.18, y = H - pad - h2;
-      ctx.fillStyle = i === data.length - 1 ? "#DC2626" : "#1F2937";
+      ctx.fillStyle = i === data.length - 1 ? "#F87171" : "#E8EEF7";
       ctx.fillRect(x, y, bw * 0.64, Math.max(2, h2));
-      ctx.fillStyle = "#1F2937"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+      ctx.fillStyle = "#E8EEF7"; ctx.font = "10px monospace"; ctx.textAlign = "center";
       ctx.fillText(String(b.n), x + bw * 0.32, y - 4);
-      ctx.fillStyle = "#6B7280";
+      ctx.fillStyle = "#93A4BC";
       ctx.fillText(b.label, x + bw * 0.32, H - 10);
     });
   }
@@ -1285,32 +1285,32 @@
       var x = cv.getContext("2d");
       var ps = paceStats(), mg = milestoneGoal();
       x.fillStyle = "#17252A"; x.fillRect(0, 0, 1000, 1250);
-      x.strokeStyle = "#2563EB"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
-      x.fillStyle = "#2563EB"; x.font = "bold 48px Georgia";
+      x.strokeStyle = "#6FA0DA"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
+      x.fillStyle = "#6FA0DA"; x.font = "bold 48px Georgia";
       x.fillText("∞ AEVUM", 72, 132);
-      x.fillStyle = "#FFFFFF"; x.font = "22px monospace";
+      x.fillStyle = "#14243B"; x.font = "22px monospace";
       x.fillText("E N D L E S S   B Y   D E S I G N", 72, 172);
-      x.fillStyle = "#FFFFFF"; x.font = "bold 78px Georgia";
+      x.fillStyle = "#14243B"; x.font = "bold 78px Georgia";
       x.fillText("Day " + activeDays(), 72, 310);
-      x.fillStyle = "#2563EB"; x.font = "28px monospace";
+      x.fillStyle = "#6FA0DA"; x.font = "28px monospace";
       x.fillText("streak " + streak() + " din  ·  " + totalSolved() + "/455 problems", 72, 362);
       x.fillStyle = "#3A4E6B"; x.fillRect(72, 400, 856, 32);
-      x.fillStyle = "#2563EB"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
+      x.fillStyle = "#6FA0DA"; x.fillRect(72, 400, 856 * Math.min(1, totalSolved() / 455), 32);
       var cells = [["Week", String(planWeek())], ["Posts", String(state.mad.day)], ["Revisions", String(state.revDoneCount || 0)], ["Level", "L" + (Math.floor(journeyPoints() / 30) + 1)]];
       cells.forEach(function (c2, i2) {
         var cx = 72 + i2 * 214;
-        x.fillStyle = "#FFFFFF"; x.font = "bold 40px Georgia";
+        x.fillStyle = "#14243B"; x.font = "bold 40px Georgia";
         x.fillText(c2[1], cx, 530);
-        x.fillStyle = "#2563EB"; x.font = "18px monospace";
+        x.fillStyle = "#6FA0DA"; x.font = "18px monospace";
         x.fillText(c2[0].toUpperCase(), cx, 562);
       });
-      x.fillStyle = "#FFFFFF"; x.font = "26px monospace";
+      x.fillStyle = "#14243B"; x.font = "26px monospace";
       if (mg) x.fillText(" " + mg.target + " problems by " + mg.when + " — aaj " + mg.perDay + " chahiye", 72, 680);
       if (ps.eta) x.fillText(" Is pace pe A2Z complete: " + ps.eta, 72, 730);
       x.fillText(" Trend: " + ps.trend + "  ·  consistency " + ps.consistency + "%", 72, 780);
-      x.fillStyle = "#2563EB"; x.font = "italic 26px Georgia";
+      x.fillStyle = "#6FA0DA"; x.font = "italic 26px Georgia";
       x.fillText("Complete hona zaroori nahi, chalta rehna zaroori hai.", 72, 1120);
-      x.fillStyle = "#FFFFFF"; x.font = "20px monospace";
+      x.fillStyle = "#14243B"; x.font = "20px monospace";
       x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  aevum-eternity.vercel.app", 72, 1165);
       cv.toBlob(function (blob) {
         var url = URL.createObjectURL(blob), link = document.createElement("a");
@@ -1560,7 +1560,7 @@
     var exm = examModeInfo();
     var sk = streak();
     var mgTop = milestoneGoal();
-    h += '<div class="brand-line"><svg class="ribbon-ink" viewBox="0 0 120 66" style="width:38px;height:21px" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#DBEAFE" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#16324C" stroke-width="11" stroke-linecap="round"/></svg>';
+    h += '<div class="brand-line"><svg class="ribbon-ink" viewBox="0 0 120 66" style="width:38px;height:21px" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#22405F" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#8AB4E8" stroke-width="11" stroke-linecap="round"/></svg>';
     h += '<span class="brand-word">AEVUM<span class="lux-dot">.</span></span><span class="brand-tag">ENDLESS BY DESIGN &#8734;</span></div>';
     h += '<div class="greet-min"><span class="gm-main">' + esc(greet()) + ", " + esc((state.profile || {}).name || "Vanshika") + '</span>';
     h += '<span class="gm-stats">' + esc(today) + " &#8734; streak <b>" + sk + "</b> &#183; <b>" + totalSolved() + "</b>/455 &#183; W" + planWeek() + "</span></div>";
@@ -1582,6 +1582,7 @@
         '<span class="ftxt"><b>' + o.title + "</b><span class=\"fmeta\">" +
         (o.chip ? '<span class="fchip">' + o.chip + "</span>" : "") +
         (o.time ? '<span class="ftime">&#9201; ' + o.time + "</span>" : "") +
+        (o.link ? '<a class="fmini" href="' + o.link + '">kholo &#8594;</a>' : "") +
         "</span></span>" + (o.right || "") + "</div>";
     }
     var rows = [], doneN = 0;
@@ -1589,27 +1590,27 @@
 
     var showQ = isSunday ? dsaQ.filter(function (tp) { return (state.dsa.stars || {})[tp.id]; }) : dsaQ;
     showQ.forEach(function (tp) {
-      push({ done: !!state.dsa.probs[tp.id], act: "probcheck", k: 'data-id="' + esc(tp.id) + '"', title: esc(tp.p.t), chip: isSunday ? "REVISION · STARRED" : "PROBLEM", time: "~25 min" });
+      push({ done: !!state.dsa.probs[tp.id], act: "probcheck", k: 'data-id="' + esc(tp.id) + '"', title: esc(tp.p.t), chip: isSunday ? "REVISION · STARRED" : "PROBLEM", time: "~25 min", link: "#/sheet" });
     });
     aiQ.slice(0, aiCap).forEach(function (q) {
       var exk2 = "exp-ai-" + q.key;
-      push({ done: false, pending: q.date !== todayKey(), act: "aitick", k: 'data-key="' + esc(q.key) + '"', title: esc(q.topic), chip: "AI PATH", time: "~45 min",
+      push({ done: false, pending: q.date !== todayKey(), act: "aitick", k: 'data-key="' + esc(q.key) + '"', title: esc(q.topic), chip: "AI PATH", time: "~45 min", link: "#/aipath",
         right: '<span class="fbtn" data-action="taskexp" data-key="' + exk2 + '">' + (expTask === exk2 ? "&#9650; Band" : "Kaise?") + "</span>",
         expAfter: expTask === exk2 ? '<div class="taskexp">' + esc(topicGuide(q.topic, q.where)) + '<br><b>&#10003; tick = AI PATH page mein bhi auto-tick + revision schedule.</b></div>' : "" });
     });
     bQueue.slice(0, bCap).forEach(function (q) {
       var exk3 = "exp-b-" + q.key;
-      push({ done: false, pending: q.date !== todayKey(), act: "buildtask", k: 'data-key="' + esc(q.key) + '"', title: esc(q.task), chip: "FORGE", time: "~40 min",
+      push({ done: false, pending: q.date !== todayKey(), act: "buildtask", k: 'data-key="' + esc(q.key) + '"', title: esc(q.task), chip: "FORGE", time: "~40 min", link: "#/projects",
         right: '<span class="fbtn" data-action="taskexp" data-key="' + exk3 + '">' + (expTask === exk3 ? "&#9650; Band" : "Kaise?") + "</span>",
         expAfter: expTask === exk3 ? '<div class="taskexp">' + buildHow(q.task) + "</div>" : "" });
     });
     if (!isSunday) {
-      push({ done: !!rec.auto.career, act: "task", k: 'data-k="career"', title: confirmed.length ? "Apply / track " + confirmed.length + " live opportunities" : "Networking: 1 connect + 1 DM", chip: "CAREER", time: "~20 min" });
-      push({ done: !!rec.auto.mad, act: "task", k: 'data-k="mad"', title: "LOOP. post + 1 connect + 1 problem explain", chip: "DRIFT", time: "~10 min" });
+      push({ done: !!rec.auto.career, act: "task", k: 'data-k="career"', title: confirmed.length ? "Apply / track " + confirmed.length + " live opportunities" : "Networking: 1 connect + 1 DM", chip: "CAREER", time: "~20 min", link: "#/apply" });
+      push({ done: !!rec.auto.mad, act: "task", k: 'data-k="mad"', title: "LOOP. post + 1 connect + 1 problem explain", chip: "DRIFT", time: "~10 min", link: "#/ppo" });
     }
-    if (isSunday) push({ done: !!rec.auto.sunday, act: "task", k: 'data-k="sunday"', title: "GitHub weekly push + Review + content plan", chip: "SUNDAY", time: "~60 min" });
+    if (isSunday) push({ done: !!rec.auto.sunday, act: "task", k: 'data-k="sunday"', title: "GitHub weekly push + Review + content plan", chip: "SUNDAY", time: "~60 min", link: "#/review" });
     revs.slice(0, isSunday ? 5 : 3).forEach(function (r2) {
-      push({ done: false, act: "revdone", k: 'data-key="' + esc(r2.key) + '"', title: "Review: " + esc(r2.r.label), chip: "REVIEW", time: "~5 min",
+      push({ done: false, act: "revdone", k: 'data-key="' + esc(r2.key) + '"', title: "Review: " + esc(r2.r.label), chip: "REVIEW", time: "~5 min", link: "#/review",
         right: '<span class="fbtn" data-action="revforget" data-key="' + esc(r2.key) + '">Nahi yaad</span>' });
     });
     (rec.custom || []).forEach(function (ct, ci2) {
@@ -2029,7 +2030,7 @@
     h += '<div class="item"><div class="grow"><div class="t"> Pace projection (linear model)</div>';
     h += '<div class="d">Abhi ke pace (' + ps.avg.toFixed(1) + "/din) pe baaki <b>" + ps.remaining + " problems</b> ≈ " + (ps.etaDays ? "<b>" + ps.etaDays + " din</b>" : "—") + (ps.eta ? " → A2Z complete: <b>" + ps.eta + "</b>" : " — pace zero hai, 1 problem se shuru karo") + "</div></div></div>";
     h += '<div class="tgroup">WEEKLY TREND · problems per week (last 8)</div>';
-    h += '<canvas id="weekChart" width="640" height="180" style="width:100%;max-width:640px;background:#FBF8F3;border-radius:12px;margin-top:6px"></canvas>';
+    h += '<canvas id="weekChart" width="640" height="180" style="width:100%;max-width:640px;background:#0E1E33;border-radius:12px;margin-top:6px"></canvas>';
     h += '<div class="tgroup">WEAK RADAR · yahan atak rahi ho (star density + pending)</div>';
     struggleRadar().forEach(function (rw) {
       h += '<div class="item"><div class="grow"><div class="t">' + esc(rw.name) + " — " + rw.pct + "% done</div>";
@@ -3548,7 +3549,7 @@
   function setGhToken(t) { try { localStorage.setItem("mad-gh-token", t); } catch (e) {} }
   function syncStatus(msg, good) {
     var el = document.getElementById("syncStatus");
-    if (el) { el.textContent = msg; el.style.color = good ? "#059669" : ""; }
+    if (el) { el.textContent = msg; el.style.color = good ? "#34D399" : ""; }
   }
   function ghHeaders(token) {
     return { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
@@ -4096,13 +4097,13 @@
     var alerts = navAlerts();
     var dot = function (key) { return alerts[key] ? '<span class="nav-dot" title="' + esc(alerts[key]) + '"></span>' : ""; };
     var ICO = {
-      "Home": ["#2563EB", "#E3EBF6"], "Learn": ["#2563EB", "#E3EBF6"],
-      "Build": ["#059669", "#E9F1EC"], "Career": ["#2563EB", "#F6EAE0"],
-      "Events": ["#1D4ED8", "#DCE6F3"], "Plan": ["#6B7280", "#EFF4FF"],
-      "Me": ["#DC2626", "#F6E4E4"]
+      "Home": ["#6FA0DA", "#E3EBF6"], "Learn": ["#6FA0DA", "#E3EBF6"],
+      "Build": ["#34D399", "#E9F1EC"], "Career": ["#6FA0DA", "#F6EAE0"],
+      "Events": ["#7EB0EE", "#DCE6F3"], "Plan": ["#93A4BC", "#16283F"],
+      "Me": ["#F87171", "#F6E4E4"]
     };
     function ico(label, glyph) {
-      var c = ICO[label] || ["#6B7280", "#EFF4FF"];
+      var c = ICO[label] || ["#93A4BC", "#16283F"];
       return '<i class="side-ico" style="background:' + c[1] + ";color:" + c[0] + '">' + glyph + "</i>";
     }
     var h = "";
@@ -4750,7 +4751,7 @@
       if (stp2 && lpo) {
         lpo.value = liFill(stp2.value);
         var lc = document.getElementById("liCount");
-        if (lc) { lc.textContent = lpo.value.length + " / 3000"; lc.style.color = lpo.value.length > 3000 ? "#DC2626" : ""; }
+        if (lc) { lc.textContent = lpo.value.length + " / 3000"; lc.style.color = lpo.value.length > 3000 ? "#F87171" : ""; }
         toast("Post generate ho gayi — edit karke post karo");
       }
     } else if (a === "licopy") {
