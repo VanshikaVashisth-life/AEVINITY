@@ -512,22 +512,6 @@
       '<div class="sub" style="margin-top:8px">Tip: ATS simple text parse karta hai — fancy columns/graphics mat rakho. Keywords exact form mein daalo (JD mein "Python" hai toh "Python" likho). Missing skills pehle SEEKHO, phir resume mein daalo — warna interview mein pakde jaate.</div>';
   }
 
-  /* ---------- cluster tabs (one nav item, tabs inside) ---------- */
-  function clusterTabs(active) {
-    var sets = {
-      learn: [["aipath", "AI Path"], ["cscore", "CS Core"]],
-      hired: [["apply", "Opportunities"], ["tracker", "Applications"], ["prep", "Prep & Resume"], ["interviewkit", "Interviews"], ["ppo", "Network"]],
-      grow: [["review", "Review & Analytics"], ["roadmap", "Roadmap & Marks"]]
-    };
-    var group = { aipath: "learn", cscore: "learn", apply: "hired", tracker: "hired", prep: "hired", interviewkit: "hired", ppo: "hired", review: "grow", roadmap: "grow" }[active];
-    if (!group) return "";
-    var h = '<div class="cluster-tabs">';
-    sets[group].forEach(function (it) {
-      h += '<a class="ctab' + (it[0] === active ? " on" : "") + '" href="#/' + it[0] + '">' + it[1] + "</a>";
-    });
-    return h + "</div>";
-  }
-
   /* ---------- optional generative layer for Copilot (approval-gated) ---------- */
   function askAI(q, cb) {
     var L = state.aiLayer || {};
@@ -1658,7 +1642,7 @@
     SHEET.forEach(function (s) { s.subs.forEach(function (sub) { tot += sub.problems.length; }); });
     var dc = diffCounts();
 
-    var h = head("logic. · a2z", "Sheet <span class='accent'>455</span>.", "Tumhari apni sheet — TUF style. Tap problem = done. B/Y/LC/G/C/TUF chips = links.");
+    var h = head("loop. · a2z", "Sheet <span class='accent'>455</span>.", "Tumhari apni sheet — TUF style. Tap problem = done. B/Y/LC/G/C/TUF chips = links.");
 
     /* Interview Sprint */
     h += '<div class="card"><div class="card-title"><h2>Interview Sprint</h2><span class="tag">random · timer · self-rate</span></div>';
@@ -2003,7 +1987,6 @@
     var grade = score >= 80 ? "A — on fire!" : score >= 60 ? "B — solid week" : score >= 40 ? "C — thoda push karo" : "D — fresh start karo";
 
     var h = head("drift. · sunday ritual", "Week <span class='accent'>review</span>.", "3 hisse: (1) numbers khud aa jayenge (2) app bataayegi kahan ho (3) tum 2 min mein apni baat likho. Bas.");
-    h += clusterTabs("review");
 
     /* Sunday ritual — explicit tick, bell auto-clears */
     var sunDone = !!((dayRec(todayKey()).auto || {}).sunday);
@@ -2191,7 +2174,6 @@
   /* ================================================================ APPLY */
   function renderApply() {
     var h = head("career · apply", "Apply <span class='accent'>calendar</span>.", "Kahan, kab, kaise — programs + poora career calendar ek jagah.");
-    h += clusterTabs("apply");
 
     var dl = nextDeadline();
     if (dl) {
@@ -2279,7 +2261,6 @@
   }
   function renderTracker() {
     var h = head("career · tracker", "Application <span class='accent'>tracker</span>.", "Har application yahan daalo. Status tap = aage badhta hai.");
-    h += clusterTabs("tracker");
 
     var counts = { pipeline: 0, applied: 0, interview: 0, offer: 0 };
     state.apps.forEach(function (a) {
@@ -2838,7 +2819,6 @@
     var c = curYM();
     var h = head("plan · sem overview", "Sem-wise <span class='accent'>overview</span>.",
       "Har semester ka POORA snapshot — targets + deadlines + projects + hackathons + women-only opportunities + skills. Sab data se auto-judta hai.");
-    h += clusterTabs("roadmap");
 
     /* Exam tracker */
     var exams = (state.exams || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
@@ -3166,7 +3146,6 @@
     });
     var h = head("loop. · ai path", 'AI <span class="accent">path</span>.',
       "Poora Agentic AI curriculum — 9 stages ka SEQUENCE. Har topic tickable. Jab stage ka window aaye, tab us stage ko kholo.");
-    h += clusterTabs("aipath");
     h += navChips("loop", "aipath");
     h += '<div class="hero"><div class="big">Progress: <span class="accent">' + done + "/" + tot + "</span></div>";
     h += '<div class="bar" style="margin-top:12px"><i style="width:' + Math.round((done / Math.max(1, tot)) * 100) + '%"></i></div>';
@@ -3219,7 +3198,6 @@
   /* ================================================================ CS CORE */
   function renderCscore() {
     var h = head("learn · cs core", "CS <span class='accent'>core</span>.", "Interviews ka ~30% yahin se aata hai. Har subject ke topics tick karo + interview questions practice karo.");
-    h += clusterTabs("cscore");
     var totalDone = 0, totalItems = 0;
 
     DATA.cs.forEach(function (s, si) {
@@ -3256,7 +3234,6 @@
   /* ================================================================ PPO + NETWORK */
   function renderPpo() {
     var h = head("career · ppo & network", "PPO + <span class='accent'>networking</span>.", "Internship se job banane wala playbook + cold DM templates + referral math.");
-    h += clusterTabs("ppo");
 
     h += '<div class="hero"><div class="big">PPO <span class="accent">playbook</span></div>';
     h += '<div class="sub">PPO = performance (40%) + visibility (30%) + relationships (30%). Sirf code accha kaafi nahi.</div></div>';
@@ -3403,9 +3380,10 @@
   };
   function navChips(group, active) {
     var items = NAV_CHIPS[group] || [];
-    var h = '<div class="chips subnav">';
+    if (!items.length) return "";
+    var h = '<div class="cluster-tabs">';
     items.forEach(function (it) {
-      h += '<a class="chip' + (active === it[0] ? " on" : "") + '" href="#/' + it[0] + '">' + esc(it[1]) + "</a>";
+      h += '<a class="ctab' + (active === it[0] ? " on" : "") + '" href="#/' + it[0] + '">' + esc(it[1]) + "</a>";
     });
     return h + "</div>";
   }
@@ -3440,7 +3418,6 @@
   function renderPrep() {
     var h = head("career · prep", "Apply <span class='accent'>prep</span>.",
       "Har opportunity ka poora sach: kaise hota hai, kya padhna hai, kya tips. Dashboard saaf — sab kuch yahan hai.");
-    h += clusterTabs("prep");
     h += navChips("career", "prep");
 
     /* Mock interview simulator */
@@ -3579,7 +3556,6 @@
   function renderInterviewKit() {
     var h = head("career · interview kit", 'Interview <span class="accent">kit</span>.',
       "Interview se 1 din pehle aur us din — sab kuch ek jagah. 10 min mein ready.");
-    h += clusterTabs("interviewkit");
     h += navChips("career", "interviewkit");
 
     h += '<div class="card"><div class="card-title"><h2>Interview day checklist</h2></div>';

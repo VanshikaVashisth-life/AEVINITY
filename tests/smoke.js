@@ -41,7 +41,7 @@ for (const f of ['' + ROOT + '/data.js', '' + ROOT + '/sheetdata.js'])
 const code = fs.readFileSync('' + ROOT + '/app.js', 'utf8');
 const i = code.lastIndexOf('})();');
 vm.runInContext(code.slice(0, i) +
-  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, dsaCounts: dsaCounts, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
+  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, navChips: navChips, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, dsaCounts: dsaCounts, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
   code.slice(i), sandbox, { filename: 'app.js' });
 
 const t = sandbox.__t;
@@ -436,10 +436,8 @@ t.renderHome();
 const homeU = els['page-home'].innerHTML;
 check('AEVUM brand back on home (infinity identity)', homeU.includes('brand-line') && homeU.includes('AEVUM') && homeU.includes('ENDLESS BY DESIGN'));
 check('infinity separators in use', homeU.includes('&#8734;'));
-t.renderApply();
-check('cluster tabs on Get Hired pages', els['page-apply'].innerHTML.includes('cluster-tabs') && els['page-apply'].innerHTML.includes('ctab'));
-t.renderReview();
-check('cluster tabs on Progress pages', els['page-review'].innerHTML.includes('cluster-tabs'));
+check('ONE unified tab system (navChips)', t.navChips('career', 'apply').includes('cluster-tabs') && t.navChips('career', 'apply').includes('ctab on'));
+check('tabs cover all clusters', t.navChips('loop', 'sheet').includes('ctab') && t.navChips('plan', 'review').includes('ctab'));
 
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest'];
