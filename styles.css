@@ -6,7 +6,7 @@
   --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   --display:'Space Grotesk','Inter',sans-serif;
-  --link:#C48793;
+  --link:#A34D5F;
   --ease:cubic-bezier(.22,1,.36,1);
   --spring:cubic-bezier(.34,1.56,.64,1);
   color-scheme:dark;
@@ -974,3 +974,16 @@ input:focus,textarea:focus{border-color:#B4677A;box-shadow:0 0 0 3px rgba(180,10
 #toast{background:#5A2E38;color:#FBF6F3;border-color:#B4677A}
 .side-ico{background:#F3DFE1 !important;color:#7A3B47 !important}
 .mile-strip{background:#F3DFE1;border-color:#E6CDD0;color:#4A2730}
+
+
+/* ================= CLICK/FOCUS COLORS — palette B (no stray blue) ================= */
+*{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #B4677A !important;outline-offset:2px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#B4677A;box-shadow:0 0 0 3px rgba(180,103,122,.22)}
+::selection{background:#D8A3AE;color:#4A2730}
+a:visited{color:#A34D5F}
+a:active,.btn:active{color:#5A2E38}
+.btn:focus-visible,.chip:focus-visible,.ctab:focus-visible{outline:2px solid #B4677A !important}
+details>summary:focus-visible{outline:2px solid #B4677A}
+input[type="file"]{accent-color:#B4677A}
+button{accent-color:#B4677A}
