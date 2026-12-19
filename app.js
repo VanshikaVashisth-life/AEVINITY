@@ -1254,11 +1254,11 @@
     data.forEach(function (b, i) {
       var h2 = Math.round((H - pad * 2) * (b.n / max));
       var x = pad + i * bw + bw * 0.18, y = H - pad - h2;
-      ctx.fillStyle = i === data.length - 1 ? "#C47878" : "#F2E7E2";
+      ctx.fillStyle = i === data.length - 1 ? "#C47878" : "#4A2730";
       ctx.fillRect(x, y, bw * 0.64, Math.max(2, h2));
-      ctx.fillStyle = "#F2E7E2"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+      ctx.fillStyle = "#4A2730"; ctx.font = "10px monospace"; ctx.textAlign = "center";
       ctx.fillText(String(b.n), x + bw * 0.32, y - 4);
-      ctx.fillStyle = "#B9A8AE";
+      ctx.fillStyle = "#8A6570";
       ctx.fillText(b.label, x + bw * 0.32, H - 10);
     });
   }
@@ -1288,9 +1288,9 @@
       x.strokeStyle = "#C48793"; x.lineWidth = 6; x.strokeRect(28, 28, 944, 1194);
       x.fillStyle = "#C48793"; x.font = "bold 48px Georgia";
       x.fillText("∞ AEVUM", 72, 132);
-      x.fillStyle = "#8A4352"; x.font = "22px monospace";
+      x.fillStyle = "#FBF6F3"; x.font = "22px monospace";
       x.fillText("E N D L E S S   B Y   D E S I G N", 72, 172);
-      x.fillStyle = "#8A4352"; x.font = "bold 78px Georgia";
+      x.fillStyle = "#FBF6F3"; x.font = "bold 78px Georgia";
       x.fillText("Day " + activeDays(), 72, 310);
       x.fillStyle = "#C48793"; x.font = "28px monospace";
       x.fillText("streak " + streak() + " din  ·  " + totalSolved() + "/455 problems", 72, 362);
@@ -1299,18 +1299,18 @@
       var cells = [["Week", String(planWeek())], ["Posts", String(state.mad.day)], ["Revisions", String(state.revDoneCount || 0)], ["Level", "L" + (Math.floor(journeyPoints() / 30) + 1)]];
       cells.forEach(function (c2, i2) {
         var cx = 72 + i2 * 214;
-        x.fillStyle = "#8A4352"; x.font = "bold 40px Georgia";
+        x.fillStyle = "#FBF6F3"; x.font = "bold 40px Georgia";
         x.fillText(c2[1], cx, 530);
         x.fillStyle = "#C48793"; x.font = "18px monospace";
         x.fillText(c2[0].toUpperCase(), cx, 562);
       });
-      x.fillStyle = "#8A4352"; x.font = "26px monospace";
+      x.fillStyle = "#FBF6F3"; x.font = "26px monospace";
       if (mg) x.fillText(" " + mg.target + " problems by " + mg.when + " — aaj " + mg.perDay + " chahiye", 72, 680);
       if (ps.eta) x.fillText(" Is pace pe A2Z complete: " + ps.eta, 72, 730);
       x.fillText(" Trend: " + ps.trend + "  ·  consistency " + ps.consistency + "%", 72, 780);
       x.fillStyle = "#C48793"; x.font = "italic 26px Georgia";
       x.fillText("Complete hona zaroori nahi, chalta rehna zaroori hai.", 72, 1120);
-      x.fillStyle = "#8A4352"; x.font = "20px monospace";
+      x.fillStyle = "#FBF6F3"; x.font = "20px monospace";
       x.fillText(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + "  ·  aevum-eternity.vercel.app", 72, 1165);
       cv.toBlob(function (blob) {
         var url = URL.createObjectURL(blob), link = document.createElement("a");
@@ -1560,7 +1560,7 @@
     var exm = examModeInfo();
     var sk = streak();
     var mgTop = milestoneGoal();
-    h += '<div class="brand-line"><svg class="ribbon-ink" viewBox="0 0 120 66" style="width:38px;height:21px" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#8A4352" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#D8A3AE" stroke-width="11" stroke-linecap="round"/></svg>';
+    h += '<div class="brand-line"><svg class="ribbon-ink" viewBox="0 0 120 66" style="width:38px;height:21px" aria-hidden="true"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#FBF6F3" stroke-width="11" stroke-linecap="round" transform="translate(3,3)"/><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#D8A3AE" stroke-width="11" stroke-linecap="round"/></svg>';
     h += '<span class="brand-word">AEVUM<span class="lux-dot">.</span></span><span class="brand-tag">ENDLESS BY DESIGN &#8734;</span></div>';
     h += '<div class="greet-min"><span class="gm-main">' + esc(greet()) + ", " + esc((state.profile || {}).name || "Vanshika") + '</span>';
     h += '<span class="gm-stats">' + esc(today) + " &#8734; streak <b>" + sk + "</b> &#183; <b>" + totalSolved() + "</b>/455 &#183; W" + planWeek() + "</span></div>";
@@ -4102,11 +4102,11 @@
     var ICO = {
       "Home": ["#C48793", "#E3EBF6"], "Learn": ["#C48793", "#E3EBF6"],
       "Build": ["#A8C6A1", "#E9F1EC"], "Career": ["#C48793", "#F6EAE0"],
-      "Events": ["#D8A3AE", "#DCE6F3"], "Plan": ["#B9A8AE", "#85404E"],
+      "Events": ["#D8A3AE", "#DCE6F3"], "Plan": ["#8A6570", "#F6ECE8"],
       "Me": ["#C47878", "#F6E4E4"]
     };
     function ico(label, glyph) {
-      var c = ICO[label] || ["#B9A8AE", "#85404E"];
+      var c = ICO[label] || ["#8A6570", "#F6ECE8"];
       return '<i class="side-ico" style="background:' + c[1] + ";color:" + c[0] + '">' + glyph + "</i>";
     }
     var h = "";
