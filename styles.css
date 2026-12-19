@@ -12,7 +12,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:#0C1A2D}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;
   padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font-family:inherit;font-size:15px}
@@ -23,9 +23,7 @@ a{color:var(--gold);text-decoration:none}
 ::-webkit-scrollbar-thumb{background:#3B5479;border-radius:8px}
 
 /* ================= SIDEBAR — beige paper ================= */
-.sidebar{
-  position:fixed;top:0;left:0;bottom:0;width:264px;z-index:90;
-  background:linear-gradient(180deg,#14243B,#EEF3FA 30%);
+.sidebar{background:linear-gradient(180deg,#12233B,#0E1E33);
   border-right:1px solid var(--line);display:flex;flex-direction:column;
 }
 .side-brand{display:flex;align-items:center;gap:12px;padding:22px 18px 16px}
@@ -589,7 +587,7 @@ input:focus,textarea:focus,select:focus{background:#14243B}
 
 /* ================= APP SHELL — real application chrome ================= */
 /* themes: light canvas default, dark = midnight navy. Cards stay light in both. */
-html[data-theme="light"]{--bg:#F4F6FA;--bg2:#EAEEF5;--ink:#E8EEF7;--dim:#6B7A90;--dim2:#7F92AC}
+html[data-theme="light"]{--bg:#0C1A2D;--bg2:#0E1E33;--ink:#E8EEF7;--dim:#93A4BC;--dim2:#7F92AC}
 html[data-theme="dark"]{--bg:#17252A;--bg2:#101D22;--ink:#EAF1FB;--dim:#7F92AC;--dim2:#93A4BC}
 html[data-accent="navy"]{--brand:#8AB4E8}
 html[data-accent="bronze"]{--brand:#7EB0EE}
@@ -767,8 +765,8 @@ html[data-theme="dark"] .gh-sub,html[data-theme="dark"] .fc-sub{color:#7F92AC}
 
 /* ================= PREMIUM PASS — rhythm & finish ================= */
 /* frosted topbar — glass, not slab */
-.top{background:rgba(244,246,250,.82);backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px)}
-html[data-theme="dark"] .top{background:rgba(13,26,46,.78)}
+.top{background:rgba(12,26,45,.88);backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px)}
+html[data-theme="dark"] .top{background:rgba(12,26,45,.88)}
 
 /* one rhythm for the page */
 .h1{margin-bottom:16px}
