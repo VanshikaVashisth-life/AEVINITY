@@ -502,6 +502,14 @@ check('project-skill connections field', code.includes('data-semp=' + "'" + '' +
 check('release v4 acceptance report exists', fs.existsSync(ROOT + '/docs/RELEASE-V4.md') && fs.readFileSync(ROOT + '/docs/RELEASE-V4.md', 'utf8').includes('20/20'));
 check('audit v4 exists', fs.existsSync(ROOT + '/docs/AUDIT-V4.md'));
 
+
+// ---- 7z. visible workload cap + daily target input (regression for the lost input) ----
+t.renderHome();
+const hw = els['page-home'].innerHTML;
+check('daily target input RESTORED', hw.includes('data-path="dsa.dailyTarget"'));
+check('problems capped at 3 visible', (hw.match(/PROBLEM · STEP|REVISION · STARRED/g) || []).length <= 3 || (hw.match(/data-action="probcheck"/g) || []).length <= 3);
+check('hidden queue note', hw.includes('queue mein hain') || (t.dsaDaily().length <= 3));
+
 // ---- 8. handlers wired ----
 const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest', 'setphase', 'journeycheck', 'unitstate', 'unitev', 'unitevdel', 'addexp', 'delexp', 'gsoccheck'];
 check('all shell handlers wired', H.every(hh => code.includes('a === "' + hh + '"')));

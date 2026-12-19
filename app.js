@@ -1593,6 +1593,8 @@
     showQ.forEach(function (tp) {
       push({ done: !!state.dsa.probs[tp.id], act: "probcheck", k: 'data-id="' + esc(tp.id) + '"', title: esc(tp.p.t), chip: isSunday ? "REVISION · STARRED" : "PROBLEM", time: "~25 min", link: "#/sheet" });
     });
+    if (hiddenQ) h += '<div class="sub">+' + hiddenQ + " aur problems queue mein hain — ye khatam karo, apne aap aage se aayengi.</div>";
+    h += '<div class="row" style="margin-top:8px"><div class="field" style="flex:1"><label>Aaj kitni problems solve karni hain?</label><input data-path="dsa.dailyTarget" value="' + esc(state.dsa.dailyTarget || (mgTop ? mgTop.perDay : 2)) + '" placeholder="auto" inputmode="numeric"></div></div>';
     aiQ.slice(0, aiCap).forEach(function (q) {
       var exk2 = "exp-ai-" + q.key;
       push({ done: false, pending: q.date !== todayKey(), act: "aitick", k: 'data-key="' + esc(q.key) + '"', title: esc(q.topic), chip: "AI PATH", time: "~45 min", link: "#/aipath",
