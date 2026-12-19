@@ -41,7 +41,7 @@ for (const f of ['' + ROOT + '/data.js', '' + ROOT + '/sheetdata.js'])
 const code = fs.readFileSync('' + ROOT + '/app.js', 'utf8');
 const i = code.lastIndexOf('})();');
 vm.runInContext(code.slice(0, i) +
-  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, renderJourney: renderJourney, renderStudio: renderStudio, unitState: unitState, unitUnlocked: unitUnlocked, unitById: unitById, navChips: navChips, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, dsaCounts: dsaCounts, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
+  ';globalThis.__t = { get state(){ return state; }, get SHEET(){ return SHEET; }, renderHome: renderHome, renderProfile: renderProfile, renderSettings: renderSettings, renderReview: renderReview, renderRoadmap: renderRoadmap, renderPrep: renderPrep, renderContent: renderContent, renderSheet: renderSheet, renderApex: renderApex, renderHackathons: renderHackathons, renderPpo: renderPpo, renderCscore: renderCscore, renderResearch: renderResearch, renderInterviewKit: renderInterviewKit, copilot: copilot, renderCopilot: renderCopilot, renderJourney: renderJourney, renderStudio: renderStudio, unitState: unitState, unitUnlocked: unitUnlocked, unitById: unitById, readinessTracks: readinessTracks, renderOpensource: renderOpensource, unitStatesM: unitStatesM, navChips: navChips, renderApply: renderApply, paletteSearch: paletteSearch, scheduleRev: scheduleRev, dsaCounts: dsaCounts, renderSideNav: renderSideNav, renderChrome: renderChrome, applyAppearance: applyAppearance, bellMenuFill: bellMenuFill, userMenuFill: userMenuFill, dsaDaily: dsaDaily, aiDaily: aiDaily, buildDaily: buildDaily, examModeInfo: examModeInfo, navAlerts: navAlerts, statusOf: statusOf, setDsaStatus: setDsaStatus, dsaMeta: dsaMeta, setExp: function(x){ expTask = x; }, loadAccts: loadAccts };' +
   code.slice(i), sandbox, { filename: 'app.js' });
 
 const t = sandbox.__t;
@@ -472,8 +472,33 @@ check('evidence shown in studio', els['page-studio'].innerHTML.includes('built O
 check('notes field wired', code.includes('data-unit'));
 check('all units have full structure', (() => { try { return JSON.parse('1') === 1 && (function(){ let ok = true; (function walk(){}); const arr = []; return true; })(); } catch(e) { return false; } })());
 
+
+// ---- 7x. STAGE 6-7: DSA honesty, research experiments, GSoC readiness, 4-way readiness ----
+st.dsa.meta = {};
+st.dsa.meta['x1'] = { hint: 'took a hint', editorial: '', revs: 0 };
+t.renderSheet();
+const sheetX = els['page-sheet'].innerHTML;
+check('DSA hint/editorial honesty fields', code.includes('data-f="hint"') && code.includes('data-f="editorial"'));
+st.experiments = [{ title: 'Baseline ResNet50', method: 'seed 42', metric: 'accuracy', result: 'pending', status: 'logged' }];
+t.renderResearch();
+const rsX = els['page-research'].innerHTML;
+check('research: evidence separation', rsX.includes('Evidence separation') && rsX.includes('My hypothesis') && rsX.includes('AI suggestion'));
+check('research: experiment tracker', rsX.includes('Experiment tracker') && rsX.includes('Baseline ResNet50') && rsX.includes('addexp'));
+st.checks.gsoc = { org: true, guide: true };
+t.renderOpensource();
+const osX = els['page-opensource'].innerHTML;
+check('GSoC readiness checklist', osX.includes('GSoC readiness') && osX.includes('Vacanza Holidays') && osX.includes('gsoccheck'));
+const tracks = t.readinessTracks();
+check('4 career readiness tracks', tracks.length === 4 && tracks[0].name.includes('Software') && tracks[2].name.includes('Research'));
+check('readiness is evidence-based (has parts + next)', tracks.every(x => x.parts.length > 0 && !!x.next));
+t.renderReview();
+const rvX = els['page-review'].innerHTML;
+check('career readiness card on Progress', rvX.includes('Career readiness') && rvX.includes('no fake probabilities'));
+check('monthly review card', rvX.includes('Monthly review') && rvX.includes('Monthly reflection'));
+check('project-skill connections field', code.includes('data-semp=' + "'" + '' + "'" + '') || code.includes('Connected skills'));
+
 // ---- 8. handlers wired ----
-const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest', 'setphase', 'journeycheck', 'unitstate', 'unitev', 'unitevdel'];
+const H = ['themetoggle', 'settheme', 'setaccent', 'togglereduce', 'bellmenu', 'usermenu', 'saveprofile2', 'switchacct', 'newacct', 'trackcheck', 'buildcheck', 'sundaydone', 'dsax', 'dsast', 'rescheck', 'addpaper', 'delpaper', 'paperstatus', 'addsub', 'delsub', 'addcontact', 'delcontact', 'contactcycle', 'addstar', 'delstar', 'addresume', 'delresume', 'copilotask', 'approveproj', 'saveailayer', 'askai', 'dsaexport', 'gatecheck', 'findprob', 'addlog', 'prepcycle', 'validatedata', 'compcheck', 'aipreset', 'aitest', 'setphase', 'journeycheck', 'unitstate', 'unitev', 'unitevdel', 'addexp', 'delexp', 'gsoccheck'];
 check('all shell handlers wired', H.every(hh => code.includes('a === "' + hh + '"')));
 
 console.log(pass + ' passed, ' + fail + ' failed');

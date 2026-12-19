@@ -139,7 +139,7 @@
   if (!state.daily || !state.week) state = seed();
   if (!state.dsa.probs) state.dsa.probs = {};
   if (!state.checks) state.checks = {};
-  ["resume", "edge", "skills", "skillsTime", "build", "cs", "li", "gh", "pf", "tracks", "research"].forEach(function (k) { if (!state.checks[k]) state.checks[k] = {}; });
+  ["resume", "edge", "skills", "skillsTime", "build", "cs", "li", "gh", "pf", "tracks", "research", "gsoc"].forEach(function (k) { if (!state.checks[k]) state.checks[k] = {}; });
   if (!state.profile) state.profile = { year: 2, gradYear: 2029, women: true, cgpaBand: "8" };
   if (!state.doneRem) state.doneRem = {};
   if (!state.notes) state.notes = {};
@@ -150,6 +150,7 @@
   if (!state.li) state.li = {};
   if (!state.freezes) state.freezes = {};
   if (!state.units) state.units = {};
+  if (!state.experiments) state.experiments = [];
   if (!state.journey) state.journey = { phase: "p1", checks: {} };
   if (!DATA.journey.some(function (j) { return j.id === state.journey.phase; })) state.journey.phase = "p1";
   if (!state.journey.checks) state.journey.checks = {};
@@ -995,7 +996,7 @@
   var expDsa = "";
   function dsaMeta(id) {
     if (!state.dsa.meta) state.dsa.meta = {};
-    if (!state.dsa.meta[id]) state.dsa.meta[id] = { approach: "", tc: "", sc: "", mistakes: "", learned: "", conf: "", time: "", attempts: "", revs: 0, retries: [] };
+    if (!state.dsa.meta[id]) state.dsa.meta[id] = { approach: "", tc: "", sc: "", mistakes: "", learned: "", conf: "", time: "", attempts: "", revs: 0, retries: [], hint: "", editorial: "" };
     return state.dsa.meta[id];
   }
   function statusOf(id) {
@@ -1010,11 +1011,17 @@
       s.subs.forEach(function (sub) {
         sub.problems.forEach(function (p) {
           c.total++;
+          var metaP = state.dsa.meta && state.dsa.meta[p.id];
+          var usedHelp = !!(metaP && (metaP.hint || metaP.editorial));
           var stt = statusOf(p.id);
           if (stt === 0) c.notStarted++;
           else if (stt === 1) c.attempted++;
           else if (stt === 2) { c.withHelp++; c.solved++; }
-          else if (stt === 3) { c.independent++; c.solved++; c.independentN++; }
+          else if (stt === 3) {
+            c.solved++;
+            if (usedHelp) { c.withHelp++; }
+            else { c.independent++; c.independentN++; }
+          }
           else if (stt === 4) { c.revise++; c.solved++; if ((dsaMeta(p.id).everIndependent)) c.independentN++; }
           else if (stt === 5) { c.mastered++; c.solved++; if ((dsaMeta(p.id).everIndependent)) c.independentN++; }
         });
@@ -1069,6 +1076,8 @@
     h += '<div class="field"><label>Time taken</label><input data-dsm="' + esc(p.id) + '" data-f="time" value="' + esc(m.time) + '" placeholder="25 min"></div>';
     h += '<div class="field"><label>Attempts</label><input data-dsm="' + esc(p.id) + '" data-f="attempts" value="' + esc(m.attempts) + '" placeholder="1"></div>';
     h += '<div class="field"><label>Confidence (1-5)</label><input data-dsm="' + esc(p.id) + '" data-f="conf" value="' + esc(m.conf) + '" placeholder="4"></div>';
+    h += '<div class="field"><label>Hint use (honesty)</label><input data-dsm="' + esc(p.id) + '" data-f="hint" value="' + esc(m.hint) + '" placeholder="koi hint liya? kya tha?"></div>';
+    h += '<div class="field"><label>Editorial/solution dekhi?</label><input data-dsm="' + esc(p.id) + '" data-f="editorial" value="' + esc(m.editorial) + '" placeholder="haan/nahi + kya seekha"></div>';
     h += "</div>";
     h += '<div class="field"><label>Mistakes / edge cases</label><input data-dsm="' + esc(p.id) + '" data-f="mistakes" value="' + esc(m.mistakes) + '" placeholder="kahan phasa?"></div>';
     h += '<div class="field"><label>What I learned</label><input data-dsm="' + esc(p.id) + '" data-f="learned" value="' + esc(m.learned) + '"></div>';
@@ -2076,6 +2085,34 @@
     });
     h += "</div>";
 
+    /* Career readiness — 4 directions (transparent) */
+    h += '<div class="card"><div class="card-title"><h2>Career readiness</h2><span class="tag">evidence-based · no fake probabilities</span></div>';
+    h += '<div class="sub">Ye guarantee nahi hai — sirf dikhata hai kahan evidence hai aur kahan gap. Numbers neeche ke proof se bante hain.</div>';
+    readinessTracks().forEach(function (tr) {
+      var avg = Math.round(tr.parts.reduce(function (a, p) { return a + p[1]; }, 0) / tr.parts.length);
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(tr.name) + "</div>";
+      h += '<div class="bar" style="margin-top:6px"><i style="width:' + avg + '%"></i></div>';
+      h += '<div class="d">' + tr.parts.map(function (p) { return esc(p[0]) + " " + p[1] + "%"; }).join(" &#183; ") + "</div>";
+      h += '<div class="d">Next: ' + esc(tr.next) + "</div></div>";
+      h += '<span class="badge ' + (avg >= 70 ? "green" : avg >= 40 ? "amber" : "red") + '">' + avg + "%</span></div>";
+    });
+    h += "</div>";
+
+    /* Monthly review (spec §12) */
+    var mNow = new Date();
+    var mStart = new Date(mNow.getFullYear(), mNow.getMonth(), 1);
+    var mSolved = 0;
+    Object.keys(state.dsa.solvedDate || {}).forEach(function (id) {
+      var dstr = state.dsa.solvedDate[id];
+      if (dstr && dstr >= mStart.toISOString().slice(0, 10)) mSolved++;
+    });
+    h += '<div class="card"><div class="card-title"><h2>Monthly review</h2><span class="tag">' + esc(mNow.toLocaleDateString("en-IN", { month: "long", year: "numeric" })) + "</span></div>";
+    h += '<div class="sub">Sirf logged activity se — fabricated summaries nahi.</div>';
+    h += '<div class="item"><div class="grow"><div class="d">DSA problems solved this month: <b>' + mSolved + "</b></div></div></div>";
+    h += '<div class="item"><div class="grow"><div class="d">Learning units progressed: <b>' + unitStatesM() + "</b> &#183; experiments logged: <b>" + (state.experiments || []).length + "</b> &#183; applications: <b>" + (state.apps || []).length + "</b></div></div></div>";
+    h += '<div class="field"><label>Monthly reflection — kya chal raha, kya badalna hai?</label><textarea class="lita" rows="2" data-path="monthlyNotes">' + esc(state.monthlyNotes || "") + "</textarea></div>";
+    h += '<div class="sub">Roadmap progress &#8594; Career Timeline. Skill gaps &#8594; Learning Studio. Weak topics &#8594; Insights radar.</div></div>';
+
     /* Flashcards — active recall */
     h += '<div class="card"><div class="card-title"><h2>Flashcards</h2><span class="tag">active recall</span></div>';
     h += '<div class="sub">Interview ka asli weapon — pehle khud answer bolo, phir flip karo. "Aata hai" = spaced repeat (3/7/21/60 din).</div>';
@@ -2505,6 +2542,30 @@
     document.getElementById("page-studio").innerHTML = h;
     save();
   }
+  /* ===== Stage 7 — career readiness across 4 directions (transparent, evidence-based) ===== */
+  function unitStatesM() {
+    return (DATA.units || []).filter(function (u) { return unitState(u.id) > 0; }).length;
+  }
+  function readinessTracks() {
+    var dc = dsaCounts();
+    var dsaPct = Math.round((dc.independentN / Math.max(1, dc.total)) * 100);
+    var unitStates = (DATA.units || []).map(function (u) { return unitState(u.id); });
+    var unitAvg = unitStates.length ? Math.round(unitStates.reduce(function (a, b) { return a + b; }, 0) / (unitStates.length * 7) * 100) : 0;
+    var csPct = Math.round(((state.checks.cs ? Object.keys(state.checks.cs).filter(function (k) { return state.checks.cs[k]; }).length : 0) / 53) * 100);
+    var projPct = Math.round((state.semProj ? Object.keys(state.semProj).filter(function (sk) { var g = state.semProj[sk].gates || {}; return Object.keys(g).filter(function (gk) { return g[gk]; }).length >= 6; }).length : 0) / 8 * 100);
+    var resPct = Math.round(((state.checks.research ? Object.keys(state.checks.research).filter(function (k) { return state.checks.research[k]; }).length : 0) / 10) * 100);
+    var gsocPct = Math.round(((state.checks.gsoc ? Object.keys(state.checks.gsoc).filter(function (k) { return state.checks.gsoc[k]; }).length : 0) / 9) * 100);
+    var mlUnits = ["ml-numpy", "ml-supervised", "research-methods"];
+    var mlPct = Math.round(mlUnits.reduce(function (a, id) { return a + unitState(id); }, 0) / (mlUnits.length * 7) * 100);
+    var mocks = (state.mockHistory || []).length;
+    var appsN = (state.apps || []).length;
+    return [
+      { name: "Software Development Engineer", parts: [["DSA (independent)", dsaPct], ["CS fundamentals", csPct], ["Projects", projPct], ["Applications active", Math.min(100, appsN * 10)], ["Mock interviews", Math.min(100, mocks * 20)]], next: "DSA daily + projects + applications" },
+      { name: "AI/ML Engineer", parts: [["ML learning units", mlPct], ["AI curriculum", unitAvg], ["ML project evidence", projPct], ["Research exposure", resPct]], next: "ML units + ek honest ML project" },
+      { name: "Research opportunities", parts: [["Research lifecycle", resPct], ["Experiments logged", Math.min(100, (state.experiments || []).length * 20)], ["Papers tracked", Math.min(100, (state.papers || []).length * 15)], ["Methods unit", Math.round(unitState("research-methods") * 14)]], next: "Literature + baseline + honest experiments" },
+      { name: "Open-source programs (GSoC)", parts: [["GSoC readiness", gsocPct], ["Contribution evidence", Math.min(100, ((state.checks.gsoc || {}).merged ? 60 : ((state.checks.gsoc || {}).pr ? 30 : 0)))], ["Git workflow unit", Math.round(unitState("gsoc-workflow") / 7 * 100)]], next: "Vacanza Holidays explore + pehla PR" }
+    ];
+  }
   function renderJourney() {
     var h = head("journey &#8734; endless", 'My <span class="accent">journey</span>.', "4th sem se 8th sem tak — tumhara apna roadmap. Ye direction hai, strict deadline nahi — exams aur speed ke according adjust karo.");
     var curJ = DATA.journey.filter(function (j) { return j.id === state.journey.phase; })[0] || DATA.journey[0];
@@ -2606,6 +2667,30 @@
     h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="addpaper">+ Add paper</button></div>';
     h += "</div>";
 
+    /* Findings separation — spec §8: never mix evidence types */
+    h += '<div class="card"><div class="card-title"><h2>Evidence separation</h2><span class="tag">honesty layer</span></div>';
+    h += '<div class="sub">Har cheez alag label ke saath — kabhi mix mat karo:</div>';
+    [["Published finding", "paper ka result (source + citation)"], ["My hypothesis", "tumhara idea — abhi unproven"], ["My experimental result", "tumhara run — numbers + setup ke saath"], ["AI suggestion", "copilot/AI se aaya — verify zaroori"], ["Unverified claim", "abhi tak confirm nahi"]].forEach(function (fp) {
+      h += '<div class="item" style="padding:7px 4px"><div class="grow"><div class="d"><b>[' + esc(fp[0]) + "]</b> " + esc(fp[1]) + "</div></div></div>";
+    });
+    h += '<div class="sub" style="margin-top:6px">Idea ko kabhi automatically <b>novel contribution</b> label mat hone dena. Cattle facial recognition / lightweight ViT direction ke liye yehi discipline kaam aayegi.</div></div>';
+
+    /* Experiment tracker */
+    h += '<div class="card"><div class="card-title"><h2>Experiment tracker</h2><span class="tag">' + (state.experiments || []).length + " runs</span></div>";
+    h += '<div class="sub">Runs log karo — method, metric, honest result. Fabricated results yahan jagah nahi rakhte.</div>';
+    (state.experiments || []).forEach(function (xp, xi) {
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(xp.title) + "</div>";
+      h += '<div class="d">method: ' + esc(xp.method || "—") + " &#183; metric: " + esc(xp.metric || "—") + " &#183; result: <b>" + esc(xp.result || "pending") + "</b> &#183; " + esc(xp.status || "planned") + "</div></div>";
+      h += '<span class="btn small ghost" data-action="delexp" data-i="' + xi + '">&#10005;</span></div>';
+    });
+    h += '<div class="grid2" style="margin-top:8px">';
+    h += '<div class="field"><label>Experiment title</label><input id="xpTitle" placeholder="Baseline: ResNet50 on dataset-v2"></div>';
+    h += '<div class="field"><label>Method / setup</label><input id="xpMethod" placeholder="arch, dataset, split, seed"></div>';
+    h += '<div class="field"><label>Metric</label><input id="xpMetric" placeholder="accuracy / mAP / latency"></div>';
+    h += '<div class="field"><label>Result (honest — pending allowed)</label><input id="xpResult" placeholder="pending"></div>';
+    h += "</div>";
+    h += '<div class="row" style="margin-top:8px"><button class="btn primary" data-action="addexp">+ Log experiment</button></div></div>';
+
     h += '<div class="card"><div class="card-title"><h2>Submission targets</h2><span class="tag">' + (state.subTargets || []).length + " targets</span></div>";
     h += '<div class="sub">Venue + deadline note karo — reminders ke liye Exam tracker / Calendar export.</div>';
     h += '<div class="row" style="margin-top:8px"><input id="ppSub" class="lita" style="flex:1" placeholder="e.g. IEEE conference — deadline 15 Mar 2027">';
@@ -2643,6 +2728,18 @@
 
     h += '<div class="sub">Key insight: GSoC mein sabse zyada weight "mentor ko pehle se jaanna + merged PRs" ko milta hai. Proposal se pehle ka 2-3 mahina hi asli selection hai.</div>';
 
+    /* GSoC selection-readiness — evidence-based (spec §9) */
+    var GS = [["org", "Organization shortlist banaya (Vacanza Holidays explore kiya)"], ["guide", "Contribution guidelines + README padhe"], ["code", "Repository architecture samjha"], ["issue", "Ek suitable issue pe discussion/comment kiya"], ["pr", "Pehla PR bheja (docs/testing/bugfix)"], ["review", "Maintainer feedback address kiya"], ["merged", "Kam se kam ek merged/meaningful contribution"], ["proposal", "Proposal draft taiyar (technical plan ke saath)"], ["timeline", "Official GSoC timeline + eligibility verified"]];
+    var gsDone = 0;
+    h += '<div class="card"><div class="card-title"><h2>GSoC readiness</h2><span class="tag">evidence-based checklist</span></div>';
+    h += '<div class="sub">Selection guarantee koi nahi de sakta — sirf apni taiyari track karo. Har tick = asli kaam.</div>';
+    GS.forEach(function (g) {
+      var ong = !!state.checks.gsoc[g[0]];
+      if (ong) gsDone++;
+      h += '<div class="item' + (ong ? " done" : "") + '"><div class="check' + (ong ? " on" : "") + '" data-action="gsoccheck" data-k="' + g[0] + '">' + (ong ? "&#10003;" : "") + "</div>";
+      h += '<div class="grow"><div class="t' + (ong ? " done" : "") + '">' + esc(g[1]) + "</div></div></div>";
+    });
+    h += '<div class="sub">' + gsDone + "/" + GS.length + " ready &#183; initial exploration target: <b>Vacanza Holidays</b></div></div>";
     document.getElementById("page-opensource").innerHTML = h;
     save();
   }
@@ -2999,6 +3096,7 @@
       h += '<div class="field"><label>Core features</label><input data-semp="' + sk + '.features" value="' + esc(pj.features || "") + '"></div>';
       h += "</div>";
       h += '<div class="field"><label>Resume line</label><input data-semp="' + sk + '.resume" value="' + esc(pj.resume || "") + '"></div>';
+      h += '<div class="field"><label>Connected skills / learning units (jo is project se seekhoge)</label><input data-semp="' + sk + '.skills" value="' + esc(pj.skills || "") + '" placeholder="jaise: py-oop, fastapi-basics, sql-basics"></div>';
       h += '<div class="field"><label>Interview explanation (decision + trade-off)</label><input data-semp="' + sk + '.interview" value="' + esc(pj.interview || "") + '"></div>';
       h += '<div class="grid2">';
       h += '<div class="field"><label>Research (existing solutions)</label><input data-semp="' + sk + '.research" value="' + esc(pj.research || "") + '"></div>';
@@ -4132,6 +4230,18 @@
       save(); renderPrep(); toast("Resume version added ");
     } else if (a === "delresume") {
       state.resumes.splice(+t.getAttribute("data-i"), 1); save(); renderPrep();
+    } else if (a === "addexp") {
+      var xt = ((document.getElementById("xpTitle") || {}).value || "").trim();
+      if (!xt) { toast("Experiment title daalo"); return; }
+      if (!state.experiments) state.experiments = [];
+      state.experiments.unshift({ title: xt, method: ((document.getElementById("xpMethod") || {}).value || "").trim(), metric: ((document.getElementById("xpMetric") || {}).value || "").trim(), result: ((document.getElementById("xpResult") || {}).value || "").trim() || "pending", status: "logged" });
+      save(); renderResearch(); toast("Experiment logged ✓ — honest numbers only");
+    } else if (a === "delexp") {
+      state.experiments.splice(+t.getAttribute("data-i"), 1); save(); renderResearch();
+    } else if (a === "gsoccheck") {
+      var gk = t.getAttribute("data-k");
+      state.checks.gsoc[gk] = !state.checks.gsoc[gk];
+      save(); renderOpensource();
     } else if (a === "unitstate") {
       var uid = t.getAttribute("data-id"), us = +t.getAttribute("data-s");
       var urec = state.units[uid] || (state.units[uid] = { state: 0, evidence: [], notes: "" });
