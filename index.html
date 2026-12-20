@@ -12,10 +12,16 @@
 </head>
 <body>
 <div class="infinity-bg" aria-hidden="true">
-  <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-    <path d="M600 350C540 250 400 250 320 350s-220 100-220 0 180-150 320-10 180 150 320 10 180-150 320-10" fill="none" stroke="currentColor" stroke-width="86" stroke-linecap="round" opacity=".07"/>
-    <path d="M600 350C540 250 400 250 320 350s-220 100-220 0 180-150 320-10 180 150 320 10 180-150 320-10" fill="none" stroke="currentColor" stroke-width="86" stroke-linecap="round" transform="translate(26,30)" opacity=".05"/>
-    <path d="M600 350C540 250 400 250 320 350s-220 100-220 0 180-150 320-10 180 150 320 10 180-150 320-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".16"/>
+  <svg viewBox="0 0 120 66">
+    <defs>
+      <linearGradient id="infGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="var(--navy)"/>
+        <stop offset="100%" stop-color="var(--accent)"/>
+      </linearGradient>
+    </defs>
+    <path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="var(--navy)" stroke-width="10" stroke-linecap="round" transform="translate(2.2,2.6)" opacity=".06"/>
+    <path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="url(#infGrad)" stroke-width="8" stroke-linecap="round" opacity=".12"/>
+    <path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="var(--accent)" stroke-width="1" stroke-linecap="round" opacity=".28"/>
   </svg>
 </div>
 <div class="shell">

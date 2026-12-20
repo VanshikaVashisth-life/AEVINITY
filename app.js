@@ -242,9 +242,9 @@
   }
   function taskRow(t) {
     return '<div class="task' + (t.done ? " done" : "") + '" data-act="toggletask" data-id="' + esc(t.id) + '">' +
-      '<div class="tick">&#10003;</div><div style="flex:1"><div class="task-title">' + esc(t.title) + "</div>" +
+      '<div class="tick">✓</div><div style="flex:1"><div class="task-title">' + esc(t.title) + "</div>" +
       '<div class="task-meta"><span class="tag">' + esc(t.kind) + '</span><span class="tiny muted">' + esc(t.meta) + "</span></div></div>" +
-      (t.action ? '<a class="btn small go" href="' + t.action.go + '">' + esc(t.action.label) + " &#8594;</a>" : "") + "</div>";
+      (t.action ? '<a class="btn small go" href="' + t.action.go + '">' + esc(t.action.label) + " →</a>" : "") + "</div>";
   }
 
   /* ---- A. OVERVIEW — the command centre ---- */
@@ -257,20 +257,20 @@
     var dc = dsaCounts();
     var unitProgress = (DATA.units || []).filter(function (u) { return (state.learning[u.id] || {}).status > 0; }).length;
 
-    var h = pageHead("Overview &#183; " + esc(goal.title), 'Good to see you, ' + esc(state.profile.name) + '. <span class="soft">What is your next move?</span>',
-      goal.phase + " &#183; " + goal.when + " &#183; graduation " + state.profile.gradYear);
+    var h = pageHead("Overview · " + esc(goal.title), 'Good to see you, ' + esc(state.profile.name) + '. <span class="soft">What is your next move?</span>',
+      goal.phase + " · " + goal.when + " · graduation " + state.profile.gradYear);
 
     h += '<div class="next-move"><div class="eyebrow">YOUR NEXT MOVE</div><h2>' + esc(nm.title) + "</h2>";
     h += '<div class="why">' + esc(nm.why) + "</div>";
-    h += '<a class="btn" href="' + nm.action.go + '">' + esc(nm.action.label) + " &#8594;</a></div>";
+    h += '<a class="btn" href="' + nm.action.go + '">' + esc(nm.action.label) + " →</a></div>";
 
     h += '<div class="grid cols-4" style="margin:16px 0">';
     h += '<div class="stat"><div class="v">' + msDone + "/" + msTotal + '</div><div class="k">Roadmap milestones</div></div>';
-    h += '<div class="stat"><div class="v">' + dc.solved + '</div><div class="k">DSA solved &#183; ' + dc.independent + " independent</div></div>";
+    h += '<div class="stat"><div class="v">' + dc.solved + '</div><div class="k">DSA solved · ' + dc.independent + " independent</div></div>";
     h += '<div class="stat"><div class="v">' + unitProgress + "/" + (DATA.units || []).length + '</div><div class="k">Learning units active</div></div>';
     h += '<div class="stat"><div class="v">' + (state.career.apps || []).length + '</div><div class="k">Applications tracked</div></div></div>';
 
-    h += '<div class="card"><div class="spread"><div class="h2">Today&#8217;s execution</div><span class="tiny muted">' + tasks.filter(function (t) { return t.done; }).length + "/" + tasks.length + " done &#183; priority-sorted</span></div>";
+    h += '<div class="card"><div class="spread"><div class="h2">Today’s execution</div><span class="tiny muted">' + tasks.filter(function (t) { return t.done; }).length + "/" + tasks.length + " done · priority-sorted</span></div>";
     if (!tasks.length) h += '<div class="empty"><div class="big">Aaj ka plan clear hai</div>Next move card se shuru karo.</div>';
     tasks.slice(0, 8).forEach(function (t) { h += taskRow(t); });
     h += '<div class="row" style="margin-top:12px"><input id="customTask" placeholder="Apna task add karo..." style="flex:1"><button class="btn" data-act="addcustom">Add</button></div></div>';
@@ -285,36 +285,36 @@
       h += '<div class="empty"><div class="big">Semester milestones complete</div>Agle phase pe move karo.</div>';
     }
     (state.career.apps || []).filter(function (a) { return a.followup; }).slice(0, 2).forEach(function (a) {
-      h += '<div class="list-item"><div style="flex:1"><div class="label">Follow-up &#183; ' + esc(a.followup) + "</div>" + esc(a.company) + " &#183; " + esc(a.role) + "</div></div>";
+      h += '<div class="list-item"><div style="flex:1"><div class="label">Follow-up · ' + esc(a.followup) + "</div>" + esc(a.company) + " · " + esc(a.role) + "</div></div>";
     });
     h += "</div>";
 
     h += '<div class="card"><div class="h2">Progress with evidence</div>';
     h += '<div style="margin:12px 0"><div class="spread tiny"><span class="muted">' + esc(goal.title) + ' milestones</span><b>' + Math.round(msDone / Math.max(1, msTotal) * 100) + "%</b></div><div class='progress'><i style='width:" + Math.round(msDone / Math.max(1, msTotal) * 100) + "%'></i></div></div>";
     h += '<div style="margin:12px 0"><div class="spread tiny"><span class="muted">DSA independent-solving</span><b>' + Math.round(dc.independent / Math.max(1, dc.total) * 100) + "%</b></div><div class='progress acc'><i style='width:" + Math.round(dc.independent / Math.max(1, dc.total) * 100) + "%'></i></div></div>";
-    h += '<div class="tiny muted">Numbers sirf logged evidence se bante hain &#8212; checkbox se mastery nahi banti.</div></div></div>';
+    h += '<div class="tiny muted">Numbers sirf logged evidence se bante hain — checkbox se mastery nahi banti.</div></div></div>';
     return h;
   }
 
   /* ---- E. ROADMAP ---- */
   function renderRoadmap() {
-    var h = pageHead("Roadmap", 'Semester 4 &#8594; Graduation <span class="soft">2027 &#8594; 2029</span>',
-      "Connected progression &#8212; har milestone agle ko unlock karta hai. Dates academic calendar ke hisaab se adapt ho sakti hain.");
+    var h = pageHead("Roadmap", 'Semester 4 → Graduation <span class="soft">2027 → 2029</span>',
+      "Connected progression — har milestone agle ko unlock karta hai. Dates academic calendar ke hisaab se adapt ho sakti hain.");
     DATA.roadmap.forEach(function (p) {
       var isCur = p.id === state.roadmap.current;
       var done = p.milestones.filter(function (m) { return state.roadmap.milestones[m.id]; }).length;
-      h += "<details" + (isCur ? " open" : "") + "><summary>" + esc(p.title) + " &#183; " + esc(p.when) + (isCur ? ' <span class="tag acc">NOW</span>' : "") + ' <span class="tag">' + done + "/" + p.milestones.length + "</span></summary><div class='details-body'>";
-      h += '<div class="notice"><b>' + esc(p.phase) + "</b> &#8212; " + esc(p.goal) + "</div>";
+      h += "<details" + (isCur ? " open" : "") + "><summary>" + esc(p.title) + " · " + esc(p.when) + (isCur ? ' <span class="tag acc">NOW</span>' : "") + ' <span class="tag">' + done + "/" + p.milestones.length + "</span></summary><div class='details-body'>";
+      h += '<div class="notice"><b>' + esc(p.phase) + "</b> — " + esc(p.goal) + "</div>";
       h += '<div class="label" style="margin:14px 0 8px">MILESTONES (connected)</div>';
       p.milestones.forEach(function (m) {
         var on = !!state.roadmap.milestones[m.id];
-        h += '<div class="task' + (on ? " done" : "") + '"><div class="tick" data-act="togglems" data-id="' + esc(p.id + ":" + m.id) + '">&#10003;</div><div style="flex:1"><div class="task-title">' + esc(m.name) + "</div>";
-        h += '<div class="task-meta"><span class="tiny muted">' + (m.next ? "next &#8594; " + esc((p.milestones.filter(function (x) { return x.id === m.next; })[0] || {}).name || m.next) : "final milestone of this phase") + "</span></div></div></div>";
+        h += '<div class="task' + (on ? " done" : "") + '"><div class="tick" data-act="togglems" data-id="' + esc(p.id + ":" + m.id) + '">✓</div><div style="flex:1"><div class="task-title">' + esc(m.name) + "</div>";
+        h += '<div class="task-meta"><span class="tiny muted">' + (m.next ? "next → " + esc((p.milestones.filter(function (x) { return x.id === m.next; })[0] || {}).name || m.next) : "final milestone of this phase") + "</span></div></div></div>";
       });
       [["objectives", "OBJECTIVES"], ["dsa", "DSA"], ["learn", "SOFTWARE ENGINEERING"], ["cs", "CS FUNDAMENTALS"], ["ml", "AI/ML"], ["oss", "OPEN SOURCE"], ["opportunities", "OPPORTUNITIES"], ["deliverables", "DELIVERABLES"], ["note", "DISCIPLINE"]].forEach(function (f) {
         if (!p[f[0]]) return;
         h += '<div class="label" style="margin:14px 0 6px">' + f[1] + "</div>";
-        if (Array.isArray(p[f[0]])) p[f[0]].forEach(function (li) { h += '<div class="tiny muted" style="margin:3px 0">&#8226; ' + esc(li) + "</div>"; });
+        if (Array.isArray(p[f[0]])) p[f[0]].forEach(function (li) { h += '<div class="tiny muted" style="margin:3px 0">• ' + esc(li) + "</div>"; });
         else h += '<div class="tiny muted">' + esc(p[f[0]]) + "</div>";
       });
       if (!isCur) h += '<div class="row" style="margin-top:12px"><button class="btn small" data-act="setphase" data-id="' + p.id + '">Is phase pe move karo</button></div>';
@@ -326,24 +326,24 @@
   /* ---- B. LEARN ---- */
   var learnTab = "path";
   function renderLearn() {
-    var h = pageHead("Learn", 'Connected learning engine', "Har topic WHY se NEXT tak juda hai. Mastery demonstrated understanding se banti hai &#8212; checkbox se nahi.");
+    var h = pageHead("Learn", 'Connected learning engine', "Har topic WHY se NEXT tak juda hai. Mastery demonstrated understanding se banti hai — checkbox se nahi.");
     h += '<div class="tabs">' + [["path", "Learning Path"], ["dsa", "DSA Workspace"], ["cs", "CS Fundamentals"]].map(function (t) {
       return '<div class="tab' + (learnTab === t[0] ? " on" : "") + '" data-act="learntab" data-id="' + t[0] + '">' + t[1] + "</div>";
     }).join("") + "</div>";
     if (learnTab === "path") {
-      h += '<div class="notice">Flow: <b>WHY &#8594; WHAT &#8594; LEARN &#8594; PRACTICE &#8594; BUILD &#8594; APPLY &#8594; VERIFY &#8594; NEXT</b>. Status 5 = Mastered (evidence chahiye).</div>';
+      h += '<div class="notice">Flow: <b>WHY → WHAT → LEARN → PRACTICE → BUILD → APPLY → VERIFY → NEXT</b>. Status 5 = Mastered (evidence chahiye).</div>';
       (DATA.units || []).forEach(function (u) {
         var rec = state.learning[u.id] || { status: 0 };
         var un = (u.req || []).every(function (r) { var rr = state.learning[r]; return !rr || rr.status >= 3; });
         h += "<details><summary>" + esc(u.name) + ' <span class="tag' + (rec.status === 4 ? " ok" : rec.status > 0 ? " acc" : "") + '">' + esc(LEARN_STATES[rec.status] || "Not started") + "</span>" + (un ? "" : ' <span class="tag warn">prerequisites</span>') + "</summary><div class='details-body'>";
-        if (!un) h += '<div class="notice bad">Prerequisites pending: ' + esc((u.req || []).join(", ")) + " &#8212; unhe Practiced tak le jao.</div>";
+        if (!un) h += '<div class="notice bad">Prerequisites pending: ' + esc((u.req || []).join(", ")) + " — unhe Practiced tak le jao.</div>";
         h += '<div class="tiny"><b>WHY:</b> ' + esc(u.why) + "</div>";
         h += '<div class="tiny"><b>PROBLEM:</b> ' + esc(u.problem) + "</div>";
         h += '<div class="label" style="margin:12px 0 6px">WHAT TO LEARN</div>';
-        (u.concepts || []).forEach(function (c) { h += '<div class="tiny muted" style="margin:3px 0">&#8226; ' + esc(c) + "</div>"; });
+        (u.concepts || []).forEach(function (c) { h += '<div class="tiny muted" style="margin:3px 0">• ' + esc(c) + "</div>"; });
         h += '<div class="label" style="margin:12px 0 6px">RESOURCES</div>';
         (u.resources || []).forEach(function (r) {
-          h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(r[0]) + "</b> &#183; " + esc(r[1]) + "</div>" + (r[2] ? '<a class="btn small" href="' + esc(r[2]) + '" target="_blank" rel="noopener">Open</a>' : "") + "</div>";
+          h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(r[0]) + "</b> · " + esc(r[1]) + "</div>" + (r[2] ? '<a class="btn small" href="' + esc(r[2]) + '" target="_blank" rel="noopener">Open</a>' : "") + "</div>";
         });
         [["practice", "PRACTICE"], ["build", "BUILD"], ["apply", "APPLY"], ["verify", "VERIFY / MASTERY"]].forEach(function (f) {
           if (u[f[0]]) h += '<div class="tiny" style="margin-top:8px"><b>' + f[1] + ":</b> <span class='muted'>" + esc(u[f[0]]) + "</span></div>";
@@ -356,7 +356,7 @@
         h += "</div>";
         h += '<div class="field" style="margin-top:12px"><label class="label">NOTES / UNDERSTANDING</label><textarea rows="2" data-bind="unitnotes:' + u.id + '">' + esc(rec.notes || "") + "</textarea></div>";
         h += '<div class="field"><label class="label">EVIDENCE (Mastered ke liye zaroori)</label><div class="row"><input data-bind="evinput:' + u.id + '" placeholder="kya banaya/solve kiya/prove kiya?"><button class="btn small" data-act="addev" data-id="' + u.id + '">Add</button></div></div>';
-        (rec.evidence || []).forEach(function (ev) { h += '<div class="tiny muted" style="margin:3px 0">&#10003; ' + esc(ev) + "</div>"; });
+        (rec.evidence || []).forEach(function (ev) { h += '<div class="tiny muted" style="margin:3px 0">✓ ' + esc(ev) + "</div>"; });
         h += "</div></details>";
       });
     } else if (learnTab === "dsa") {
@@ -366,7 +366,7 @@
         h += '<div class="stat"><div class="v">' + s[1] + '</div><div class="k">' + s[0] + "</div></div>";
       });
       h += "</div>";
-      h += '<div class="notice">Source of truth: <b>Striver A2Z Old Sheet &#8212; 455 problems</b> (kabhi replace/reorder nahi). Mastery = independent + revision + complexity + approach.</div>';
+      h += '<div class="notice">Source of truth: <b>Striver A2Z Old Sheet — 455 problems</b> (kabhi replace/reorder nahi). Mastery = independent + revision + complexity + approach.</div>';
       var topics = {};
       allProblems().forEach(function (p) { (topics[p.topic] = topics[p.topic] || []).push(p); });
       Object.keys(topics).forEach(function (tp) {
@@ -375,8 +375,8 @@
         h += "<details><summary>" + esc(tp) + ' <span class="tag">' + tDone + "/" + list.length + "</span></summary><div class='details-body'>";
         list.forEach(function (p) {
           var r = state.dsa.problems[p.id] || {};
-          h += '<div class="task' + (r.status >= 3 ? " done" : "") + '"><div class="tick" data-act="dsatick" data-id="' + esc(p.id) + '">&#10003;</div><div style="flex:1"><div class="task-title">' + esc(p.t) + "</div>";
-          h += '<div class="task-meta"><span class="tag' + (r.status >= 3 ? " ok" : r.status > 0 ? " warn" : "") + '">' + esc(DSA_STATES[r.status || 0]) + '</span><span class="tiny muted">' + esc(p.d || "?") + (r.approach ? " &#183; " + esc(r.approach) : "") + "</span></div>";
+          h += '<div class="task' + (r.status >= 3 ? " done" : "") + '"><div class="tick" data-act="dsatick" data-id="' + esc(p.id) + '">✓</div><div style="flex:1"><div class="task-title">' + esc(p.t) + "</div>";
+          h += '<div class="task-meta"><span class="tag' + (r.status >= 3 ? " ok" : r.status > 0 ? " warn" : "") + '">' + esc(DSA_STATES[r.status || 0]) + '</span><span class="tiny muted">' + esc(p.d || "?") + (r.approach ? " · " + esc(r.approach) : "") + "</span></div>";
           h += '<div style="margin-top:6px"><div class="row"><input data-bind="dsatc:' + esc(p.id) + '" placeholder="complexity" value="' + esc(r.tc || "") + '" style="width:130px"><input data-bind="dsaap:' + esc(p.id) + '" placeholder="approach/pattern" value="' + esc(r.approach || "") + '" style="flex:1"><input data-bind="dsamist:' + esc(p.id) + '" placeholder="mistake / learning" value="' + esc(r.mistakes || "") + '" style="flex:1"></div></div></div>';
           var L = p.links || {};
           var ln = Object.keys(L).filter(function (k2) { return L[k2]; }).slice(0, 2);
@@ -387,7 +387,7 @@
     } else {
       var csTopics = [];
       (DATA.cs || []).forEach(function (s) { (s.topics || []).forEach(function (t2) { csTopics.push({ subj: s.subj, t: t2 }); }); });
-      h += '<div class="notice">CS fundamentals &#8212; interview-oriented. Apne college subject ke saath notes banao.</div>';
+      h += '<div class="notice">CS fundamentals — interview-oriented. Apne college subject ke saath notes banao.</div>';
       var bySub = {};
       csTopics.forEach(function (x) { (bySub[x.subj] = bySub[x.subj] || []).push(x.t); });
       Object.keys(bySub).forEach(function (subj) {
@@ -395,7 +395,7 @@
         bySub[subj].forEach(function (t2, ix) {
           var key = subj + "|" + ix;
           var on = !!(state.learning["cs:" + key] || {}).status;
-          h += '<div class="task' + (on ? " done" : "") + '"><div class="tick" data-act="cstoggle" data-id="' + esc(key) + '">&#10003;</div><div style="flex:1"><div class="task-title">' + esc(t2) + "</div></div></div>";
+          h += '<div class="task' + (on ? " done" : "") + '"><div class="tick" data-act="cstoggle" data-id="' + esc(key) + '">✓</div><div style="flex:1"><div class="task-title">' + esc(t2) + "</div></div></div>";
         });
         h += "</div></details>";
       });
@@ -406,19 +406,19 @@
   /* ---- C. BUILD ---- */
   var buildTab = "projects";
   function renderBuild() {
-    var h = pageHead("Build", 'Projects &amp; research', "Learning ko engineering mein convert karo. Har flagship naya challenge &#8212; purane projects historical records hain.");
+    var h = pageHead("Build", 'Projects &amp; research', "Learning ko engineering mein convert karo. Har flagship naya challenge — purane projects historical records hain.");
     h += '<div class="tabs">' + [["projects", "Flagship Projects"], ["research", "Research Lab"], ["history", "Historical Portfolio"]].map(function (t) {
       return '<div class="tab' + (buildTab === t[0] ? " on" : "") + '" data-act="buildtab" data-id="' + t[0] + '">' + t[1] + "</div>";
     }).join("") + "</div>";
     if (buildTab === "projects") {
-      h += '<div class="notice">Har semester ka EK flagship &#8212; naya, increasing engineering maturity ke saath. SEIDS/Shopwise/MATLAB jaise purane projects kabhi flagship nahi banenge (wo Historical mein hain).</div>';
+      h += '<div class="notice">Har semester ka EK flagship — naya, increasing engineering maturity ke saath. SEIDS/Shopwise/MATLAB jaise purane projects kabhi flagship nahi banenge (wo Historical mein hain).</div>';
       (DATA.roadmap || []).forEach(function (p) {
         var pid = p.id;
         var pj = state.build.projects[pid] || {};
         var isNew = !pj.title;
         h += "<details" + (pid === state.roadmap.current ? " open" : "") + "><summary>" + esc(p.title) + ' flagship <span class="tag' + (pj.approved ? " ok" : "") + '">' + (pj.approved ? "approved" : pj.title ? "in progress" : "not defined") + "</span></summary><div class='details-body'>";
         if (isNew) {
-          h += '<div class="empty"><div class="big">Is semester ka flagship abhi decide nahi hua</div>Problem statement se shuru karo &#8212; koi bhi idea claim mat karo jab tak validate na ho.</div>';
+          h += '<div class="empty"><div class="big">Is semester ka flagship abhi decide nahi hua</div>Problem statement se shuru karo — koi bhi idea claim mat karo jab tak validate na ho.</div>';
         }
         [["title", "PROJECT NAME"], ["statement", "PROBLEM STATEMENT"], ["users", "TARGET USERS"], ["gap", "PROBLEM GAP (existing alternatives mein kya nahi)"], ["stack", "TECH STACK"], ["milestones", "DEVELOPMENT MILESTONES"], ["repo", "GITHUB REPO"], ["skills", "CONNECTED SKILLS / LEARNING"]].forEach(function (f) {
           h += '<div class="field"><label class="label">' + f[1] + '</label><input data-bind="proj:' + pid + ":" + f[0] + '" value="' + esc(pj[f[0]] || "") + '"></div>';
@@ -426,7 +426,7 @@
         h += '<div class="label" style="margin:12px 0 6px">QUALITY GATES</div><div class="row">';
         [["architecture", "Architecture"], ["testing", "Testing"], ["deployment", "Deployed"], ["documentation", "Documented"], ["demo", "Demo"], ["evidence", "Evidence recorded"]].forEach(function (g) {
           var on = !!(pj.gates || {})[g[0]];
-          h += '<button class="chip' + (on ? " on" : "") + '" data-act="projgate" data-id="' + pid + ":" + g[0] + '">' + (on ? "&#10003; " : "") + g[1] + "</button>";
+          h += '<button class="chip' + (on ? " on" : "") + '" data-act="projgate" data-id="' + pid + ":" + g[0] + '">' + (on ? "✓ " : "") + g[1] + "</button>";
         });
         h += "</div>";
         h += '<div class="row" style="margin-top:12px"><button class="btn small" data-act="projapprove" data-id="' + pid + '">' + (pj.approved ? "Un-approve" : "Approve as flagship") + '</button><button class="btn small ghost" data-act="projhist" data-id="' + pid + '">Historical mein bhejo</button></div>';
@@ -437,9 +437,9 @@
       h += '<div class="notice">Ongoing: <b>' + esc(R.direction) + "</b>. Rule: findings, hypotheses, results aur AI suggestions alag label ke saath. Kuch bhi fabricate nahi.</div>";
       h += '<div class="card"><div class="h2">Paper library</div>';
       (R.papers || []).forEach(function (p, ix) {
-        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(p.title) + '</b><div class="tiny muted">' + esc(p.authors || "—") + " &#183; " + esc(p.venue || "") + " " + esc(p.year || "") + " &#183; " + esc(p.status || "To Read") + "</div>" + (p.notes ? '<div class="tiny muted">' + esc(p.notes) + "</div>" : "") + "</div>";
+        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(p.title) + '</b><div class="tiny muted">' + esc(p.authors || "—") + " · " + esc(p.venue || "") + " " + esc(p.year || "") + " · " + esc(p.status || "To Read") + "</div>" + (p.notes ? '<div class="tiny muted">' + esc(p.notes) + "</div>" : "") + "</div>";
         if (p.url) h += '<a class="btn small" href="' + esc(p.url) + '" target="_blank" rel="noopener">Paper</a>';
-        h += '<button class="btn small ghost" data-act="delpaper" data-id="' + ix + '">&#10005;</button></div>';
+        h += '<button class="btn small ghost" data-act="delpaper" data-id="' + ix + '">✕</button></div>';
       });
       if (!(R.papers || []).length) h += '<div class="empty"><div class="big">Library khali hai</div>Jo paper padho uska record yahan rakho.</div>';
       h += '<div class="grid cols-2" style="margin-top:12px"><input id="ppTitle" placeholder="Paper title"><input id="ppAuthors" placeholder="Authors"><input id="ppVenue" placeholder="Venue / year"><input id="ppUrl" placeholder="URL"></div>';
@@ -447,15 +447,15 @@
       h += '<button class="btn" data-act="addpaper">Add paper</button></div>';
       h += '<div class="card"><div class="h2">Experiments</div>';
       (R.experiments || []).forEach(function (x, ix) {
-        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(x.title) + '</b><div class="tiny muted">' + esc(x.method || "") + " &#183; metric: " + esc(x.metric || "") + " &#183; result: " + esc(x.result || "pending") + '</div></div><button class="btn small ghost" data-act="delexp" data-id="' + ix + '">&#10005;</button></div>';
+        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(x.title) + '</b><div class="tiny muted">' + esc(x.method || "") + " · metric: " + esc(x.metric || "") + " · result: " + esc(x.result || "pending") + '</div></div><button class="btn small ghost" data-act="delexp" data-id="' + ix + '">✕</button></div>';
       });
       h += '<div class="grid cols-2" style="margin-top:12px"><input id="xpTitle" placeholder="Experiment title"><input id="xpMethod" placeholder="Method / setup"><input id="xpMetric" placeholder="Metric"><input id="xpResult" placeholder="Result (pending allowed)"></div>';
       h += '<button class="btn" data-act="addexp" style="margin-top:8px">Log experiment</button></div>';
     } else {
-      h += '<div class="notice">Purane academic/hackathon projects &#8212; preserved records. Inhe kabhi naye semester flagship ke roop mein use nahi kiya jaayega.</div>';
+      h += '<div class="notice">Purane academic/hackathon projects — preserved records. Inhe kabhi naye semester flagship ke roop mein use nahi kiya jaayega.</div>';
       h += '<div class="card">';
       [["SEIDS", "academic / hackathon project"], ["Shopwise", "academic project"], ["MATLAB Smart Data Analyzer", "academic project"]].forEach(function (hp) {
-        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(hp[0]) + '</b><div class="tiny muted">' + esc(hp[1]) + ' &#8212; historical record</div></div><span class="tag">archived</span></div>';
+        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(hp[0]) + '</b><div class="tiny muted">' + esc(hp[1]) + ' — historical record</div></div><span class="tag">archived</span></div>';
       });
       h += "</div>";
     }
@@ -471,11 +471,11 @@
     }).join("") + "</div>";
     if (careerTab === "internships") {
       var opps = (DATA.opportunities && DATA.opportunities.internships) || [];
-      h += '<div class="notice">Verified ' + esc(DATA.opportunities.verified) + ' &#183; sources ke saath. Eligibility tumhare profile (2029 grad, Sem 4) ke hisaab se marked hai.</div>';
+      h += '<div class="notice">Verified ' + esc(DATA.opportunities.verified) + ' · sources ke saath. Eligibility tumhare profile (2029 grad, Sem 4) ke hisaab se marked hai.</div>';
       h += '<div class="card"><div class="h2">Real internship opportunities</div>';
       opps.forEach(function (o, ix) {
         h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(o.name) + '</b>';
-        h += '<div class="tiny muted">' + esc(o.when) + " &#183; deadline: " + esc(o.deadline) + "</div>";
+        h += '<div class="tiny muted">' + esc(o.when) + " · deadline: " + esc(o.deadline) + "</div>";
         h += '<div class="tiny muted">' + esc(o.note) + "</div>";
         h += '<div class="row" style="margin-top:5px"><span class="tag ' + (o.eligible ? "ok" : "warn") + '">' + (o.eligible ? "2029 batch ELIGIBLE" : "abhi nahi / baad mein") + '</span><span class="tag">' + esc(o.status) + "</span>";
         (o.skills || []).slice(0, 3).forEach(function (s) { h += '<span class="tag">' + esc(s) + "</span>"; });
@@ -487,31 +487,31 @@
       h += "</div>";
       h += '<div class="card"><div class="spread"><div class="h2">My applications</div><span class="tiny muted">' + (state.career.apps || []).length + " tracked</span></div>";
       (state.career.apps || []).forEach(function (a, ix) {
-        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(a.company) + '</b><div class="tiny muted">' + esc(a.role) + " &#183; " + esc(a.status) + (a.followup ? " &#183; follow-up " + esc(a.followup) : "") + (a.referrer ? " &#183; ref: " + esc(a.referrer) : "") + "</div></div>";
-        h += '<button class="btn small" data-act="appcycle" data-id="' + ix + '">' + esc(a.status) + " &#8635;</button>";
-        h += '<button class="btn small ghost" data-act="delapp" data-id="' + ix + '">&#10005;</button></div>';
+        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(a.company) + '</b><div class="tiny muted">' + esc(a.role) + " · " + esc(a.status) + (a.followup ? " · follow-up " + esc(a.followup) : "") + (a.referrer ? " · ref: " + esc(a.referrer) : "") + "</div></div>";
+        h += '<button class="btn small" data-act="appcycle" data-id="' + ix + '">' + esc(a.status) + " ↻</button>";
+        h += '<button class="btn small ghost" data-act="delapp" data-id="' + ix + '">✕</button></div>';
       });
       if (!(state.career.apps || []).length) h += '<div class="empty"><div class="big">Koi application tracked nahi</div>Official source se verify karke add karo.</div>';
       h += '<div class="grid cols-2" style="margin-top:12px"><input id="apCompany" placeholder="Company"><input id="apRole" role="Role"><input id="apFollow" placeholder="Follow-up date (YYYY-MM-DD)"><input id="apRef" placeholder="Referrer (optional)"></div>';
       h += '<button class="btn" data-act="addapp" style="margin-top:8px">Add application</button>';
-      h += '<div class="tiny muted" style="margin-top:8px">Statuses: Discovered &#8594; Researching &#8594; Eligible &#8594; Preparing &#8594; Applied &#8594; Assessment &#8594; Interview &#8594; Rejected/Selected &#8594; Closed</div></div>';
+      h += '<div class="tiny muted" style="margin-top:8px">Statuses: Discovered → Researching → Eligible → Preparing → Applied → Assessment → Interview → Rejected/Selected → Closed</div></div>';
     } else if (careerTab === "oss") {
       var G = state.career.oss || {};
-      h += '<div class="card"><div class="h2">GSoC readiness (evidence-based)</div><div class="tiny muted">Selection koi guarantee nahi deta &#8212; sirf apni taiyari track karo. Initial target: Vacanza Holidays explore karna.</div>';
+      h += '<div class="card"><div class="h2">GSoC readiness (evidence-based)</div><div class="tiny muted">Selection koi guarantee nahi deta — sirf apni taiyari track karo. Initial target: Vacanza Holidays explore karna.</div>';
       [["org", "Organizations shortlisted/explored"], ["guide", "Contribution guidelines padhe"], ["issue", "Issue pe discussion kiya"], ["pr", "Pehla PR bheja"], ["review", "Review feedback address kiya"], ["merged", "Merged/meaningful contribution"], ["proposal", "Proposal draft ready"], ["verified", "Official timeline + eligibility verified"]].forEach(function (g) {
         var on = !!G[g[0]];
-        h += '<div class="task' + (on ? " done" : "") + '"><div class="tick" data-act="osstoggle" data-id="' + g[0] + '">&#10003;</div><div style="flex:1"><div class="task-title">' + esc(g[1]) + "</div></div></div>";
+        h += '<div class="task' + (on ? " done" : "") + '"><div class="tick" data-act="osstoggle" data-id="' + g[0] + '">✓</div><div style="flex:1"><div class="task-title">' + esc(g[1]) + "</div></div></div>";
       });
       h += "</div>";
-      h += '<div class="card"><div class="h2">Programs</div><div class="tiny muted">GSoC, LFX, Outreachy &#8212; official websites se timelines verify karo. Kabhi bhi stale deadline as current mat lo.</div></div>';
+      h += '<div class="card"><div class="h2">Programs</div><div class="tiny muted">GSoC, LFX, Outreachy — official websites se timelines verify karo. Kabhi bhi stale deadline as current mat lo.</div></div>';
     } else if (careerTab === "hackathons") {
       var hks = (DATA.opportunities && DATA.opportunities.hackathons) || [];
-      h += '<div class="notice">Verified ' + esc(DATA.opportunities.verified) + ' &#8212; recurring events ko "Upcoming/Recurring" label ke saath rakha hai, fabricated deadlines nahi.</div>';
+      h += '<div class="notice">Verified ' + esc(DATA.opportunities.verified) + ' — recurring events ko "Upcoming/Recurring" label ke saath rakha hai, fabricated deadlines nahi.</div>';
       h += '<div class="card"><div class="h2">Real hackathons</div>';
       hks.forEach(function (o, ix) {
         h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(o.name) + '</b>';
-        h += '<div class="tiny muted">' + esc(o.org) + " &#183; " + esc(o.when) + "</div>";
-        h += '<div class="tiny muted">deadline: ' + esc(o.deadline) + " &#183; team: " + esc(o.team || "—") + " &#183; " + esc(o.prize || "") + "</div>";
+        h += '<div class="tiny muted">' + esc(o.org) + " · " + esc(o.when) + "</div>";
+        h += '<div class="tiny muted">deadline: ' + esc(o.deadline) + " · team: " + esc(o.team || "—") + " · " + esc(o.prize || "") + "</div>";
         h += '<div class="tiny muted">' + esc(o.note) + "</div>";
         h += '<div class="row" style="margin-top:5px"><span class="tag ' + (o.status === "Open" ? "ok" : "warn") + '">' + esc(o.status) + "</span>";
         (o.skills || []).slice(0, 3).forEach(function (s) { h += '<span class="tag">' + esc(s) + "</span>"; });
@@ -519,7 +519,7 @@
         h += '<a class="btn small" href="' + esc(o.source) + '" target="_blank" rel="noopener">Source</a>';
         h += '<button class="btn small accent" data-act="addopp" data-kind="hackathons" data-id="' + ix + '">+ Track</button></div>';
       });
-      h += '</div><div class="card"><div class="h2">Hackathon workflow</div><div class="tiny muted">Discover &#8594; eligibility &#8594; problem statement &#8594; team &#8594; build &#8594; submit &#8594; learn. Jeetna goal nahi &#8212; real problem solve karna hai.</div></div>';
+      h += '</div><div class="card"><div class="h2">Hackathon workflow</div><div class="tiny muted">Discover → eligibility → problem statement → team → build → submit → learn. Jeetna goal nahi — real problem solve karna hai.</div></div>';
     } else if (careerTab === "placements") {
       h += '<div class="card"><div class="h2">Placement preparation</div>';
       [["DSA revision + timed assessments", "#/learn/dsa"], ["CS fundamentals interview prep", "#/learn"], ["System design (Sem 7 se)", "#/roadmap"], ["Resume + projects evidence", "#/build"], ["Networking + referrals", "#/career"]].forEach(function (r) {
@@ -529,11 +529,11 @@
     } else {
       h += '<div class="card"><div class="spread"><div class="h2">Contacts</div><span class="tiny muted">' + (state.career.contacts || []).length + " relationships</span></div>";
       (state.career.contacts || []).forEach(function (c, ix) {
-        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(c.name) + '</b><div class="tiny muted">' + esc(c.org || "") + " &#183; " + esc(c.status) + (c.followup ? " &#183; next: " + esc(c.followup) : "") + "</div>" + (c.notes ? '<div class="tiny muted">' + esc(c.notes) + "</div>" : "") + "</div>";
-        h += '<button class="btn small" data-act="contactcycle" data-id="' + ix + '">' + esc(c.status) + " &#8635;</button>";
-        h += '<button class="btn small ghost" data-act="delcontact" data-id="' + ix + '">&#10005;</button></div>';
+        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(c.name) + '</b><div class="tiny muted">' + esc(c.org || "") + " · " + esc(c.status) + (c.followup ? " · next: " + esc(c.followup) : "") + "</div>" + (c.notes ? '<div class="tiny muted">' + esc(c.notes) + "</div>" : "") + "</div>";
+        h += '<button class="btn small" data-act="contactcycle" data-id="' + ix + '">' + esc(c.status) + " ↻</button>";
+        h += '<button class="btn small ghost" data-act="delcontact" data-id="' + ix + '">✕</button></div>';
       });
-      if (!(state.career.contacts || []).length) h += '<div class="empty"><div class="big">Koi contact tracked nahi</div>Seniors, maintainers, recruiters &#8212; relationships matter.</div>';
+      if (!(state.career.contacts || []).length) h += '<div class="empty"><div class="big">Koi contact tracked nahi</div>Seniors, maintainers, recruiters — relationships matter.</div>';
       h += '<div class="grid cols-2" style="margin-top:12px"><input id="ctName" placeholder="Name"><input id="ctOrg" placeholder="Organization"><input id="ctStatus" placeholder="Status (To Connect)"><input id="ctFollow" placeholder="Next follow-up"></div>';
       h += '<button class="btn" data-act="addcontact" style="margin-top:8px">Add contact</button></div>';
     }
@@ -555,7 +555,7 @@
     h += '<button class="btn" data-act="export">Export backup</button><button class="btn" data-act="import">Import</button><input type="file" id="importFile" accept="application/json" style="display:none"></div>';
     h += '<div class="tiny muted" style="margin-top:8px">Backup JSON mein saara data — DSA history, projects, research, applications.</div>';
     h += '<div class="label" style="margin:16px 0 8px">MIGRATION LOG</div>';
-    (state.history || []).forEach(function (x) { h += '<div class="tiny muted" style="margin:3px 0">&#8226; ' + esc(x.note) + "</div>"; });
+    (state.history || []).forEach(function (x) { h += '<div class="tiny muted" style="margin:3px 0">• ' + esc(x.note) + "</div>"; });
     h += "</div></div>";
     return h;
   }
@@ -565,15 +565,15 @@
     { g: "OVERVIEW" },
     { k: "overview", l: "Overview", icon: "&#9679;" },
     { g: "LEARN" },
-    { k: "learn", l: "Learn", icon: "&#8734;" },
+    { k: "learn", l: "Learn", icon: "∞" },
     { g: "BUILD" },
-    { k: "build", l: "Build", icon: "&#9889;" },
+    { k: "build", l: "Build", icon: "⚡" },
     { g: "CAREER" },
-    { k: "career", l: "Career", icon: "&#9656;" },
+    { k: "career", l: "Career", icon: "▸" },
     { g: "ROADMAP" },
-    { k: "roadmap", l: "Roadmap 2027-29", icon: "&#9636;" },
+    { k: "roadmap", l: "Roadmap 2027-29", icon: "▤" },
     { g: "MY SPACE" },
-    { k: "space", l: "My Space", icon: "&#9881;" }
+    { k: "space", l: "My Space", icon: "⚙" }
   ];
   var PAGES = { overview: renderOverview, learn: renderLearn, build: renderBuild, career: renderCareer, roadmap: renderRoadmap, space: renderSpace };
 
@@ -637,7 +637,7 @@
     h += "</div><div id='copilotAnswer'></div>";
     h += '<div class="label" style="margin:18px 0 8px">APPROVAL RULES</div>';
     ["Recommend kar sakta hoon — apply/send khud nahi karta", "Roadmap ya data change karne se pehle poochta hoon", "Kabhi achievements invent nahi karta", "Verified records aur suggestions alag hote hain"].forEach(function (r) {
-      h += '<div class="tiny muted" style="margin:4px 0">&#8226; ' + esc(r) + "</div>";
+      h += '<div class="tiny muted" style="margin:4px 0">• ' + esc(r) + "</div>";
     });
     body.innerHTML = h;
     el.classList.add("open");
@@ -669,7 +669,7 @@
   function runSearch(q) {
     var res = searchIndex().filter(function (x) { return !q || (x.t + " " + x.s).toLowerCase().indexOf(q.toLowerCase()) >= 0; }).slice(0, 12);
     document.getElementById("searchResults").innerHTML = res.map(function (x) {
-      return '<div class="list-item" style="cursor:pointer" data-act="gosearch" data-go="' + esc(x.go) + '"><div style="flex:1"><b class="tiny">' + esc(x.t) + '</b><div class="tiny muted">' + esc(x.s) + "</div></div><span class='tiny muted'>&#8594;</span></div>";
+      return '<div class="list-item" style="cursor:pointer" data-act="gosearch" data-go="' + esc(x.go) + '"><div style="flex:1"><b class="tiny">' + esc(x.t) + '</b><div class="tiny muted">' + esc(x.s) + "</div></div><span class='tiny muted'>→</span></div>";
     }).join("") || '<div class="empty"><div class="big">Kuch nahi mila</div>Doosra keyword try karo.</div>';
   }
 

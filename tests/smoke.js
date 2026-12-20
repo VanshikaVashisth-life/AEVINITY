@@ -138,6 +138,11 @@ rd.api.route();
 const hackHtml = rd.els['view'].innerHTML;
 check('career hackathons shows real data', hackHtml.includes('HACK2027') && hackHtml.includes('Smart India Hackathon') && hackHtml.includes('Source'));
 
+
+// ---- 10. no raw HTML entities leaking into UI (the &#183; bug) ----
+const overviewHtml = (function () { rd.sb.location.hash = '#/overview'; rd.api.route(); return rd.els['view'].innerHTML; })();
+check('no literal &# entities in rendered UI', !/&#\d+;/.test(overviewHtml));
+check('typographic apostrophes used (Today’s)', overviewHtml.includes('Today') && !overviewHtml.includes("&#8217;"));
 // ---- 8. search ----
 const idx = rd.api.searchIndex();
 check('search covers DSA + units + pages', idx.length > 400 && idx.some(x => x.s.startsWith('DSA')) && idx.some(x => x.s.startsWith('learning')));

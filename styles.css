@@ -199,13 +199,13 @@ tr:hover td{background:var(--surface2)}
 
 
 /* ================= PREMIUM MOTION + INFINITY BACKGROUND ================= */
-.infinity-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:var(--navy)}
-.infinity-bg svg{position:absolute;width:130vmax;height:130vmax;left:50%;top:52%;transform:translate(-50%,-50%);
-  animation:infDrift 44s ease-in-out infinite alternate}
+.infinity-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.infinity-bg svg{position:absolute;width:min(78vw,900px);height:auto;right:-8vw;top:50%;
+  transform:translateY(-50%);animation:infFloat 26s ease-in-out infinite alternate}
 html[data-theme="dark"] .infinity-bg{color:var(--accent)}
-@keyframes infDrift{
-  0%{transform:translate(-52%,-50%) rotate(-2deg) scale(1)}
-  100%{transform:translate(-48%,-51%) rotate(2deg) scale(1.05)}
+@keyframes infFloat{
+  0%{transform:translateY(-52%) rotate(-3deg) scale(1)}
+  100%{transform:translateY(-48%) rotate(3deg) scale(1.04)}
 }
 .shell{position:relative;z-index:1}
 
@@ -268,4 +268,10 @@ html[data-theme="dark"] .card:hover,html[data-theme="dark"] .stat:hover{box-shad
 :focus-visible{outline:2px solid var(--accent)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* infinity bg on small screens: subtle bottom-right */
+@media (max-width:900px){
+  .infinity-bg svg{width:120vw;right:-30vw;top:auto;bottom:-6vh;transform:none;opacity:.7}
 }
