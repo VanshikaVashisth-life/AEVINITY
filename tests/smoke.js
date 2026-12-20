@@ -121,6 +121,23 @@ mods.forEach(p => {
 check('roadmap milestones are CONNECTED (next links valid)', connected && mods.length === 6);
 check('roadmap covers Sem4 (2027) -> Sem8 (2029)', mods[0].when.includes('2027') && mods[5].title.includes('Semester 8'));
 
+
+// ---- 9. real opportunities (verified data, no fabrication) ----
+const opps = vm.runInContext('DATA.opportunities', rd.sb);
+check('real hackathons loaded with sources', opps.hackathons.length >= 5 && opps.hackathons.every(o => o.source && o.deadline));
+check('real internships loaded with eligibility', opps.internships.length >= 5 && opps.internships.every(o => o.source && typeof o.eligible === 'boolean'));
+check('honest labels (recurring/discontinued kept)', opps.internships.some(o => o.status === 'DISCONTINUED') && opps.hackathons.some(o => o.status === 'Recurring'));
+check('verification date present', !!opps.verified);
+rd.sb.location.hash = '#/career';
+rd.api.route();
+const careerHtml = rd.els['view'].innerHTML;
+check('career internships shows real data', careerHtml.includes('Microsoft Explore') && careerHtml.includes('Official page'));
+check('eligibility chips for 2029 batch', careerHtml.includes('2029 batch ELIGIBLE'));
+rd.sb.location.hash = '#/career/hackathons';
+rd.api.route();
+const hackHtml = rd.els['view'].innerHTML;
+check('career hackathons shows real data', hackHtml.includes('HACK2027') && hackHtml.includes('Smart India Hackathon') && hackHtml.includes('Source'));
+
 // ---- 8. search ----
 const idx = rd.api.searchIndex();
 check('search covers DSA + units + pages', idx.length > 400 && idx.some(x => x.s.startsWith('DSA')) && idx.some(x => x.s.startsWith('learning')));

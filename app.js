@@ -470,7 +470,22 @@
       return '<div class="tab' + (careerTab === t[0] ? " on" : "") + '" data-act="careertab" data-id="' + t[0] + '">' + t[1] + "</div>";
     }).join("") + "</div>";
     if (careerTab === "internships") {
-      h += '<div class="card"><div class="spread"><div class="h2">Applications</div><span class="tiny muted">' + (state.career.apps || []).length + " tracked</span></div>";
+      var opps = (DATA.opportunities && DATA.opportunities.internships) || [];
+      h += '<div class="notice">Verified ' + esc(DATA.opportunities.verified) + ' &#183; sources ke saath. Eligibility tumhare profile (2029 grad, Sem 4) ke hisaab se marked hai.</div>';
+      h += '<div class="card"><div class="h2">Real internship opportunities</div>';
+      opps.forEach(function (o, ix) {
+        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(o.name) + '</b>';
+        h += '<div class="tiny muted">' + esc(o.when) + " &#183; deadline: " + esc(o.deadline) + "</div>";
+        h += '<div class="tiny muted">' + esc(o.note) + "</div>";
+        h += '<div class="row" style="margin-top:5px"><span class="tag ' + (o.eligible ? "ok" : "warn") + '">' + (o.eligible ? "2029 batch ELIGIBLE" : "abhi nahi / baad mein") + '</span><span class="tag">' + esc(o.status) + "</span>";
+        (o.skills || []).slice(0, 3).forEach(function (s) { h += '<span class="tag">' + esc(s) + "</span>"; });
+        h += "</div></div>";
+        h += '<a class="btn small" href="' + esc(o.source) + '" target="_blank" rel="noopener">Official page</a>';
+        if (o.eligible) h += '<button class="btn small accent" data-act="addopp" data-kind="internships" data-id="' + ix + '">+ Track</button>';
+        h += "</div>";
+      });
+      h += "</div>";
+      h += '<div class="card"><div class="spread"><div class="h2">My applications</div><span class="tiny muted">' + (state.career.apps || []).length + " tracked</span></div>";
       (state.career.apps || []).forEach(function (a, ix) {
         h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(a.company) + '</b><div class="tiny muted">' + esc(a.role) + " &#183; " + esc(a.status) + (a.followup ? " &#183; follow-up " + esc(a.followup) : "") + (a.referrer ? " &#183; ref: " + esc(a.referrer) : "") + "</div></div>";
         h += '<button class="btn small" data-act="appcycle" data-id="' + ix + '">' + esc(a.status) + " &#8635;</button>";
@@ -490,7 +505,21 @@
       h += "</div>";
       h += '<div class="card"><div class="h2">Programs</div><div class="tiny muted">GSoC, LFX, Outreachy &#8212; official websites se timelines verify karo. Kabhi bhi stale deadline as current mat lo.</div></div>';
     } else if (careerTab === "hackathons") {
-      h += '<div class="card"><div class="h2">Hackathon workflow</div><div class="tiny muted">Discover &#8594; eligibility &#8594; problem statement &#8594; team &#8594; build &#8594; submit &#8594; learn. Certificate ke liye nahi &#8212; experience ke liye.</div><div class="empty"><div class="big">Koi tracked hackathon nahi</div>College clubs, Devfolio, Unstop se verified events add karo.</div></div>';
+      var hks = (DATA.opportunities && DATA.opportunities.hackathons) || [];
+      h += '<div class="notice">Verified ' + esc(DATA.opportunities.verified) + ' &#8212; recurring events ko "Upcoming/Recurring" label ke saath rakha hai, fabricated deadlines nahi.</div>';
+      h += '<div class="card"><div class="h2">Real hackathons</div>';
+      hks.forEach(function (o, ix) {
+        h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(o.name) + '</b>';
+        h += '<div class="tiny muted">' + esc(o.org) + " &#183; " + esc(o.when) + "</div>";
+        h += '<div class="tiny muted">deadline: ' + esc(o.deadline) + " &#183; team: " + esc(o.team || "—") + " &#183; " + esc(o.prize || "") + "</div>";
+        h += '<div class="tiny muted">' + esc(o.note) + "</div>";
+        h += '<div class="row" style="margin-top:5px"><span class="tag ' + (o.status === "Open" ? "ok" : "warn") + '">' + esc(o.status) + "</span>";
+        (o.skills || []).slice(0, 3).forEach(function (s) { h += '<span class="tag">' + esc(s) + "</span>"; });
+        h += "</div></div>";
+        h += '<a class="btn small" href="' + esc(o.source) + '" target="_blank" rel="noopener">Source</a>';
+        h += '<button class="btn small accent" data-act="addopp" data-kind="hackathons" data-id="' + ix + '">+ Track</button></div>';
+      });
+      h += '</div><div class="card"><div class="h2">Hackathon workflow</div><div class="tiny muted">Discover &#8594; eligibility &#8594; problem statement &#8594; team &#8594; build &#8594; submit &#8594; learn. Jeetna goal nahi &#8212; real problem solve karna hai.</div></div>';
     } else if (careerTab === "placements") {
       h += '<div class="card"><div class="h2">Placement preparation</div>';
       [["DSA revision + timed assessments", "#/learn/dsa"], ["CS fundamentals interview prep", "#/learn"], ["System design (Sem 7 se)", "#/roadmap"], ["Resume + projects evidence", "#/build"], ["Networking + referrals", "#/career"]].forEach(function (r) {
@@ -752,6 +781,17 @@
         date: todayKey(), notes: ""
       });
       save(); route(); toast("Application added — status tap se aage badhega");
+    } else if (a === "addopp") {
+      var kind = t.getAttribute("data-kind");
+      var opp = ((DATA.opportunities || {})[kind] || [])[+id];
+      if (!opp) return;
+      state.career.apps.push({
+        company: opp.org || opp.name,
+        role: opp.name,
+        status: opp.status === "Open" ? "Preparing" : "Researching",
+        followup: "", referrer: "", date: todayKey(), notes: "Tracked from verified opportunities (" + (DATA.opportunities.verified || "") + ")"
+      });
+      save(); route(); toast("Tracked! Applications list mein add ho gaya");
     } else if (a === "appcycle") {
       var flow = ["Discovered", "Researching", "Eligible", "Preparing", "Applied", "Assessment", "Interview", "Selected", "Rejected", "Closed"];
       var app = state.career.apps[+id];

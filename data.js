@@ -1760,3 +1760,40 @@ DATA.roadmap = [
     deliverables: ["Graduation portfolio", "Offer decision made on evidence"],
     note: "Offer na mile toh: analysis → gaps → plan. Ek season se career decide nahi hota." }
 ];
+
+/* ===== REAL opportunities — verified Dec 2026. Never invent; always source + verify date. ===== */
+DATA.opportunities = {
+  verified: "2026-12-16",
+  hackathons: [
+    { name: "HACK2027 (SIMATS Engineering)", org: "SIMATS Chennai", when: "Finale 18-19 Feb 2027 (24-hr offline)", deadline: "20 Jan 2027", mode: "Hybrid (online screening + offline finale)", team: "2-4", prize: "Free entry", eligible: true, status: "Open",
+      source: "https://hack2027.devfolio.co", skills: ["team build", "rapid prototyping", "pitching"], note: "Round 1: online idea + PPT screening (top 75 teams). Verified on organiser page." },
+    { name: "CODEATHON '27", org: "Sri Eshwar College of Engineering (SECE)", when: "Offline round 28 Jan 2027", deadline: "3 Jan 2027", mode: "Online submission + offline round", team: "4-6", prize: "₹35K pool", eligible: true, status: "Open",
+      source: "https://techsnap.in/hackathons/codeathon-27-innovate-build-transform-feb9cf9a", skills: ["AI projects", "teamwork", "presentation"], note: "Unstop listing — organiser page pe dates confirm karo." },
+    { name: "Aurelion 2.0 — AI Innovation Camp & Hackathon", org: "Karunya Institute", when: "Feb 2027", deadline: "10 Feb 2027", mode: "On-campus", team: "TBA", prize: "TBA", eligible: true, status: "Open",
+      source: "https://techsnap.in/hackathons/hack2027-c7799a1a", skills: ["AI/ML", "innovation"], note: "Techsnap listing — official page se verify karo." },
+    { name: "Microsoft Imagine Cup 2027", org: "Microsoft", when: "Season through 2027", deadline: "28 Feb 2027", mode: "Online (startup competition)", team: "Flexible", prize: "$250K champion + credits", eligible: true, status: "Open",
+      source: "https://imaginecup.microsoft.com", skills: ["product thinking", "AI/ML", "pitch"], note: "Student startup category hai — business verification maang sakte hain." },
+    { name: "Google Solution Challenge 2027", org: "Google Developer Groups", when: "Pattern: registration ~March, finale ~June", deadline: "Not announced — watch GDG On Campus", mode: "Online + virtual finale", team: "Up to 4", prize: "₹10L pool (2026 season)", eligible: true, status: "Upcoming",
+      source: "https://developers.google.com/community/solution-challenge", skills: ["SDGs projects", "Google tech", "demo video"], note: "RECURRING pattern (2026: reg Mar-Apr). Official 2027 announcement ka wait karo." },
+    { name: "Smart India Hackathon 2027", org: "Govt. of India (via college)", when: "Pattern: problem statements ~Aug, nominations ~Sep-Oct", deadline: "Not announced — college internal round se hota hai", mode: "On-campus finale", team: "6", prize: "₹1.5L winning team (per category)", eligible: true, status: "Upcoming",
+      source: "https://sih.gov.in", skills: ["real problem statements", "team delivery"], note: "RECURRING pattern (SIH 2026 closed Oct 2026). College ke through hi jaata hai — placement cell se jud ke raho." },
+    { name: "MLH Season Events / Global Hack Weeks", org: "Major League Hacking", when: "Saal bhar (season list live)", deadline: "Event-wise", mode: "Online + offline", team: "Flexible", prize: "Event-wise", eligible: true, status: "Recurring",
+      source: "https://mlh.io", skills: ["rapid building", "community"], note: "India events bhi aate hain (NMIT Hacks, HackPrix). Global Hack Weeks online = low-stakes practice." }
+  ],
+  internships: [
+    { name: "Microsoft Explore (India)", org: "Microsoft", when: "Summer 2027 · 8 weeks (India)", deadline: "Applications ~Oct-Dec for next summer", mode: "Internship", eligible: true, status: "WATCH NOW",
+      source: "https://careers.microsoft.com/v2/global/en/students.html", skills: ["intro CS", "calculus", "OOP"], note: "1st/2nd year ke liye DESIGN — tumhare liye best fit. India = apna region. Apply ek hi posting pe karo. Positions 5 din khule rehte hain — alerts lagao." },
+    { name: "Amazon SDE Intern — Summer 2027", org: "Amazon", when: "12 weeks · summer 2027", deadline: "Ongoing review (Oct 2026 se live)", mode: "Internship (US posting; India postings separately)", eligible: true, status: "Open",
+      source: "https://amazon.jobs", skills: ["DSA", "OOP", "AI-assisted dev tools", "projects"], note: "Degree conferral Oct 2027-Sep 2029 → 2029 batch ELIGIBLE. 90-min OA (coding + work style). India roles ke liye amazon.jobs pe location filter karo." },
+    { name: "Microsoft University Intern (India)", org: "Microsoft", when: "Summer · 12 weeks", deadline: "Rolling — roles filled tak open", mode: "Internship", eligible: false, status: "Later (pre-final year)",
+      source: "https://careers.microsoft.com/v2/global/en/students.html", skills: ["DSA", "projects", "system design basics"], note: "Pre-final year (3rd year) ke liye — tumhare liye Summer 2028. Tab tak DSA + projects strong karo." },
+    { name: "Google SWE Intern (India)", org: "Google", when: "Summer · 10-12 weeks", deadline: "Summer 2027: closed (June 2026 window). Summer 2028: ~June 2028 expect karo", mode: "Internship (Bengaluru/Hyderabad/Pune)", eligible: false, status: "Watch June 2028",
+      source: "https://careers.google.com", skills: ["DSA (graphs/DP)", "CS fundamentals", "projects"], note: "Penultimate year (2028 grads) ke liye — tum Summer 2028 mein penultimate ho. Transcript + resume ready rakho." },
+    { name: "Google STEP", org: "Google", when: "—", deadline: "—", mode: "—", eligible: false, status: "DISCONTINUED",
+      source: "https://buildyourfuture.withgoogle.com", skills: [], note: "March 2025 se program nahi aaya — koi STEP 2027 posting nahi. General SWE intern posting pe apply karo. (Ye important honesty check hai — purani info mislead karti hai.)" },
+    { name: "Goldman Sachs Summer Analyst (India)", org: "Goldman Sachs", when: "8-10 weeks · summer", deadline: "2028 internships: ~1 Jul 2027 se khulte hain", mode: "Internship (Engineering division)", eligible: false, status: "Watch 2027",
+      source: "https://www.goldmansachs.com/careers/students", skills: ["DSA", "CS fundamentals", "communication"], note: "2027 summer = 2028 grads ke liye; 2028 summer = 2029 grads — TUM. July 2027 se India page watch karo." },
+    { name: "Amazon ML Challenge / HackOn With Amazon", org: "Amazon", when: "Annual (Sep / May windows)", deadline: "Event-wise", mode: "Hackathon → PPI pipeline", eligible: false, status: "Eligibility check",
+      source: "https://unstop.com", skills: ["ML", "DSA", "GenAI MCQs"], note: "2027/2028 grads ke liye tha — 2029 ke liye next edition dekhna. PPI = Applied Scientist Intern tak ka raasta." }
+  ]
+};
