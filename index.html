@@ -1,107 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>AEVUM — Endless by design</title>
-  <meta name="theme-color" content="#0B0B0D">
-  <meta name="description" content="AEVUM — personal learning platform. Endless by design.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEVUM — Learn with direction. Build with purpose.</title>
+<meta name="description" content="AEVUM — personal engineering & career operating system (2027-2029).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="side-backdrop" id="sideBackdrop" data-action="closesidebar"></div>
-
-  <aside class="sidebar" id="sidebar">
+<div class="shell">
+  <aside class="side" id="side">
     <div class="side-brand">
-      <span class="logo logo-ribbon" aria-label="AEVUM">
-        <svg viewBox="0 0 120 66" width="36" height="20">
-          <path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#8CA5C1" stroke-width="10" stroke-linecap="round" transform="translate(3,3)"/>
-          <path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="#26344E" stroke-width="10" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <div>
-        <div class="side-bname">AEVUM.</div>
-        <div class="side-btag">ENDLESS BY DESIGN</div>
-      </div>
+      <svg class="mark" viewBox="0 0 120 66"><path d="M60 33C48 13 25 13 25 33s23 20 35 0 35-20 35 0-23 20-35 0z" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>
+      <div><b>AEVUM</b><small>ENDLESS BY DESIGN</small></div>
     </div>
-
     <nav class="side-nav" id="sideNav"></nav>
-
-    <div class="side-foot" id="sideFoot"></div>
+    <div class="side-foot">LEARN WITH DIRECTION &#183; BUILD WITH PURPOSE</div>
   </aside>
-
-  <div class="main-wrap">
-    <header class="top">
-      <button class="iconbtn ham" data-action="togglesidebar">&#9776;</button>
-      <button class="top-search" data-action="palopen">
-        <span class="ts-ico">&#128269;</span>
-        <span class="ts-ph">Search your roadmap, skills, problems...</span>
-        <span class="ts-kbd">Ctrl K</span>
-      </button>
-      <div class="top-actions">
-        <button class="iconbtn bell" data-action="bellmenu" title="Alerts" aria-label="Alerts">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-          <span class="bell-dot" id="bellDot"></span>
-        </button>
-        <span class="top-div"></span>
-        <button class="userbtn" data-action="usermenu" title="Account">
-          <span class="avatar" id="topAvatar">V</span>
-          <span class="uname" id="topName">Vanshika</span>
-          <svg class="u-chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <input type="file" id="importFile" accept="application/json" hidden>
-      </div>
-      <div class="dropmenu" id="bellMenu"></div>
-      <div class="dropmenu" id="userMenu"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" title="Menu">&#9776;</button>
+      <button class="search" id="searchBtn"><span>&#128269;</span> Search anything &#8212; roadmap, topics, projects, careers<kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" id="themeBtn" title="Theme">&#9680;</button>
+      <button class="avatar" id="avatarBtn" title="My Space">V</button>
     </header>
-
-    <main>
-      <section id="page-home" class="page"></section>
-      <section id="page-sheet" class="page"></section>
-      <section id="page-cscore" class="page"></section>
-      <section id="page-track" class="page"></section>
-      <section id="page-aipath" class="page"></section>
-      <section id="page-prep" class="page"></section>
-      <section id="page-interviewkit" class="page"></section>
-      <section id="page-skills" class="page"></section>
-      <section id="page-projects" class="page"></section>
-      <section id="page-roadmap" class="page"></section>
-      <section id="page-plan" class="page"></section>
-      <section id="page-review" class="page"></section>
-      <section id="page-ppo" class="page"></section>
-      <section id="page-apply" class="page"></section>
-      <section id="page-tracker" class="page"></section>
-      <section id="page-hackathons" class="page"></section>
-      <section id="page-opensource" class="page"></section>
-      <section id="page-apex" class="page"></section>
-      <section id="page-content" class="page"></section>
-      <section id="page-checklists" class="page"></section>
-      <section id="page-settings" class="page"></section>
-      <section id="page-profile" class="page"></section>
-      <section id="page-research" class="page"></section>
-      <section id="page-copilot" class="page"></section>
-      <section id="page-journey" class="page"></section>
-      <section id="page-studio" class="page"></section>
-    </main>
+    <main class="content" id="view"></main>
   </div>
-
-  <div id="palette">
-    <div class="ov-back" data-action="palclose"></div>
-    <div class="pal-card">
-      <input id="paletteInput" placeholder="Search pages, problems, actions... (Esc = band)" autocomplete="off">
-      <div id="paletteResults"></div>
-      <div class="pal-hint">Enter = pehla result &#183; Ctrl/&#8984; + K = kabhi bhi kholo</div>
-    </div>
+</div>
+<button class="copilot-fab" id="copilotFab">&#10022; Copilot</button>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><div><b style="font-family:var(--display);font-size:15px">Copilot</b><div class="tiny muted">Tumhare actual data se advice. Kuch bhi change karne se pehle poochta hai.</div></div><button class="icon-btn" id="drawerClose">&#10005;</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+<div id="searchModal" style="position:fixed;inset:0;z-index:90;display:none">
+  <div class="overlay open" id="searchOverlay"></div>
+  <div style="position:relative;margin:12vh auto 0;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden">
+    <input id="searchInput" placeholder="Search..." style="border:none;border-radius:0;padding:18px 20px;font-size:15px">
+    <div id="searchResults" style="max-height:52vh;overflow:auto;padding:8px"></div>
   </div>
-
-  <script src="data.js"></script>
-  <script src="sheetdata.js"></script>
-  <script src="app.js"></script>
+</div>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="sheetdata.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
