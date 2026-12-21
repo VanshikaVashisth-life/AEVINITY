@@ -1,13 +1,6 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "contests": [
-    {
-      "name": "Monday Munch - DSA Challenge 034 (Rated)",
-      "platform": "CodeChef",
-      "start": 1797859800,
-      "dur": 0,
-      "url": "https://www.codechef.com/DSAMONDAY034"
-    },
     {
       "name": "Codeforces Round 1142 (Div. 1)",
       "platform": "Codeforces",
