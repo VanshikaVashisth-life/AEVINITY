@@ -1,13 +1,6 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "contests": [
-    {
-      "name": "Starters 270(Rated till 5 Star)",
-      "platform": "CodeChef",
-      "start": 1798036200,
-      "dur": 0,
-      "url": "https://www.codechef.com/START270"
-    },
     {
       "name": "Codeforces Round 1143 (Div. 3)",
       "platform": "Codeforces",
@@ -25,7 +18,7 @@
     {
       "name": "Weekly Contest 534",
       "platform": "LeetCode",
-      "start": 1798338601,
+      "start": 1798340402,
       "dur": 5400,
       "url": "https://leetcode.com/contest/weekly-contest-534/"
     },
@@ -46,7 +39,7 @@
     {
       "name": "Biweekly Contest 199",
       "platform": "LeetCode",
-      "start": 1798900201,
+      "start": 1798902002,
       "dur": 5400,
       "url": "https://leetcode.com/contest/biweekly-contest-199/"
     },
