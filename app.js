@@ -1,5 +1,5 @@
 /* ============================================================
-   AEVUM v2 — rebuilt from scratch
+   AEVINITY v2 — rebuilt from scratch
    GOAL -> ROADMAP -> LEARN -> PRACTICE -> BUILD -> APPLY -> VERIFY -> IMPROVE
    ============================================================ */
 (function () {
@@ -84,7 +84,7 @@
       if (day && old.daily[day] && old.daily[day].custom) s.plan.custom = old.daily[day].custom;
       // prefs
       if (old.appearance && old.appearance.theme) s.prefs.theme = old.appearance.theme === "dark" ? "dark" : "light";
-      s.history.push({ t: Date.now(), note: "Migrated from previous AEVUM (" + Object.keys(probs).length + " DSA records preserved)" });
+      s.history.push({ t: Date.now(), note: "Migrated from previous AEVINITY (" + Object.keys(probs).length + " DSA records preserved)" });
     } catch (e) {
       s.history.push({ t: Date.now(), note: "Migration issue: " + e.message + " — old data untouched" });
     }
@@ -829,7 +829,7 @@
     } else if (a === "export") {
       var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       var url = URL.createObjectURL(blob), link = document.createElement("a");
-      link.href = url; link.download = "aevum-backup-" + todayKey() + ".json";
+      link.href = url; link.download = "aevinity-backup-" + todayKey() + ".json";
       document.body.appendChild(link); link.click();
       setTimeout(function () { URL.revokeObjectURL(url); if (link.remove) link.remove(); }, 500);
       toast("Backup downloaded");
@@ -862,7 +862,7 @@
   });
 
   /* ================= BOOT ================= */
-  window.AEVUM = {
+  window.AEVINITY = {
     state: function () { return state; }, save: save, route: route,
     deriveTasks: deriveTasks, nextMove: nextMove, dsaCounts: dsaCounts,
     setDsaStatus: setDsaStatus, dsaRec: dsaRec, unitRec: unitRec,

@@ -1,4 +1,4 @@
-/* AEVUM — Endless by design · Endless by design · seed data (v2) */
+/* AEVINITY — Endless by design · Endless by design · seed data (v2) */
 const DATA = {
   tagline: "Endless by design",
   sheet: { name: "Striver A2Z (old sheet)", url: "https://bugaddr.github.io/a2z_old_sheet/" },
@@ -780,7 +780,7 @@ const DATA = {
   ],
 
   weeks: [
-    { w: "W1", dates: "7-13 Dec 26", dsa: "Step 2: sorting finish (merge, quick)", probs: 10, dev: "GitHub repo 'AEVUM-tracker' — weekly push (Sunday batch)", career: "Google STEP/ASDI check + resume v0", done: false },
+    { w: "W1", dates: "7-13 Dec 26", dsa: "Step 2: sorting finish (merge, quick)", probs: 10, dev: "GitHub repo 'AEVINITY-tracker' — weekly push (Sunday batch)", career: "Google STEP/ASDI check + resume v0", done: false },
     { w: "W2", dates: "14-20 Dec", dsa: "Step 3: arrays easy (prefix, kadane)", probs: 12, dev: "C++ STL revision", career: "LinkedIn overhaul. 5 connects", done: false },
     { w: "W3", dates: "21-27 Dec", dsa: "Step 3: arrays easy-medium", probs: 12, dev: "Git basics + weekly push (Sunday)", career: "STEP deadline week. Winter internships", done: false },
     { w: "W4", dates: "28 Dec-3 Jan", dsa: "Step 3: arrays medium", probs: 12, dev: "HTML/CSS basics", career: "GSoC 2026 org list -> 5-8 shortlist", done: false },
@@ -819,7 +819,7 @@ const DATA = {
     { w: "W37", dates: "11-17 Sep", dsa: "Step 15: shortest paths", probs: 12, dev: "InterviewOS: readiness dashboard", career: "Interview prep; company-wise DSA", done: false },
     { w: "W38", dates: "18-24 Sep", dsa: "Step 15: DSU + MST", probs: 12, dev: "InterviewOS: reliability week (tests+CI)", career: "Mock interviews start (biweekly)", done: false },
     { w: "W39", dates: "25 Sep-1 Oct", dsa: "Step 15: graphs finish", probs: 12, dev: "InterviewOS: beta prep (30 juniors)", career: "★ Interviews aa rahe hain toh hard revision", done: false },
-    { w: "W40", dates: "2-8 Oct", dsa: "Step 16: DP 1D", probs: 12, dev: "InterviewOS: beta launch + AEVUM posts", career: "OA season peak — timed practice daily", done: false },
+    { w: "W40", dates: "2-8 Oct", dsa: "Step 16: DP 1D", probs: 12, dev: "InterviewOS: beta launch + AEVINITY posts", career: "OA season peak — timed practice daily", done: false },
     { w: "W41", dates: "9-15 Oct", dsa: "Step 16: DP grids", probs: 12, dev: "Feedback iteration", career: "Interviews + mocks", done: false },
     { w: "W42", dates: "16-22 Oct", dsa: "Step 16: DP subsequences", probs: 12, dev: "Flagship v2 backlog", career: "Rolling companies mein apps + interviews", done: false },
     { w: "W43", dates: "23-29 Oct", dsa: "Step 16: DP strings", probs: 12, dev: "Revision + notes", career: "Interviews + offer tracking", done: false },
@@ -1011,8 +1011,8 @@ const DATA = {
       { t: "English fluency (15 min/day)", res: "Podcast + shadowing", url: "", from: "2026-12", to: "2029-05",
         how: "Tech podcast suno + sentences repeat karo (shadowing) + self-talk.",
         proof: "Ek self-interview video abhi record karo, ek placement se pehle — dono compare karo." },
-      { t: "Learn in public (AEVUM posts)", res: "AEVUM templates (app mein)", url: "https://www.linkedin.com", from: "2026-12", to: "2029-05",
-        how: "2 posts/month minimum — templates AEVUM tab mein ready hain.",
+      { t: "Learn in public (AEVINITY posts)", res: "AEVINITY templates (app mein)", url: "https://www.linkedin.com", from: "2026-12", to: "2029-05",
+        how: "2 posts/month minimum — templates AEVINITY tab mein ready hain.",
         proof: "Placement tak 24+ posts + follower growth + recruiter profile views." },
       { t: "Mock interviews monthly (Jun 2027 se)", res: "Peers + record", url: "https://www.pramp.com", from: "2027-06", to: "2029-05",
         how: "Mahine mein 1 full mock (DSA + HR) — camera pe, record karke review.",
@@ -1105,7 +1105,7 @@ const DATA = {
   /* extra checklists */
   checklists2: {
     github: ["Profile README (intro + tech + contact)", "4-6 pinned repos (live link + demo GIF + strong README)", "Weekly DSA push (Sunday batch) — daily zaroorat nahi", "Meaningful commit messages", "Har project README: problem, features, setup, learnings", ".gitignore + license + topics", "5+ merged OSS PRs (1-2 orgs)", "2-week gaps nahi — activity consistent"],
-    portfolio: ["Stack: Next.js ya GitHub Pages (FAST > fancy)", "Sections: hero, about (AEVUM story), projects, skills, contact", "Lighthouse 90+ + mobile responsive", "Deploy: Vercel/Netlify + (optional) custom domain", "Resume download button (updated PDF)", "Analytics (Plausible/GA)", "30-second test: dost ko do — samajh aaya?"]
+    portfolio: ["Stack: Next.js ya GitHub Pages (FAST > fancy)", "Sections: hero, about (AEVINITY story), projects, skills, contact", "Lighthouse 90+ + mobile responsive", "Deploy: Vercel/Netlify + (optional) custom domain", "Resume download button (updated PDF)", "Analytics (Plausible/GA)", "30-second test: dost ko do — samajh aaya?"]
   },
 
   /* WOMEN-ONLY opportunities (researched Dec 2026) */
@@ -1141,7 +1141,7 @@ const DATA = {
     { id: "streak30", name: "Unstoppable", desc: "30 din ki streak", type: "streak", n: 30 },
     { id: "ai10", name: "AI Curious", desc: "10 AI Path topics", type: "ai", n: 10 },
     { id: "ai50", name: "AI Builder", desc: "50 AI Path topics", type: "ai", n: 50 },
-    { id: "voice", name: "Voice of AEVUM", desc: "10 posts publish kiye", type: "posts", n: 10 },
+    { id: "voice", name: "Voice of AEVINITY", desc: "10 posts publish kiye", type: "posts", n: 10 },
     { id: "mover", name: "On The Move", desc: "Pehli application bheji", type: "apps", n: 1 },
     { id: "rev10", name: "Revision Hero", desc: "10 spaced revisions complete", type: "revisions", n: 10 },
     { id: "lvl5", name: "Level 5", desc: "Journey Level 5 tak pahunche", type: "level", n: 5 },
@@ -1176,10 +1176,10 @@ const DATA = {
   /* PROJECT PIPELINE — hamesha kuch ban raha hota hai (har project ka A-to-Z plan) */
   pipeline: [
     {
-      id: "p1", name: "AEVUM Tracker", tag: "FORGE. Day 1",
+      id: "p1", name: "AEVINITY Tracker", tag: "FORGE. Day 1",
       from: "2026-12", to: "2027-01", stack: "HTML/CSS/JS + localStorage + Vercel",
-      pitch: "AEVUM ka pehla product — apni DSA tracker site (455 problems, public progress).",
-      why: "Pehla shipped project + khud ke kaam ka tool + AEVUM content ki shuruaat.",
+      pitch: "AEVINITY ka pehla product — apni DSA tracker site (455 problems, public progress).",
+      why: "Pehla shipped project + khud ke kaam ka tool + AEVINITY content ki shuruaat.",
       phases: [
         { ph: "SETUP", tasks: [
           "GitHub repo + Vercel pe hello page deploy",
@@ -1200,7 +1200,7 @@ const DATA = {
       ]
     },
     {
-      id: "p2", name: "AEVUM Portfolio", tag: "personal brand",
+      id: "p2", name: "AEVINITY Portfolio", tag: "personal brand",
       from: "2027-02", to: "2027-02", stack: "React + Vercel (ya simple HTML)",
       pitch: "Woh 30-second page jo recruiter ko convince kar de.",
       why: "Internship applications ka face. Feb 2027 tak live hona chahiye.",
@@ -1210,7 +1210,7 @@ const DATA = {
           "Stack decide: React + Vercel (ya lightweight HTML)"
         ]},
         { ph: "BUILD", tasks: [
-          "Hero + about (AEVUM story — Endless by design)",
+          "Hero + about (AEVINITY story — Endless by design)",
           "Projects section (cards: live link + code link)",
           "Skills + timeline + resume download button",
           "Dark mode + fully responsive"
@@ -1223,7 +1223,7 @@ const DATA = {
       ]
     },
     {
-      id: "p3", name: "AEVUM Campus", tag: "Project 1 · full-stack",
+      id: "p3", name: "AEVINITY Campus", tag: "Project 1 · full-stack",
       from: "2027-03", to: "2027-04", stack: "MERN ya FastAPI+React + Postgres",
       pitch: "College clubs ke liye events + registration + admin dashboard.",
       why: "Pehla REAL full-stack project (auth + DB + deploy) — internship resume ka base.",
@@ -1275,7 +1275,7 @@ const DATA = {
         ]},
         { ph: "RELIABILITY + LAUNCH · W9-12", tasks: [
           "W9-10: Polish + tests + CI + monitoring",
-          "W11: Beta launch (30 juniors) + AEVUM posts",
+          "W11: Beta launch (30 juniors) + AEVINITY posts",
           "W12: Feedback iteration + metrics (300+ interviews)",
           "Resume bullet ready — internship applications mein daal do"
         ]}
@@ -1359,7 +1359,7 @@ const DATA = {
 
   mad: {
     verticals: [
-      { name: "AEVUM.", tag: "Endless by design", pillar: "Mission + identity", series: "Signal", cadence: "2/month" },
+      { name: "AEVINITY.", tag: "Endless by design", pillar: "Mission + identity", series: "Signal", cadence: "2/month" },
       { name: "LOOP.", tag: "On algorithms, patterns and everything in between.", pillar: "DSA journey", series: "Pattern of the Day", cadence: "DAILY" },
       { name: "ORBIT.", tag: "On hackathons, deadlines and everything in between.", pillar: "Hackathons", series: "48 Hours", cadence: "Events" },
       { name: "FORGE.", tag: "On projects, making and everything in between.", pillar: "Projects", series: "Ship Log", cadence: "1-2/week" },
@@ -1377,7 +1377,7 @@ const DATA = {
       { name: "QUEST question", text: "Been wondering: [question].\nWhat I read: [...].\nMy current answer: [...].\nWhat am I missing?\n[QUEST.]" }
     ],
     calendar: [
-      { m: "Dec 2026", logic: "Basics + sorting", second: "FIELD: 'Why AEVUM — Endless by design'" },
+      { m: "Dec 2026", logic: "Basics + sorting", second: "FIELD: 'Why AEVINITY — Endless by design'" },
       { m: "Jan 2027", logic: "Arrays", second: "BUILD: portfolio launch" },
       { m: "Feb 2027", logic: "Binary search + strings", second: "OPEN: 'My first open-source PR'" },
       { m: "Mar 2027", logic: "LL + recursion", second: "OPEN: 'GSoC proposal submitted'" },
@@ -1411,7 +1411,7 @@ const DATA = {
     { name: "Devfolio", url: "https://devfolio.co" }
   ]
 };
-/* ===== AEVUM v4 — the career roadmap: 1 Jan 2027 -> 31 May 2029 (spec Stage 4) ===== */
+/* ===== AEVINITY v4 — the career roadmap: 1 Jan 2027 -> 31 May 2029 (spec Stage 4) ===== */
 DATA.journey = [
   {
     id: "p1", phase: "Semester 4", when: "Jan – May 2027",

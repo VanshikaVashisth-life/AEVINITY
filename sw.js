@@ -1,5 +1,5 @@
 /* MAD — service worker: NETWORK-FIRST (updates instant, offline fallback) */
-var CACHE = "aevum-shell-v2";
+var CACHE = "aevinity-shell-v2";
 var ASSETS = [
   "./",
   "./index.html",

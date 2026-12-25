@@ -1,15 +1,15 @@
 <div align="center">
 
-![AEVUM — endless by design](assets/aevum-hero.png)
+![AEVINITY — endless by design](assets/aevinity-hero.png)
 
-# ∞ AEVUM
+# ∞ AEVINITY
 
 **E N D L E S S &nbsp; B Y &nbsp; D E S I G N**
 
 *Latin for **eternity*** — isliye logo **∞**, isliye tagline *endless*, aur journey bhi.
 Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
 
-[![live](https://img.shields.io/badge/live-aevum--endless.vercel.app-3E6494)](https://aevum-eternity.vercel.app)
+[![live](https://img.shields.io/badge/live-aevinity--endless.vercel.app-3E6494)](https://aevum-eternity.vercel.app)
 ![stack](https://img.shields.io/badge/stack-vanilla%20JS-22324B)
 ![build](https://img.shields.io/badge/build-zero-orange)
 ![tests](https://img.shields.io/badge/tests-65%20checks-green)
@@ -25,13 +25,13 @@ Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
 | | Kaise | Kab |
 |---|---|---|
 | **🌐 Live app** | **https://aevum-eternity.vercel.app** — kholo aur bas, shuru | abhi, kuch bhi install nahi |
-| **📦 Offline file** | [AEVUM-App-offline.html](AEVUM-App-offline.html) download karo → browser mein kholo | internet ke bina bhi — single file, poora app |
+| **📦 Offline file** | [AEVINITY-App-offline.html](AEVINITY-App-offline.html) download karo → browser mein kholo | internet ke bina bhi — single file, poora app |
 
 
 
 > **Problem:** ek CS student ke goals 6 jagah bikhre hote hain — Notion, Excel, TUF, Google Calendar, LinkedIn drafts. Har tool ek slice deta hai, koi nahi bolta *"aaj KYA karna hai."*
 >
-> **AEVUM** = DSA (Striver A2Z 455), CS Core, AI curriculum, projects pipeline, opportunities, content system — sab ek jagah, zero login. Daily use hota hai.
+> **AEVINITY** = DSA (Striver A2Z 455), CS Core, AI curriculum, projects pipeline, opportunities, content system — sab ek jagah, zero login. Daily use hota hai.
 
 ---
 
@@ -96,13 +96,13 @@ Ek personal learning OS jo daily bolta hai — *"aaj kya karna hai."*
 ## 🚀 Setup & development
 
 ```bash
-git clone https://github.com/VanshikaVashisth-life/AEVUM && cd AEVUM
+git clone https://github.com/VanshikaVashisth-life/AEVUM && cd AEVINITY
 node tests/smoke.js     # 119+ regression checks (same suite as CI)
 python3 serve.py        # → http://localhost:4173
 ```
 
 **Deploy:** push to GitHub → Vercel (Framework: Other) — auto-deploys.
-**LinkedIn posting (optional):** Vercel env vars `LINKEDIN_TOKEN` + `INFINYX_POST_KEY` (a.k.a. `AEVUM_POST_KEY` — code accepts both).
+**LinkedIn posting (optional):** Vercel env vars `LINKEDIN_TOKEN` + `INFINYX_POST_KEY` (a.k.a. `AEVINITY_POST_KEY` — code accepts both).
 **Backup & recovery:** Settings → *Export backup* (JSON) + *Restore from file* + *Validate data*; Sheet → *Export DSA progress*. Import shows a summary (problems/days/contacts). Bell reminds weekly.
 **CI:** `test.yml` runs the regression suite on every push; `live-check.yml` refreshes opportunity/contest data daily.
 
@@ -114,4 +114,4 @@ python3 serve.py        # → http://localhost:4173
 
 ---
 
-**AEVUM — Endless by design.** Complete hona zaroori nahi, chalta rehna zaroori hai. ⚡
+**AEVINITY — Endless by design.** Complete hona zaroori nahi, chalta rehna zaroori hai. ⚡

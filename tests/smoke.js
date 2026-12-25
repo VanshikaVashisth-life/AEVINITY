@@ -1,4 +1,4 @@
-// AEVUM v2 — rebuilt app test suite
+// AEVINITY v2 — rebuilt app test suite
 const fs = require('fs'), vm = require('vm');
 const ROOT = require('path').join(__dirname, '..');
 
@@ -33,7 +33,7 @@ function loadApp(legacyState) {
   vm.createContext(sb);
   for (const f of ['data.js', 'sheetdata.js']) vm.runInContext(fs.readFileSync(ROOT + '/' + f, 'utf8'), sb, { filename: f });
   vm.runInContext(fs.readFileSync(ROOT + '/app.js', 'utf8'), sb, { filename: 'app.js' });
-  return { sb, els, api: sb.window.AEVUM };
+  return { sb, els, api: sb.window.AEVINITY };
 }
 
 let pass = 0, fail = 0;
@@ -146,6 +146,13 @@ check('typographic apostrophes used (Today’s)', overviewHtml.includes('Today')
 // ---- 8. search ----
 const idx = rd.api.searchIndex();
 check('search covers DSA + units + pages', idx.length > 400 && idx.some(x => x.s.startsWith('DSA')) && idx.some(x => x.s.startsWith('learning')));
+
+
+// ---- 11. AEVINITY brand (A + lemniscate logo, name, data key safe) ----
+const idxB2 = fs.readFileSync(ROOT + '/index.html', 'utf8');
+check('brand is AEVINITY', idxB2.includes('AEVINITY') && !idxB2.includes('>AEVUM<'));
+check('logo = A + lemniscate together', idxB2.includes('viewBox="0 0 120 66"') && idxB2.includes('M32 57 L60 9 L88 57'));
+check('data key preserved (no user data loss)', fs.readFileSync(ROOT + '/app.js', 'utf8').includes('"aevum-v1"'));
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
