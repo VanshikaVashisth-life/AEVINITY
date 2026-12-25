@@ -260,6 +260,10 @@
     var h = pageHead("Overview · " + esc(goal.title), 'Good to see you, ' + esc(state.profile.name) + '. <span class="soft">What is your next move?</span>',
       goal.phase + " · " + goal.when + " · graduation " + state.profile.gradYear);
 
+    if (!state.hintSeen) {
+      h += '<div class="first-hint"><button class="hint-close" data-act="dismisshint" aria-label="Dismiss tip">&#10005;</button>';
+      h += '<b>Yahan se shuru karo:</b> 1) Upar "Your next move" padho &#183; 2) Aaj ke tasks tick karo &#183; 3) Roadmap se jud ke raho. Baaki sab baad mein.</div>';
+    }
     h += '<div class="next-move"><div class="eyebrow">YOUR NEXT MOVE</div><h2>' + esc(nm.title) + "</h2>";
     h += '<div class="why">' + esc(nm.why) + "</div>";
     h += '<a class="btn" href="' + nm.action.go + '">' + esc(nm.action.label) + " →</a></div>";
@@ -577,6 +581,27 @@
   ];
   var PAGES = { overview: renderOverview, learn: renderLearn, build: renderBuild, career: renderCareer, roadmap: renderRoadmap, space: renderSpace };
 
+  /* ================= UX HELPERS ================= */
+  function renderBottomNav(active) {
+    var el = document.getElementById("bottomNav");
+    if (!el) return;
+    var items = [["overview", "Home", "&#9679;"], ["learn", "Learn", "&#8734;"], ["build", "Build", "&#9889;"], ["career", "Career", "&#9656;"], ["roadmap", "Roadmap", "&#9636;"], ["space", "Me", "&#9881;"]];
+    el.innerHTML = items.map(function (it) {
+      return '<a href="#/' + it[0] + '" class="' + (active === it[0] ? "active" : "") + '"><span>' + it[2] + "</span>" + it[1] + "</a>";
+    }).join("");
+  }
+  function nextStepBar(page) {
+    var map = {
+      overview: ["Aaj ka ek kaam chuno — DSA ya current learning unit.", "#/learn/dsa", "DSA kholo"],
+      learn: ["Padhna kaafi nahi — aaj kuch practice ya build karo.", "#/build", "Build kholo"],
+      build: ["Project ka ek chhota step complete karo, phir evidence likho.", "#/roadmap", "Roadmap dekho"],
+      career: ["Verified opportunities dekho — jo eligible ho, track karo.", "#/career/internships", "Internships dekho"],
+      roadmap: ["Apna next move Overview pe hai — wahi se shuru karo.", "#/overview", "Overview kholo"],
+      space: ["Data safe rakhna hai toh backup download kar lo.", "#/space", "Backup dekho"]
+    };
+    var m = map[page] || map.overview;
+    return '<div class="next-step"><span>&#8734; <b>Next:</b> ' + esc(m[0]) + '</span><a href="' + m[1] + '">' + esc(m[2]) + " &#8594;</a></div>";
+  }
   function renderNav(active) {
     var h = "";
     NAV.forEach(function (n) {
@@ -596,7 +621,8 @@
       if (page === "career") careerTab = ["oss", "internships", "hackathons", "placements", "networking"].indexOf(parts[1]) >= 0 ? parts[1] : "internships";
     }
     renderNav(page);
-    document.getElementById("view").innerHTML = PAGES[page]();
+    renderBottomNav(page);
+    document.getElementById("view").innerHTML = PAGES[page]() + nextStepBar(page);
     window.scrollTo(0, 0);
     var av = document.getElementById("avatarBtn");
     if (av) av.textContent = (state.profile.name || "V").trim().charAt(0).toUpperCase();

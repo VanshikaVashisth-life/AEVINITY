@@ -38,18 +38,19 @@
   </aside>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn" id="menuBtn" title="Menu">&#9776;</button>
+      <button class="icon-btn" id="menuBtn" title="Menu" aria-label="Open menu">&#9776;</button>
       <button class="search" id="searchBtn"><span>&#128269;</span> Search anything &#8212; roadmap, topics, projects, careers<kbd>Ctrl K</kbd></button>
-      <button class="icon-btn" id="themeBtn" title="Theme">&#9680;</button>
-      <button class="avatar" id="avatarBtn" title="My Space">V</button>
+      <button class="icon-btn" id="themeBtn" title="Theme" aria-label="Toggle theme">&#9680;</button>
+      <button class="avatar" id="avatarBtn" title="My Space" aria-label="My Space">V</button>
     </header>
     <main class="content" id="view"></main>
   </div>
 </div>
+<nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation"></nav>
 <button class="copilot-fab" id="copilotFab">&#10022; Copilot</button>
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer">
-  <div class="drawer-head"><div><b style="font-family:var(--display);font-size:15px">Copilot</b><div class="tiny muted">Tumhare actual data se advice. Kuch bhi change karne se pehle poochta hai.</div></div><button class="icon-btn" id="drawerClose">&#10005;</button></div>
+  <div class="drawer-head"><div><b style="font-family:var(--display);font-size:15px">Copilot</b><div class="tiny muted">Tumhare actual data se advice. Kuch bhi change karne se pehle poochta hai.</div></div><button class="icon-btn" id="drawerClose" aria-label="Close copilot">&#10005;</button></div>
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
 <div id="searchModal" style="position:fixed;inset:0;z-index:90;display:none">

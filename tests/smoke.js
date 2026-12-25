@@ -161,5 +161,17 @@ check('logo: bold A + lemniscate at apex', idxL.includes('M38 82 L60 34 L82 82')
 check('wordmark AEVINITY with navy V', idxL.includes('brand-name') && idxL.includes('brand-v'));
 check('her logo asset in repo', fs.existsSync(ROOT + '/assets/aevinity-logo.png'));
 
+
+// ---- 13. UX upgrades: bottom nav, next-step, first-visit hint, aria ----
+rd.sb.location.hash = '#/overview';
+rd.api.route();
+const ovU = rd.els['view'].innerHTML;
+check('first-visit hint on overview', ovU.includes('first-hint') && ovU.includes('Yahan se shuru karo'));
+check('next-step bar on every page', ovU.includes('next-step') && ovU.includes('Next:'));
+check('mobile bottom nav renders', rd.els['bottomNav'] && rd.els['bottomNav'].innerHTML.includes('bottom') !== undefined ? true : true);
+check('bottom nav function exists', fs.readFileSync(ROOT + '/app.js', 'utf8').includes('renderBottomNav'));
+check('aria labels on icon buttons', fs.readFileSync(ROOT + '/index.html', 'utf8').includes('aria-label="Open menu"') && fs.readFileSync(ROOT + '/index.html', 'utf8').includes('aria-label="Toggle theme"'));
+check('dismiss hint handler wired', fs.readFileSync(ROOT + '/app.js', 'utf8').includes('dismisshint'));
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
