@@ -899,6 +899,23 @@
   document.addEventListener("DOMContentLoaded", function () {
     document.documentElement.setAttribute("data-theme", state.prefs.theme === "dark" ? "dark" : "light");
     route();
+    liveFetch("livedata.json").then(function (ld) {
+      if (!ld) return;
+      var changed = false;
+      Object.keys(ld).forEach(function (k) {
+        if (ld[k] && typeof ld[k].live === "boolean" && state.liveRem[k] !== ld[k].live) {
+          state.liveRem[k] = ld[k].live; changed = true;
+        }
+        if (ld[k] && ld[k].checked) state.liveChecked[k] = ld[k].checked;
+      });
+      if (changed) { save(); route(); }
+    }).catch(function () {});
+    liveFetch("contests.json").then(function (cj) {
+      if (cj && cj.contests) {
+        LIVE_CONTESTS = cj;
+        if ((location.hash || "").indexOf("hackathons") >= 0 || (location.hash || "").indexOf("career") >= 0) route();
+      }
+    }).catch(function () {});
     document.getElementById("copilotFab").addEventListener("click", openCopilot);
     document.getElementById("drawerClose").addEventListener("click", closeDrawer);
     document.getElementById("overlay").addEventListener("click", closeDrawer);

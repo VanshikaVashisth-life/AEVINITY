@@ -14,17 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check opportunity pages
+      - name: Check opportunity pages + contests
         run: python3 live_check.py
 
-      - name: Commit updated livedata.json + contests.json
+      - name: Publish data to live-data branch (keeps main clean, contributors clean)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add livedata.json contests.json
-          if git diff --cached --quiet; then
-            echo "No changes"
-          else
-            git commit -m "chore: live status update [skip ci]"
-            git push
-          fi
+          # data lives on its own non-default branch -> never appears in
+          # the repo Contributors list and never touches the user's graph
+          git checkout --orphan live-data
+          git rm -rf --cached . -q || true
+          git clean -fdq
+          git add -f livedata.json contests.json
+          git commit -q -m "chore: live data refresh [skip ci]"
+          git push -f origin live-data
