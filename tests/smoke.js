@@ -154,5 +154,12 @@ check('brand is AEVINITY', idxB2.includes('AEVINITY') && !idxB2.includes('>AEVUM
 check('logo = A + lemniscate together', idxB2.includes('viewBox="0 0 120 66"') && idxB2.includes('M32 57 L60 9 L88 57'));
 check('data key preserved (no user data loss)', fs.readFileSync(ROOT + '/app.js', 'utf8').includes('"aevum-v1"'));
 
+
+// ---- 12. her actual logo installed (A + lemniscate, navy V) ----
+const idxL = fs.readFileSync(ROOT + '/index.html', 'utf8');
+check('logo: bold A + lemniscate at apex', idxL.includes('M38 82 L60 34 L82 82') && idxL.includes('stroke="#2B3A67"'));
+check('wordmark AEVINITY with navy V', idxL.includes('brand-name') && idxL.includes('brand-v'));
+check('her logo asset in repo', fs.existsSync(ROOT + '/assets/aevinity-logo.png'));
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
