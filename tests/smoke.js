@@ -173,5 +173,16 @@ check('bottom nav function exists', fs.readFileSync(ROOT + '/app.js', 'utf8').in
 check('aria labels on icon buttons', fs.readFileSync(ROOT + '/index.html', 'utf8').includes('aria-label="Open menu"') && fs.readFileSync(ROOT + '/index.html', 'utf8').includes('aria-label="Toggle theme"'));
 check('dismiss hint handler wired', fs.readFileSync(ROOT + '/app.js', 'utf8').includes('dismisshint'));
 
+
+// ---- 14. final UX + color coding (pre-lock) ----
+const jsCode = fs.readFileSync(ROOT + '/app.js', 'utf8');
+const cssCode = fs.readFileSync(ROOT + '/styles.css', 'utf8');
+check('color-coded status pills (DSA + learning)', jsCode.includes('class="pill s') && jsCode.includes('pill s') && cssCode.includes('.pill.s5'));
+check('status legends present', jsCode.includes('class="legend"'));
+check('destructive actions confirm', jsCode.includes('Ye paper record delete kar doon?') && jsCode.includes('Ye application delete kar doon?') && jsCode.includes('Ye contact delete kar doon?'));
+check('enter-to-submit wired', jsCode.includes('data-enter=') && jsCode.includes('data-enter="addcustom"'));
+check('dark theme tag colors', cssCode.includes('html[data-theme="dark"] .tag.ok'));
+check('urgency dot classes defined', cssCode.includes('.dot-urgent'));
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

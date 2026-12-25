@@ -277,7 +277,7 @@
     h += '<div class="card"><div class="spread"><div class="h2">Today’s execution</div><span class="tiny muted">' + tasks.filter(function (t) { return t.done; }).length + "/" + tasks.length + " done · priority-sorted</span></div>";
     if (!tasks.length) h += '<div class="empty"><div class="big">Aaj ka plan clear hai</div>Next move card se shuru karo.</div>';
     tasks.slice(0, 8).forEach(function (t) { h += taskRow(t); });
-    h += '<div class="row" style="margin-top:12px"><input id="customTask" placeholder="Apna task add karo..." style="flex:1"><button class="btn" data-act="addcustom">Add</button></div></div>';
+    h += '<div class="row" style="margin-top:12px"><input id="customTask" data-enter="addcustom" placeholder="Apna task add karo..." style="flex:1"><button class="btn" data-act="addcustom">Add</button></div></div>';
 
     h += '<div class="grid cols-2"><div class="card"><div class="h2">Coming up</div>';
     var goal2 = goal;
@@ -339,7 +339,7 @@
       (DATA.units || []).forEach(function (u) {
         var rec = state.learning[u.id] || { status: 0 };
         var un = (u.req || []).every(function (r) { var rr = state.learning[r]; return !rr || rr.status >= 3; });
-        h += "<details><summary>" + esc(u.name) + ' <span class="tag' + (rec.status === 4 ? " ok" : rec.status > 0 ? " acc" : "") + '">' + esc(LEARN_STATES[rec.status] || "Not started") + "</span>" + (un ? "" : ' <span class="tag warn">prerequisites</span>') + "</summary><div class='details-body'>";
+        h += "<details><summary>" + esc(u.name) + ' <span class="pill s' + (rec.status || 0) + '">' + esc(LEARN_STATES[rec.status] || "Not started") + "</span>" + (un ? "" : ' <span class="tag warn">prerequisites</span>') + "</summary><div class='details-body'>";
         if (!un) h += '<div class="notice bad">Prerequisites pending: ' + esc((u.req || []).join(", ")) + " — unhe Practiced tak le jao.</div>";
         h += '<div class="tiny"><b>WHY:</b> ' + esc(u.why) + "</div>";
         h += '<div class="tiny"><b>PROBLEM:</b> ' + esc(u.problem) + "</div>";
@@ -380,7 +380,7 @@
         list.forEach(function (p) {
           var r = state.dsa.problems[p.id] || {};
           h += '<div class="task' + (r.status >= 3 ? " done" : "") + '"><div class="tick" data-act="dsatick" data-id="' + esc(p.id) + '">✓</div><div style="flex:1"><div class="task-title">' + esc(p.t) + "</div>";
-          h += '<div class="task-meta"><span class="tag' + (r.status >= 3 ? " ok" : r.status > 0 ? " warn" : "") + '">' + esc(DSA_STATES[r.status || 0]) + '</span><span class="tiny muted">' + esc(p.d || "?") + (r.approach ? " · " + esc(r.approach) : "") + "</span></div>";
+          h += '<div class="task-meta"><span class="pill s' + (r.status || 0) + '">' + esc(DSA_STATES[r.status || 0]) + '</span><span class="tiny muted">' + esc(p.d || "?") + (r.approach ? " · " + esc(r.approach) : "") + "</span></div>";
           h += '<div style="margin-top:6px"><div class="row"><input data-bind="dsatc:' + esc(p.id) + '" placeholder="complexity" value="' + esc(r.tc || "") + '" style="width:130px"><input data-bind="dsaap:' + esc(p.id) + '" placeholder="approach/pattern" value="' + esc(r.approach || "") + '" style="flex:1"><input data-bind="dsamist:' + esc(p.id) + '" placeholder="mistake / learning" value="' + esc(r.mistakes || "") + '" style="flex:1"></div></div></div>';
           var L = p.links || {};
           var ln = Object.keys(L).filter(function (k2) { return L[k2]; }).slice(0, 2);
@@ -446,14 +446,14 @@
         h += '<button class="btn small ghost" data-act="delpaper" data-id="' + ix + '">✕</button></div>';
       });
       if (!(R.papers || []).length) h += '<div class="empty"><div class="big">Library khali hai</div>Jo paper padho uska record yahan rakho.</div>';
-      h += '<div class="grid cols-2" style="margin-top:12px"><input id="ppTitle" placeholder="Paper title"><input id="ppAuthors" placeholder="Authors"><input id="ppVenue" placeholder="Venue / year"><input id="ppUrl" placeholder="URL"></div>';
+      h += '<div class="grid cols-2" style="margin-top:12px"><input id="ppTitle" data-enter="addpaper" placeholder="Paper title"><input id="ppAuthors" placeholder="Authors"><input id="ppVenue" placeholder="Venue / year"><input id="ppUrl" placeholder="URL"></div>';
       h += '<div class="field" style="margin-top:8px"><input id="ppNotes" placeholder="Problem, method, gap — kya seekha"></div>';
       h += '<button class="btn" data-act="addpaper">Add paper</button></div>';
       h += '<div class="card"><div class="h2">Experiments</div>';
       (R.experiments || []).forEach(function (x, ix) {
         h += '<div class="list-item"><div style="flex:1"><b class="tiny">' + esc(x.title) + '</b><div class="tiny muted">' + esc(x.method || "") + " · metric: " + esc(x.metric || "") + " · result: " + esc(x.result || "pending") + '</div></div><button class="btn small ghost" data-act="delexp" data-id="' + ix + '">✕</button></div>';
       });
-      h += '<div class="grid cols-2" style="margin-top:12px"><input id="xpTitle" placeholder="Experiment title"><input id="xpMethod" placeholder="Method / setup"><input id="xpMetric" placeholder="Metric"><input id="xpResult" placeholder="Result (pending allowed)"></div>';
+      h += '<div class="grid cols-2" style="margin-top:12px"><input id="xpTitle" data-enter="addexp" placeholder="Experiment title"><input id="xpMethod" placeholder="Method / setup"><input id="xpMetric" placeholder="Metric"><input id="xpResult" placeholder="Result (pending allowed)"></div>';
       h += '<button class="btn" data-act="addexp" style="margin-top:8px">Log experiment</button></div>';
     } else {
       h += '<div class="notice">Purane academic/hackathon projects — preserved records. Inhe kabhi naye semester flagship ke roop mein use nahi kiya jaayega.</div>';
@@ -496,7 +496,7 @@
         h += '<button class="btn small ghost" data-act="delapp" data-id="' + ix + '">✕</button></div>';
       });
       if (!(state.career.apps || []).length) h += '<div class="empty"><div class="big">Koi application tracked nahi</div>Official source se verify karke add karo.</div>';
-      h += '<div class="grid cols-2" style="margin-top:12px"><input id="apCompany" placeholder="Company"><input id="apRole" role="Role"><input id="apFollow" placeholder="Follow-up date (YYYY-MM-DD)"><input id="apRef" placeholder="Referrer (optional)"></div>';
+      h += '<div class="grid cols-2" style="margin-top:12px"><input id="apCompany" data-enter="addapp" placeholder="Company"><input id="apRole" role="Role"><input id="apFollow" placeholder="Follow-up date (YYYY-MM-DD)"><input id="apRef" placeholder="Referrer (optional)"></div>';
       h += '<button class="btn" data-act="addapp" style="margin-top:8px">Add application</button>';
       h += '<div class="tiny muted" style="margin-top:8px">Statuses: Discovered → Researching → Eligible → Preparing → Applied → Assessment → Interview → Rejected/Selected → Closed</div></div>';
     } else if (careerTab === "oss") {
@@ -538,7 +538,7 @@
         h += '<button class="btn small ghost" data-act="delcontact" data-id="' + ix + '">✕</button></div>';
       });
       if (!(state.career.contacts || []).length) h += '<div class="empty"><div class="big">Koi contact tracked nahi</div>Seniors, maintainers, recruiters — relationships matter.</div>';
-      h += '<div class="grid cols-2" style="margin-top:12px"><input id="ctName" placeholder="Name"><input id="ctOrg" placeholder="Organization"><input id="ctStatus" placeholder="Status (To Connect)"><input id="ctFollow" placeholder="Next follow-up"></div>';
+      h += '<div class="grid cols-2" style="margin-top:12px"><input id="ctName" data-enter="addcontact" placeholder="Name"><input id="ctOrg" placeholder="Organization"><input id="ctStatus" placeholder="Status (To Connect)"><input id="ctFollow" placeholder="Next follow-up"></div>';
       h += '<button class="btn" data-act="addcontact" style="margin-top:8px">Add contact</button></div>';
     }
     return h;
@@ -767,6 +767,7 @@
       });
       save(); route(); toast("Paper added");
     } else if (a === "delpaper") {
+      if (!confirm("Ye paper record delete kar doon?")) return;
       state.build.research.papers.splice(+id, 1); save(); route();
     } else if (a === "addexp") {
       var xt = (document.getElementById("xpTitle") || {}).value || "";
@@ -779,6 +780,7 @@
       });
       save(); route(); toast("Experiment logged — honest numbers only");
     } else if (a === "delexp") {
+      if (!confirm("Ye experiment delete kar doon?")) return;
       state.build.research.experiments.splice(+id, 1); save(); route();
     } else if (a === "projgate") {
       var pg = id.split(":");
@@ -825,6 +827,7 @@
       app.status = flow[(ix2 + 1) % flow.length];
       save(); route();
     } else if (a === "delapp") {
+      if (!confirm("Ye application delete kar doon?")) return;
       state.career.apps.splice(+id, 1); save(); route();
     } else if (a === "osstoggle") {
       state.career.oss = state.career.oss || {};
@@ -847,6 +850,7 @@
       ct.status = flow2[(flow2.indexOf(ct.status) + 1) % flow2.length];
       save(); route();
     } else if (a === "delcontact") {
+      if (!confirm("Ye contact delete kar doon?")) return;
       state.career.contacts.splice(+id, 1); save(); route();
     } else if (a === "theme") {
       state.prefs.theme = id;
@@ -936,6 +940,15 @@
     document.getElementById("searchOverlay").addEventListener("click", function () { sModal.style.display = "none"; });
     sInput.addEventListener("input", function () { runSearch(sInput.value); });
     document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && ev.target && ev.target.getAttribute) {
+        var ent = ev.target.getAttribute("data-enter");
+        if (ent) {
+          ev.preventDefault();
+          var btn = document.querySelector('[data-act="' + ent + '"]');
+          if (btn) btn.click();
+          return;
+        }
+      }
       if ((ev.ctrlKey || ev.metaKey) && (ev.key === "k" || ev.key === "K")) { ev.preventDefault(); openSearch(); }
       if (ev.key === "Escape") { sModal.style.display = "none"; closeDrawer(); }
     });

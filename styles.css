@@ -304,3 +304,44 @@ html[data-theme="dark"] .brand-v{color:#7FA0E0}
 .first-hint b{color:var(--accent2)}
 .first-hint .hint-close{position:absolute;top:9px;right:11px;border:none;background:none;color:var(--muted);cursor:pointer;font-size:13px}
 .empty .btn{margin-top:10px}
+
+
+/* ================= COLOR CODING SYSTEM (semantic, consistent) ================= */
+:root{
+  --c-neutral:#6B7889; --c-progress:#3E6494; --c-help:#A8762F;
+  --c-independent:#3E7A5E; --c-revise:#B08A45; --c-mastered:#22303F;
+  --c-ok:#3E7A5E; --c-warn:#A8762F; --c-bad:#B04A4A; --c-info:#B08A45;
+}
+html[data-theme="dark"]{
+  --c-neutral:#9BA3AE; --c-progress:#7FA0E0; --c-help:#D7A75C;
+  --c-independent:#7FBF9A; --c-revise:#E3C88E; --c-mastered:#EDE9E2;
+  --c-ok:#7FBF9A; --c-warn:#D7A75C; --c-bad:#D98282; --c-info:#E3C88E;
+}
+/* status pills — same meaning everywhere */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:6px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.pill.s0{background:var(--surface2);color:var(--c-neutral)}
+.pill.s1{background:#E7EDF5;color:var(--c-progress)}
+.pill.s2{background:#F5EBDC;color:var(--c-help)}
+.pill.s3{background:#E4F0E9;color:var(--c-independent)}
+.pill.s4{background:#F3EBDC;color:var(--c-revise)}
+.pill.s5{background:#22303F;color:#F6F3EE}
+html[data-theme="dark"] .pill.s1{background:#2A3A52}
+html[data-theme="dark"] .pill.s2{background:#3E3423}
+html[data-theme="dark"] .pill.s3{background:#243A31}
+html[data-theme="dark"] .pill.s4{background:#3B3626}
+html[data-theme="dark"] .pill.s5{background:#EDE9E2;color:#1B222C}
+/* state legend */
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.legend .tiny{color:var(--muted)}
+/* urgency dots */
+.dot-urgent{color:var(--c-bad)} .dot-soon{color:var(--c-warn)} .dot-ok{color:var(--c-ok)}
+/* dark theme tags */
+html[data-theme="dark"] .tag.ok{background:#243A31;color:var(--ok)}
+html[data-theme="dark"] .tag.warn{background:#3E3423;color:var(--warn)}
+html[data-theme="dark"] .tag.bad{background:#402B2B;color:var(--bad)}
+html[data-theme="dark"] .tag.acc{background:#3A3428;color:var(--accent2)}
+html[data-theme="dark"] .notice{background:#3A3428;color:var(--ink2)}
+html[data-theme="dark"] .notice.ok{background:#243A31}
+html[data-theme="dark"] .notice.bad{background:#402B2B}
+html[data-theme="dark"] .next-move{background:#2E3846}
