@@ -261,8 +261,8 @@
       goal.phase + " · " + goal.when + " · graduation " + state.profile.gradYear);
 
     if (!state.hintSeen) {
-      h += '<div class="first-hint"><button class="hint-close" data-act="dismisshint" aria-label="Dismiss tip">&#10005;</button>';
-      h += '<b>Yahan se shuru karo:</b> 1) Upar "Your next move" padho &#183; 2) Aaj ke tasks tick karo &#183; 3) Roadmap se jud ke raho. Baaki sab baad mein.</div>';
+      h += '<div class="first-hint"><button class="hint-close" data-act="dismisshint" aria-label="Dismiss tip">✕</button>';
+      h += '<b>Yahan se shuru karo:</b> 1) Upar "Your next move" padho · 2) Aaj ke tasks tick karo · 3) Roadmap se jud ke raho. Baaki sab baad mein.</div>';
     }
     h += '<div class="next-move"><div class="eyebrow">YOUR NEXT MOVE</div><h2>' + esc(nm.title) + "</h2>";
     h += '<div class="why">' + esc(nm.why) + "</div>";
@@ -600,7 +600,7 @@
       space: ["Data safe rakhna hai toh backup download kar lo.", "#/space", "Backup dekho"]
     };
     var m = map[page] || map.overview;
-    return '<div class="next-step"><span>&#8734; <b>Next:</b> ' + esc(m[0]) + '</span><a href="' + m[1] + '">' + esc(m[2]) + " &#8594;</a></div>";
+    return '<div class="next-step"><span>∞ <b>Next:</b> ' + esc(m[0]) + '</span><a href="' + m[1] + '">' + esc(m[2]) + " →</a></div>";
   }
   function renderNav(active) {
     var h = "";
