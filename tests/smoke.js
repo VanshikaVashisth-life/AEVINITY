@@ -151,7 +151,7 @@ check('search covers DSA + units + pages', idx.length > 400 && idx.some(x => x.s
 // ---- 11. AEVINITY brand (A + lemniscate logo, name, data key safe) ----
 const idxB2 = fs.readFileSync(ROOT + '/index.html', 'utf8');
 check('brand is AEVINITY', idxB2.includes('AEVINITY') && !idxB2.includes('>AEVUM<'));
-check('logo = A + lemniscate together', idxB2.includes('viewBox="0 0 120 66"') && idxB2.includes('M32 57 L60 9 L88 57'));
+check('logo = A + lemniscate together', idxB2.includes('M38 82 L60 34 L82 82') && idxB2.includes('stroke="#2B3A67"'));
 check('data key preserved (no user data loss)', fs.readFileSync(ROOT + '/app.js', 'utf8').includes('"aevum-v1"'));
 
 
