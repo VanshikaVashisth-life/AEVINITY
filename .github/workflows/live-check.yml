@@ -21,11 +21,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp livedata.json /tmp/livedata.json
+          cp contests.json /tmp/contests.json
           # data lives on its own non-default branch -> never appears in
           # the repo Contributors list and never touches the user's graph
           git checkout --orphan live-data
           git rm -rf --cached . -q || true
           git clean -fdq
+          cp /tmp/livedata.json livedata.json
+          cp /tmp/contests.json contests.json
           git add -f livedata.json contests.json
           git commit -q -m "chore: live data refresh [skip ci]"
           git push -f origin live-data

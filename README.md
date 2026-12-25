@@ -52,7 +52,7 @@ Ek student ka poora engineering + career system — **ek jagah, ek flow mein**:
 ## 🚀 Setup
 
 ```bash
-git clone https://github.com/VanshikaVashisth-life/AEVUM && cd AEVUM
+git clone https://github.com/VanshikaVashisth-life/AEVINITY && cd AEVINITY
 node tests/smoke.js     # regression suite (also runs in CI on every push)
 python3 serve.py        # → http://localhost:4173
 ```
