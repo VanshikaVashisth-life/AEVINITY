@@ -184,5 +184,30 @@ check('enter-to-submit wired', jsCode.includes('data-enter=') && jsCode.includes
 check('dark theme tag colors', cssCode.includes('html[data-theme="dark"] .tag.ok'));
 check('urgency dot classes defined', cssCode.includes('.dot-urgent'));
 
+
+// ---- 15. REAL UI TEST: boot fires + theme toggle works (regression for dead buttons) ----
+(function () {
+  function makeEl2(id) { return { id, innerHTML: '', textContent: '', value: '', style: {}, dataset: {}, listeners: {}, classList: { add() {}, remove() {}, toggle() {}, contains() { return false } }, appendChild() {}, remove() {}, addEventListener(t2, f) { (this.listeners[t2] = this.listeners[t2] || []).push(f) }, querySelectorAll() { return [] }, querySelector() { return null }, focus() {}, setAttribute(k, v) { this['attr_' + k] = v }, getAttribute(k) { return this['attr_' + k] || null }, click() { (this.listeners.click || []).forEach(f => { try { f(); } catch (e) {} }) }, scrollTo() {}, checked: false } }
+  const els2 = {};
+  const getEl2 = id => (els2[id] = els2[id] || makeEl2(id));
+  const store2 = {}; const docL = {};
+  const doc2 = { getElementById: getEl2, querySelector: () => makeEl2('q'), querySelectorAll: () => [], createElement: () => makeEl2('c'), addEventListener(t2, f) { (docL[t2] = docL[t2] || []).push(f) }, body: makeEl2('body'), documentElement: makeEl2('root') };
+  const sb2 = { console, setTimeout, clearTimeout, localStorage: { getItem: k => k in store2 ? store2[k] : null, setItem: (k, v) => { store2[k] = String(v) }, removeItem: () => {} }, document: doc2, window: { addEventListener() {}, scrollTo() {} }, location: { hash: '#/overview', href: '' }, navigator: {}, fetch: () => Promise.resolve({ ok: false, json: () => Promise.resolve(null) }), Blob: function () {}, URL: { createObjectURL: () => 'x', revokeObjectURL() {} }, FileReader: function () {}, confirm: () => true };
+  sb2.window.location = sb2.location; sb2.globalThis = sb2;
+  vm.createContext(sb2);
+  for (const f of ['data.js', 'sheetdata.js']) vm.runInContext(fs.readFileSync(ROOT + '/' + f, 'utf8'), sb2, { filename: f });
+  vm.runInContext(fs.readFileSync(ROOT + '/app.js', 'utf8'), sb2, { filename: 'app.js' });
+  let bootErr = null;
+  try { (docL.DOMContentLoaded || []).forEach(f => f()); } catch (e) { bootErr = e.message; }
+  check('boot runs without throwing (UI listeners attach)', !bootErr);
+  check('theme button listener attached', ((els2['themeBtn'].listeners.click || []).length) === 1);
+  els2['themeBtn'].click();
+  check('THEME TOGGLE WORKS (click -> dark)', sb2.document.documentElement.attr_data_theme === 'dark');
+  els2['themeBtn'].click();
+  check('theme toggles back (light)', sb2.document.documentElement.attr_data_theme === 'light');
+  check('copilot + menu buttons wired', (els2['copilotFab'].listeners.click || []).length === 1 && (els2['menuBtn'].listeners.click || []).length === 1);
+  check('liveFetch defined (boot cannot crash on it)', fs.readFileSync(ROOT + '/app.js', 'utf8').includes('function liveFetch'));
+})();
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
