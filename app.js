@@ -336,6 +336,7 @@
     }).join("") + "</div>";
     if (learnTab === "path") {
       h += '<div class="notice">Flow: <b>WHY → WHAT → LEARN → PRACTICE → BUILD → APPLY → VERIFY → NEXT</b>. Status 5 = Mastered (evidence chahiye).</div>';
+      h += '<div class="legend">' + LEARN_STATES.map(function (s, i) { return '<span class="pill s' + i + '">' + s + "</span>"; }).join("") + "</div>";
       (DATA.units || []).forEach(function (u) {
         var rec = state.learning[u.id] || { status: 0 };
         var un = (u.req || []).every(function (r) { var rr = state.learning[r]; return !rr || rr.status >= 3; });
@@ -371,6 +372,7 @@
       });
       h += "</div>";
       h += '<div class="notice">Source of truth: <b>Striver A2Z Old Sheet — 455 problems</b> (kabhi replace/reorder nahi). Mastery = independent + revision + complexity + approach.</div>';
+      h += '<div class="legend">' + DSA_STATES.map(function (s, i) { return '<span class="pill s' + i + '">' + s + "</span>"; }).join("") + "</div>";
       var topics = {};
       allProblems().forEach(function (p) { (topics[p.topic] = topics[p.topic] || []).push(p); });
       Object.keys(topics).forEach(function (tp) {
