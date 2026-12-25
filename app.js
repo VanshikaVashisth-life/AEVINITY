@@ -604,6 +604,20 @@
     var m = map[page] || map.overview;
     return '<div class="next-step"><span>∞ <b>Next:</b> ' + esc(m[0]) + '</span><a href="' + m[1] + '">' + esc(m[2]) + " →</a></div>";
   }
+
+  /* live data from the live-data branch — never touches default branch or user graph */
+  function liveFetch(name) {
+    var base = "https://raw.githubusercontent.com/VanshikaVashisth-life/AEVINITY/live-data/";
+    var bust = "?t=" + Date.now();
+    return fetch(base + name + bust)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (j) {
+        if (j) return j;
+        return fetch(name + bust).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      });
+  }
+
   function renderNav(active) {
     var h = "";
     NAV.forEach(function (n) {
