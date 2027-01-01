@@ -1,0 +1,37 @@
+{
+  "step27": {
+    "live": false,
+    "note": "koi apply signal nahi — abhi live nahi",
+    "checked": "2027-01-01"
+  },
+  "imaginecup": {
+    "live": true,
+    "note": "signals mile — LIVE lagta hai!",
+    "checked": "2027-01-01"
+  },
+  "hackwithinfy": {
+    "live": false,
+    "note": "page check fail — manually dekho",
+    "checked": "2027-01-01"
+  },
+  "codevita": {
+    "live": true,
+    "note": "signals mile — LIVE lagta hai!",
+    "checked": "2027-01-01"
+  },
+  "jncasr": {
+    "live": false,
+    "note": "koi apply signal nahi — abhi live nahi",
+    "checked": "2027-01-01"
+  },
+  "gsolution": {
+    "live": false,
+    "note": "koi apply signal nahi — abhi live nahi",
+    "checked": "2027-01-01"
+  },
+  "engage27": {
+    "live": false,
+    "note": "koi apply signal nahi — abhi live nahi",
+    "checked": "2027-01-01"
+  }
+}
